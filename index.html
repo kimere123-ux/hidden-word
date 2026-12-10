@@ -84,11 +84,24 @@
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #0d111a; }
     ::-webkit-scrollbar-thumb { background: #2c364d; border-radius: 999px; }
+
+    /* Guarantee fixed top bar independent of Tailwind CDN timing */
+    #timerBox { position: fixed; top: 0; left: 0; right: 0; z-index: 50; }
+    #timerBox.hidden { display: none; }
+    #timerSpacer.hidden { display: none; }
+
+    /* Prevent iOS Safari auto-zoom on input focus & keep focused inputs below fixed timer bar */
+    input, textarea, select { scroll-margin-top: 96px; }
+    @media (max-width: 1024px) {
+      input[type="text"], input[type="password"], input[type="search"], textarea, select {
+        font-size: 16px !important;
+      }
+    }
   </style>
 </head>
-<body class="antialiased overflow-x-hidden selection:bg-amber-400/30 selection:text-amber-100">
+<body class="antialiased selection:bg-amber-400/30 selection:text-amber-100" style="overflow-x: clip;">
   <!-- VERY TOP Sticky Bar: 2 spacious lines on normal phone & Split View (< md), 1 sleek line on wide Duo/landscape (md+) -->
-  <div id="timerBox" class="hidden sticky top-0 z-40 w-full overflow-hidden border-b border-slate-800/90 bg-[#0b0e16]/95 backdrop-blur-md">
+  <div id="timerBox" class="hidden fixed top-0 left-0 right-0 z-50 w-full overflow-hidden border-b border-slate-800/90 bg-[#0b0e16]/95 backdrop-blur-md will-change-transform" style="padding-top: env(safe-area-inset-top, 0px);">
     <div class="mx-auto flex w-full max-w-5xl flex-wrap md:flex-nowrap items-center gap-x-2 gap-y-1.5 px-3 py-1.5 sm:px-4 md:pr-20">
       <!-- Row 1 on Phone/Split View (Score + Mobile Status), Order 2 on Wide Duo -->
       <div class="order-1 md:order-2 flex w-full md:w-auto items-center justify-between md:justify-start gap-2 min-w-0">
@@ -128,6 +141,7 @@
   </div>
 
   <!-- Top Header below sticky timer bar (scrolls away cleanly; buttons strictly 1-line even in Split View) -->
+  <div id="timerSpacer" class="hidden w-full shrink-0" aria-hidden="true"></div>
   <header class="border-b border-slate-800/80 bg-[#090b10]/95">
     <div class="mx-auto flex max-w-5xl items-center justify-between gap-2 px-3 py-2 sm:px-4 sm:py-2.5">
       <button id="btnLogoHome" type="button" class="flex shrink-0 items-center gap-2 text-left transition hover:opacity-90">
@@ -603,7 +617,7 @@
               <span class="text-[11px] text-slate-400">이상한 단어·신조어 OK</span>
             </div>
             <form id="formSubmitHint" class="flex gap-2">
-              <input id="inputHintWord" type="text" maxlength="20" autocomplete="off" placeholder="힌트 단어를 입력하세요..." class="flex-1 rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm font-semibold text-white outline-none focus:border-amber-400" />
+              <input id="inputHintWord" type="text" maxlength="20" autocomplete="off" placeholder="힌트 단어를 입력하세요..." class="flex-1 rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-base font-semibold text-white outline-none focus:border-amber-400" />
               <button id="btnSubmitHint" type="submit" class="flex shrink-0 items-center gap-1.5 rounded-xl bg-amber-400 px-5 py-3 text-sm font-black text-slate-950 transition hover:brightness-110 disabled:opacity-40">
                 <i data-lucide="send" class="h-4 w-4"></i>
                 제시
@@ -658,8 +672,8 @@
 
             <form id="formSubmitGuess" class="space-y-2.5">
               <div class="grid gap-2 sm:grid-cols-2">
-                <input id="inputGuess1" type="text" maxlength="20" autocomplete="off" placeholder="정답 추측 #1..." class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm font-semibold text-white outline-none focus:border-amber-400" />
-                <input id="inputGuess2" type="text" maxlength="20" autocomplete="off" placeholder="피스 추가 정답 #2..." class="hidden w-full rounded-xl border border-amber-400/60 bg-slate-950 px-3.5 py-2.5 text-sm font-semibold text-amber-100 outline-none focus:border-amber-300" />
+                <input id="inputGuess1" type="text" maxlength="20" autocomplete="off" placeholder="정답 추측 #1..." class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-base font-semibold text-white outline-none focus:border-amber-400" />
+                <input id="inputGuess2" type="text" maxlength="20" autocomplete="off" placeholder="피스 추가 정답 #2..." class="hidden w-full rounded-xl border border-amber-400/60 bg-slate-950 px-3.5 py-2.5 text-base font-semibold text-amber-100 outline-none focus:border-amber-300" />
               </div>
               <button id="btnSubmitGuess" type="submit" class="w-full rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 py-2.5 text-sm font-black text-slate-950 transition hover:brightness-110">
                 정답 제출하기
@@ -884,11 +898,12 @@
         <button id="btnCloseRules" type="button" class="text-slate-400 hover:text-white"><i data-lucide="x" class="h-5 w-5"></i></button>
       </div>
       <div class="max-h-[65vh] space-y-3 overflow-y-auto pr-1 text-xs leading-relaxed text-slate-300">
-        <p><strong class="text-white">1. 1:1 번갈아 진행:</strong> 총 2라운드(또는 단판)로 진행되며, 두 사람이 번갈아 출제·추리합니다. <strong class="text-amber-300">1·2라운드 모두 동일 배점</strong>입니다.</p>
-        <p><strong class="text-white">2. 히든 워드 선택:</strong> 딜러 봉투 5개 중 1개를 선택합니다. (회차별 봉투 다시 뽑기 최대 3회 가능)</p>
-        <p><strong class="text-white">3. 힌트 제시 & 88% 컷:</strong> 출제자가 힌트를 낼 때마다 <strong class="text-sky-300">방금 낸 힌트의 종합 점수</strong>와 <strong class="text-amber-300">최고 유사도</strong>가 실시간 공개됩니다. 1·2차 88%(힌트 90%+), 3차 92%(힌트 94%+), 4차 93%(힌트 95%+), 5차 94%(힌트 96%+) 이상이 나오면 즉시 추리 단계로 넘어가며, 각 차수 5개(1~5차 동일) 안에 못 넘기면 AI 최근접 단어가 강제 공개됩니다.</p>
-        <p><strong class="text-white">4. 정답 적중 & 피스(Piece):</strong> 추리자가 맞히면 <strong class="text-emerald-300">1차 +4점 / 2차 +3점 / 3차 +2점 / 4차 +1점</strong>을 획득하고 공수 교대합니다. 피스 1개를 쓰면 정답을 <strong class="text-amber-300">2개</strong> 적을 수 있습니다.</p>
-        <p><strong class="text-white">5. 방어 연쇄 득점:</strong> 상대가 못 맞히면 출제자가 방어 점수(<strong class="text-amber-300">1차 +1점 → 2차 +1점 → 3차 +2점 → 4차 +3점</strong>)를 얻고 최대 4차까지 이어집니다.</p>
+        <p><strong class="text-white">1. 1:1 번갈아 진행:</strong> 총 2라운드(또는 단판)로 두 사람이 번갈아 출제·추리합니다. <strong class="text-amber-300">1·2라운드 모두 동일 배점</strong>입니다.</p>
+        <p><strong class="text-white">2. 고정 봉투 5단어:</strong> 매치마다 서로 다른 5단어 봉투가 배정되며, 라운드가 바뀌어도 유지되고 이미 선택한 단어는 목록에서 제외됩니다.</p>
+        <p><strong class="text-white">3. 힌트 제시 & 차수별 컷(최대 5차):</strong> 힌트를 낼 때마다 <strong class="text-sky-300">방금 낸 힌트 점수</strong>와 <strong class="text-amber-300">최고 유사도</strong>가 공개됩니다. <strong class="text-red-300">1·2차 88% / 3차 92% / 4차 93% / 5차 94%</strong>를 넘기면 즉시 추리 단계로 넘어가며, 각 차수 5회 안에 못 넘기거나 시간 초과 시 AI 강제 힌트(컷+2% 이상 중 최저 수준: 90/90/94/95/96%+)가 공개됩니다.</p>
+        <p><strong class="text-white">4. 정답 적중 & 피스(Piece):</strong> 추리자가 맞히면 <strong class="text-emerald-300">1차 +7점 / 2차 +5점 / 3차 +3점 / 4차 +2점 / 5차 +1점</strong>을 얻고 공수 교대합니다. 피스 1개를 쓰면 정답을 <strong class="text-amber-300">2개</strong> 적을 수 있습니다. (제한시간 종료 시 +5초 유예 후 입력한 단어 자동 제출)</p>
+        <p><strong class="text-white">5. 방어 연쇄 득점:</strong> 상대가 못 맞히면 출제자가 방어 점수(<strong class="text-amber-300">1차 +1점 → 2차 +1점 → 3차 +2점 → 4차 +2점 → 5차 +4점</strong>)를 얻고 최대 5차까지 이어집니다.</p>
+        <p><strong class="text-white">6. 동음이의어·다의어 기준:</strong> <strong class="text-sky-300">주식·배·밤·눈·다리·차·말</strong>처럼 뜻이 여러 개인 단어는 두 단어가 <strong class="text-amber-300">가장 강하게 연결되는 의미</strong>를 기준으로 점수를 매깁니다.</p>
       </div>
       <button id="btnCloseRulesBottom" type="button" class="w-full rounded-xl bg-slate-800 py-2.5 text-xs font-bold text-white hover:bg-slate-700">닫기</button>
     </div>
@@ -920,66 +935,125 @@
     const RELAY_PREFIX = 'hw92-dp3-v3-room-';
 
     // =========================================================================
-    // 1. AUDIO ENGINE (Web Audio API)
+    // 1. AUDIO ENGINE (Web Audio API - iOS Safari Safe, Zero Queued Bursts)
     // =========================================================================
     const Sound = (() => {
       let ctx = null;
       let muted = false;
+      let unlocked = false;
+      let lastHintAt = 0;
+      let lastWinAt = 0;
 
-      function ensureCtx() {
+      function createCtx() {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return null;
-        if (!ctx || ctx.state === 'closed') {
-          ctx = new AudioCtx();
+        try {
+          return new AudioCtx();
+        } catch (e) {
+          return null;
         }
-        if (ctx.state === 'suspended' || ctx.state === 'interrupted') {
-          try { ctx.resume().catch(() => {}); } catch (e) {}
+      }
+
+      function playSilentPulse(c) {
+        if (!c || c.state === 'closed') return;
+        try {
+          const buf = c.createBuffer(1, 1, 22050);
+          const src = c.createBufferSource();
+          src.buffer = buf;
+          src.connect(c.destination);
+          src.start(0);
+        } catch (e) {}
+      }
+
+      function ensureCtx() {
+        if (!ctx || ctx.state === 'closed') {
+          ctx = createCtx();
+          unlocked = false;
         }
         return ctx;
       }
 
-      function reviveAudio() {
+      function reviveAudio(fromGesture = false) {
         if (muted) return;
         const c = ensureCtx();
-        if (c && (c.state === 'suspended' || c.state === 'interrupted')) {
-          c.resume().catch(() => {
-            // If iOS Safari left an interrupted context stuck, recreate cleanly
-            try {
-              const AudioCtx = window.AudioContext || window.webkitAudioContext;
-              if (AudioCtx) {
-                try { c.close(); } catch (e) {}
-                ctx = new AudioCtx();
-              }
-            } catch (e) {}
-          });
+        if (!c) return;
+
+        if (c.state === 'suspended' || c.state === 'interrupted') {
+          const prevCtx = c;
+          try {
+            const p = prevCtx.resume();
+            if (fromGesture) playSilentPulse(prevCtx);
+            if (p && typeof p.then === 'function') {
+              p.then(() => {
+                if (prevCtx.state === 'running') {
+                  unlocked = true;
+                  if (fromGesture) playSilentPulse(prevCtx);
+                } else if (fromGesture && prevCtx === ctx) {
+                  try { prevCtx.close(); } catch (e) {}
+                  ctx = createCtx();
+                  if (ctx) {
+                    ctx.resume().catch(() => {});
+                    playSilentPulse(ctx);
+                  }
+                }
+              }).catch(() => {
+                if (fromGesture && prevCtx === ctx) {
+                  try { prevCtx.close(); } catch (e) {}
+                  ctx = createCtx();
+                  if (ctx) {
+                    ctx.resume().catch(() => {});
+                    playSilentPulse(ctx);
+                  }
+                }
+              });
+            }
+          } catch (e) {}
+        } else if (c.state === 'running' && fromGesture && !unlocked) {
+          unlocked = true;
+          playSilentPulse(c);
         }
       }
 
       if (typeof window !== 'undefined') {
+        const onGesture = () => reviveAudio(true);
         ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(evt => {
-          window.addEventListener(evt, reviveAudio, { passive: true });
+          window.addEventListener(evt, onGesture, { passive: true });
         });
         document.addEventListener('visibilitychange', () => {
-          if (document.visibilityState === 'visible') reviveAudio();
+          if (document.visibilityState === 'visible') reviveAudio(false);
         });
-        window.addEventListener('pageshow', reviveAudio);
-        window.addEventListener('focus', reviveAudio);
+        window.addEventListener('pageshow', () => reviveAudio(false));
+        window.addEventListener('focus', () => reviveAudio(false));
+
+        // Gentle silent keep-alive pulse every 15s during active gameplay so iOS Safari
+        // does not auto-suspend AudioContext while waiting for opponent hints
+        setInterval(() => {
+          if (muted || document.visibilityState !== 'visible') return;
+          if (typeof state !== 'undefined' && state && state.view === 'game') {
+            if (ctx && ctx.state === 'running') {
+              playSilentPulse(ctx);
+            }
+          }
+        }, 15000);
       }
 
       function scheduleTone(c, freq, dur, type, gainVal, delay) {
         try {
-          const now = c.currentTime + delay;
+          if (!c || c.state !== 'running') return;
+          const now = c.currentTime + Math.max(0, delay);
+          const end = now + Math.max(0.035, dur);
+          const attack = Math.min(now + 0.015, end - 0.015);
           const osc = c.createOscillator();
           const gain = c.createGain();
           osc.type = type;
           osc.frequency.setValueAtTime(freq, now);
-          gain.gain.setValueAtTime(0.001, now);
-          gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.015);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(Math.max(0.001, gainVal), attack);
+          gain.gain.exponentialRampToValueAtTime(0.0001, end);
           osc.connect(gain);
           gain.connect(c.destination);
           osc.start(now);
-          osc.stop(now + dur + 0.02);
+          osc.stop(end + 0.02);
         } catch (e) {}
       }
 
@@ -988,20 +1062,34 @@
         try {
           const c = ensureCtx();
           if (!c) return;
-          if (c.state === 'suspended' || c.state === 'interrupted') {
-            c.resume().then(() => {
-              if (c.state === 'running') scheduleTone(c, freq, dur, type, gainVal, delay);
-            }).catch(() => {});
-          } else {
+          if (c.state === 'running') {
             scheduleTone(c, freq, dur, type, gainVal, delay);
+            return;
           }
+          // CRITICAL: Never queue stale tones! Only play if resume succeeds within 180ms.
+          const requestedAt = Date.now();
+          c.resume().then(() => {
+            if (muted) return;
+            if (Date.now() - requestedAt > 180) return;
+            if (c.state === 'running') {
+              unlocked = true;
+              scheduleTone(c, freq, dur, type, gainVal, delay);
+            }
+          }).catch(() => {});
         } catch (e) {}
       }
 
       return {
-        toggleMute() { muted = !muted; return muted; },
+        toggleMute() {
+          muted = !muted;
+          if (!muted) reviveAudio(true);
+          return muted;
+        },
         click() { playTone(520, 0.06, 'triangle', 0.07); },
         hint(sim, cutline = null) {
+          const nowMs = Date.now();
+          if (nowMs - lastHintAt < 220) return;
+          lastHintAt = nowMs;
           const activeCut = (typeof cutline === 'number' && !isNaN(cutline))
             ? cutline
             : (typeof getPhaseCutline === 'function' ? getPhaseCutline(state.phase) : CUTLINE);
@@ -1015,6 +1103,9 @@
           }
         },
         win() {
+          const nowMs = Date.now();
+          if (nowMs - lastWinAt < 400) return;
+          lastWinAt = nowMs;
           [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.22, 'triangle', 0.11, i * 0.08));
         }
       };
@@ -1354,7 +1445,7 @@
         if (!isGeminiActive()) return '';
         try {
           const prompt = `히든 워드 "${hiddenWord}"와 힌트 단어 "${hintWord}"의 연관도가 ${Number(score).toFixed(1)}%로 판정됐습니다.
-두 단어의 관계와 이 점수가 나온 이유를 한국어 한 문장(35자 이내)으로 자연스럽게 설명해 주세요.
+두 단어의 관계와 이 점수가 나온 이유를 한국어 한 문장(35자 이내)으로 자연스럽게 설명해 주세요. (동음이의어·다의어인 경우 두 단어가 가장 강하게 연결되는 의미를 기준으로 설명하세요.)
 JSON만 반환: {"reason": "한 문장 설명"}`;
           const out = await callGeminiJson(prompt, { forceModel: 'gemini-3.5-flash-lite' });
           return out && out.reason ? String(out.reason).trim() : '';
@@ -1372,7 +1463,7 @@ JSON만 반환: {"reason": "한 문장 설명"}`;
           questions: {
             similarity: {
               type: 'score',
-              instructions: '한국어 단어 연상 게임(히든 워드) 심판으로서 두 단어의 연관도를 0~10단계로 평가하세요. 핵심 원칙: 사전적 의미가 다르거나 쌩뚱맞아 보여도, 한국어 일상·문화·속담·경험·감정으로 자연스럽게 연상되거나 관련이 있으면 진짜 직계 연관어보다는 낮더라도 합당한 중간 점수(3~7점)를 반드시 부여하세요. 전혀 연상 고리가 없는 완전 무관 단어만 0~1점을 줍니다.',
+              instructions: '한국어 단어 연상 게임(히든 워드) 심판으로서 두 단어의 연관도를 0~10단계로 평가하세요. 핵심 원칙: 사전적 의미가 다르거나 쌩뚱맞아 보여도, 한국어 일상·문화·속담·경험·감정으로 자연스럽게 연상되거나 관련이 있으면 진짜 직계 연관어보다는 낮더라도 합당한 중간 점수(3~7점)를 반드시 부여하세요. 전혀 연상 고리가 없는 완전 무관 단어만 0~1점을 줍니다. 또한 동음이의어·다의어(예: 주식, 밤, 배, 눈, 다리, 차, 말 등)는 가능한 여러 뜻 중 두 단어가 가장 강하게 연결되는 의미를 기준으로 평가하세요.',
               criteria: DECISION1_CRITERIA
             }
           }
@@ -2357,6 +2448,7 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
       if (name !== 'game' && $('timerBox')) {
         $('timerBox').classList.add('hidden');
         setTimerStatusBadge('');
+        syncTimerSpacer();
       }
       $('viewLab').classList.toggle('hidden', name !== 'lab');
       if (name !== 'game') stopTimer();
@@ -2430,10 +2522,79 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
       state.timerEndAt = 0;
     }
 
+    let timerVpRaf = 0;
+    function syncTimerSpacer() {
+      const box = $('timerBox');
+      const spacer = $('timerSpacer');
+      if (!box || !spacer) return;
+      if (box.classList.contains('hidden')) {
+        spacer.classList.add('hidden');
+        spacer.style.height = '0px';
+      } else {
+        spacer.classList.remove('hidden');
+        const h = Math.ceil(box.getBoundingClientRect().height || box.offsetHeight || 0);
+        if (h > 0) spacer.style.height = `${h}px`;
+      }
+    }
+
+    function syncTimerViewport() {
+      if (timerVpRaf) return;
+      timerVpRaf = requestAnimationFrame(() => {
+        timerVpRaf = 0;
+        const box = $('timerBox');
+        if (!box || box.classList.contains('hidden')) {
+          syncTimerSpacer();
+          return;
+        }
+        const vv = window.visualViewport;
+        if (vv) {
+          const topOffset = Math.max(0, Math.round(vv.offsetTop));
+          const leftOffset = Math.max(0, Math.round(vv.offsetLeft));
+          box.style.transform = `translate3d(${leftOffset}px, ${topOffset}px, 0)`;
+          if (vv.width && Math.abs(vv.width - window.innerWidth) > 2) {
+            box.style.width = `${Math.round(vv.width)}px`;
+            box.style.right = 'auto';
+          } else {
+            box.style.width = '';
+            box.style.right = '0';
+          }
+        } else {
+          box.style.transform = 'translate3d(0, 0, 0)';
+          box.style.width = '';
+          box.style.right = '0';
+        }
+        syncTimerSpacer();
+      });
+    }
+
+    if (typeof window !== 'undefined') {
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', syncTimerViewport, { passive: true });
+        window.visualViewport.addEventListener('scroll', syncTimerViewport, { passive: true });
+      }
+      window.addEventListener('scroll', syncTimerViewport, { passive: true });
+      window.addEventListener('resize', syncTimerViewport, { passive: true });
+      const onFocusShift = () => {
+        syncTimerViewport();
+        setTimeout(syncTimerViewport, 120);
+        setTimeout(syncTimerViewport, 350);
+      };
+      document.addEventListener('focusin', onFocusShift, { passive: true });
+      document.addEventListener('focusout', onFocusShift, { passive: true });
+      window.addEventListener('DOMContentLoaded', () => {
+        const box = $('timerBox');
+        if (box && typeof ResizeObserver !== 'undefined') {
+          new ResizeObserver(() => syncTimerSpacer()).observe(box);
+        }
+        syncTimerViewport();
+      });
+    }
+
     function setTimerIdle(labelText = '대기 중') {
       stopTimer();
       if (state.view !== 'game') return;
       $('timerBox').classList.remove('hidden');
+      syncTimerViewport();
       $('timerPhaseLabel').innerHTML = `<i data-lucide="clock" class="h-3.5 w-3.5 text-slate-400"></i><span>${escapeHtml(labelText)}</span>`;
       const el = $('timerText');
       el.textContent = '--:--';
@@ -2520,6 +2681,7 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
       state.remainingSec = total;
       state.timerEndAt = Date.now() + total * 1000;
       $('timerBox').classList.remove('hidden');
+      syncTimerViewport();
       $('timerPhaseLabel').innerHTML = `<i data-lucide="timer" class="h-3.5 w-3.5 text-amber-300"></i><span>${escapeHtml(labelText)}</span>`;
       if (window.lucide) lucide.createIcons();
       updateTimerText();
