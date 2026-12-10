@@ -86,29 +86,29 @@
     ::-webkit-scrollbar-thumb { background: #2c364d; border-radius: 999px; }
   </style>
 </head>
-<body class="antialiased selection:bg-amber-400/30 selection:text-amber-100">
-  <!-- VERY TOP Sticky Bar: Timer + Live Score + Progress + Inline Opponent Status ALWAYS pinned together at top-0! -->
-  <div id="timerBox" class="hidden sticky top-0 z-40 border-b border-slate-800/90 bg-[#0b0e16]/95 backdrop-blur-md">
-    <div class="mx-auto flex max-w-5xl items-center gap-2 px-3 py-1.5 sm:px-4 pr-12 sm:pr-16 md:pr-20">
-      <span id="timerPhaseLabel" class="flex shrink-0 items-center gap-1 text-[11px] font-bold text-slate-300">
+<body class="antialiased overflow-x-hidden selection:bg-amber-400/30 selection:text-amber-100">
+  <!-- VERY TOP Sticky Bar: Timer + Live Score + Progress + Inline Opponent Status (zero horizontal overflow in Split View!) -->
+  <div id="timerBox" class="hidden sticky top-0 z-40 w-full overflow-hidden border-b border-slate-800/90 bg-[#0b0e16]/95 backdrop-blur-md">
+    <div class="mx-auto flex w-full max-w-5xl items-center gap-1.5 sm:gap-2 px-2.5 py-1.5 sm:px-4 md:pr-20">
+      <span id="timerPhaseLabel" class="flex shrink-0 items-center gap-1 text-[10px] sm:text-[11px] font-bold text-slate-300">
         <i data-lucide="timer" class="h-3.5 w-3.5 text-amber-300"></i>
-        <span>힌트 제시</span>
+        <span class="hidden sm:inline">힌트 제시</span>
       </span>
-      <span id="timerText" class="shrink-0 rounded-md border border-amber-400/35 bg-slate-900/90 px-1.5 py-0.5 font-mono text-xs font-black tabular-nums text-amber-300 sm:text-sm">02:00</span>
-      <span id="timerScorePill" class="flex shrink-0 items-center gap-1.5 rounded-md border border-slate-700/80 bg-slate-900/90 px-2 py-0.5 text-[11px] font-extrabold text-slate-200 sm:text-xs">
-        <span id="timerP0Name" class="max-w-[52px] sm:max-w-[88px] truncate text-slate-200">나</span>
+      <span id="timerText" class="shrink-0 rounded-md border border-amber-400/35 bg-slate-900/90 px-1.5 py-0.5 font-mono text-[11px] sm:text-sm font-black tabular-nums text-amber-300">02:00</span>
+      <span id="timerScorePill" class="flex shrink-0 items-center gap-1 rounded-md border border-slate-700/80 bg-slate-900/90 px-1.5 py-0.5 text-[10px] sm:px-2 sm:text-xs font-extrabold text-slate-200">
+        <span id="timerP0Name" class="max-w-[40px] sm:max-w-[84px] truncate text-slate-200">나</span>
         <span id="timerP0Score" class="font-mono text-amber-300">0</span>
         <span class="text-slate-500">:</span>
         <span id="timerP1Score" class="font-mono text-sky-300">0</span>
-        <span id="timerP1Name" class="max-w-[52px] sm:max-w-[88px] truncate text-slate-200">상대</span>
+        <span id="timerP1Name" class="max-w-[40px] sm:max-w-[84px] truncate text-slate-200">상대</span>
       </span>
-      <div class="h-1.5 flex-1 min-w-[36px] overflow-hidden rounded-full bg-slate-800">
+      <div class="h-1.5 flex-1 min-w-[20px] overflow-hidden rounded-full bg-slate-800">
         <div id="timerProgressBar" class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-amber-400 to-red-500 transition-all duration-500" style="width: 100%"></div>
       </div>
-      <!-- Inline Opponent Status Pill (stays pinned right next to timer & score!) -->
-      <span id="timerStatusBadge" class="hidden shrink-0 items-center gap-1 rounded-md border border-sky-400/40 bg-sky-500/15 px-2 py-0.5 text-[11px] font-bold text-sky-200">
+      <!-- Inline Opponent Status Pill (truncates smoothly inside Split View!) -->
+      <span id="timerStatusBadge" class="hidden min-w-0 max-w-[125px] sm:max-w-[240px] shrink items-center gap-1 rounded-md border border-sky-400/40 bg-sky-500/15 px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-[11px] font-bold text-sky-200">
         <i data-lucide="radio" class="h-3 w-3 shrink-0 text-sky-300 animate-pulse-soft"></i>
-        <span id="timerStatusText" class="max-w-[165px] truncate sm:max-w-[260px]">상대 힌트 작성 중</span>
+        <span id="timerStatusText" class="truncate">힌트 작성 중</span>
       </span>
     </div>
   </div>
@@ -134,7 +134,7 @@
       </button>
 
       <!-- Right Controls: strictly 1 single line (flex-nowrap) even in narrow Split View, shifted left of iPhone Duo overlay -->
-      <div class="flex flex-nowrap shrink-0 items-center justify-end gap-1 sm:gap-1.5 mr-9 sm:mr-14 md:mr-16">
+      <div class="flex flex-nowrap shrink-0 items-center justify-end gap-1 sm:gap-1.5 mr-0 md:mr-16">
         <button id="btnAiConfig" type="button" class="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-slate-700/80 bg-slate-900/90 px-2 py-1 text-[11px] font-semibold text-slate-200 transition hover:border-amber-400/50 hover:text-amber-200 sm:px-2.5 sm:py-1.5 sm:text-xs">
           <span id="aiStatusDot" class="h-2 w-2 shrink-0 rounded-full bg-sky-400"></span>
           <span id="aiStatusLabel" class="max-w-[82px] truncate sm:max-w-none">Gemini 키</span>
@@ -1505,7 +1505,14 @@ JSON만 반환: {"reason": "한 문장 설명"}`;
 - 목표 기준: 연관도 ${targetMin.toFixed(0)}~${idealMax.toFixed(0)}% 수준의 핵심 연관어 (정답이 너무 허무하게 들통나는 동의어는 피하되, 확실히 ${targetMin.toFixed(0)}%를 넘길 수 있는 좋은 연관어 6개를 단계별로 섞어 주세요)
 - 제외 단어: "${h}", ${[...used].join(', ') || '없음'}
 JSON만 반환: { "candidates": ["단어1", "단어2", "단어3", "단어4", "단어5", "단어6"] }`;
-            const out = await callGeminiJson(prompt, { forceModel: 'gemini-3.5-flash-lite' });
+            let out = null;
+            for (const mdl of ['gemini-3.5-flash-lite', 'gemini-2.5-flash', 'gemini-2.5-flash-lite']) {
+              try {
+                const candidateOut = await callGeminiJson(prompt, { forceModel: mdl });
+                const listCheck = Array.isArray(candidateOut && candidateOut.candidates) ? candidateOut.candidates : (candidateOut && candidateOut.word ? [candidateOut.word] : []);
+                if (listCheck.length > 0) { out = candidateOut; break; }
+              } catch (e) {}
+            }
             const rawList = Array.isArray(out && out.candidates) ? out.candidates : (out && out.word ? [out.word] : []);
             const cleanCands = [...new Set(rawList.map(w => normalizeWord(w)).filter(w => w && w !== h && !used.has(w)))].slice(0, 6);
 
@@ -2236,9 +2243,16 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
 
       setTimeout(() => { detectLocalServer(); }, 50);
 
+      function reviveStream() {
+        if (!useLocalServer && topic && !streamActive) {
+          startNtfyStream();
+        }
+      }
+
       return {
         createRoom,
         joinRoom,
+        reviveStream,
         send,
         sendReliable,
         pollOnce,
@@ -2406,7 +2420,7 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
       stopTimer();
       if (state.view !== 'game') return;
       $('timerBox').classList.remove('hidden');
-      $('timerPhaseLabel').innerHTML = `<i data-lucide="clock" class="h-3.5 w-3.5 text-slate-400"></i><span>${escapeHtml(labelText)}</span>`;
+      $('timerPhaseLabel').innerHTML = `<i data-lucide="clock" class="h-3.5 w-3.5 text-slate-400"></i><span class="hidden sm:inline">${escapeHtml(labelText)}</span>`;
       const el = $('timerText');
       el.textContent = '--:--';
       el.className = 'shrink-0 rounded-md border border-slate-700 bg-slate-900/90 px-1.5 py-0.5 font-mono text-xs font-black tabular-nums text-slate-400 sm:text-sm';
@@ -2490,7 +2504,7 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
       state.remainingSec = total;
       state.timerEndAt = Date.now() + total * 1000;
       $('timerBox').classList.remove('hidden');
-      $('timerPhaseLabel').innerHTML = `<i data-lucide="timer" class="h-3.5 w-3.5 text-amber-300"></i><span>${escapeHtml(labelText)}</span>`;
+      $('timerPhaseLabel').innerHTML = `<i data-lucide="timer" class="h-3.5 w-3.5 text-amber-300"></i><span class="hidden sm:inline">${escapeHtml(labelText)}</span>`;
       if (window.lucide) lucide.createIcons();
       updateTimerText();
       state.timerHandle = setInterval(tickWallTimer, 500);
@@ -3754,8 +3768,17 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
         return;
       }
 
+      if (msg.type === 'rematch_ack') {
+        if (msg.rematchId && state.pendingRematchId === msg.rematchId) {
+          state.pendingRematchId = null;
+        }
+        return;
+      }
+
       if (msg.type === 'rematch_start') {
-        if (state.stage !== 'final') return;
+        if (msg.rematchId && state.lastRematchId === msg.rematchId) return;
+        state.lastRematchId = msg.rematchId || Date.now();
+        P2P.reviveStream();
         if (msg.wordPool) state.wordPool = String(msg.wordPool);
         if (Array.isArray(msg.packHostWords)) state.packHostWords = msg.packHostWords;
         if (Array.isArray(msg.packGuestWords)) state.packGuestWords = msg.packGuestWords;
@@ -3763,6 +3786,7 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
         state.round = 1;
         state.setterIndex = 0;
         state.players.forEach(p => { p.score = 0; p.pieces = state.initialPieces; });
+        P2P.send({ type: 'rematch_ack', rematchId: state.lastRematchId });
         beginSetterTurn();
       }
     }
@@ -3991,12 +4015,24 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
 
         if (state.mode === 'online') {
           if (!P2P.isConnected()) { switchView('lobby'); return; }
-          P2P.sendReliable({
+          P2P.reviveStream();
+          const rematchId = Date.now();
+          state.pendingRematchId = rematchId;
+          state.lastRematchId = rematchId;
+          const rematchPayload = {
             type: 'rematch_start',
+            rematchId,
             wordPool: String(nextPool),
             packHostWords: split.hostWords,
             packGuestWords: split.guestWords
-          });
+          };
+          P2P.sendReliable(rematchPayload, 4);
+          setTimeout(() => {
+            if (state.mode === 'online' && state.pendingRematchId === rematchId) {
+              P2P.reviveStream();
+              P2P.sendReliable(rematchPayload, 2);
+            }
+          }, 2500);
           state.round = 1;
           state.setterIndex = 0;
           state.players.forEach(p => { p.score = 0; p.pieces = state.initialPieces; });
