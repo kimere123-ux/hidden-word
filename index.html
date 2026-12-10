@@ -87,28 +87,42 @@
   </style>
 </head>
 <body class="antialiased overflow-x-hidden selection:bg-amber-400/30 selection:text-amber-100">
-  <!-- VERY TOP Sticky Bar: Timer + Live Score + Progress + Inline Opponent Status (zero horizontal overflow in Split View!) -->
+  <!-- VERY TOP Sticky Bar: 2 spacious lines on normal phone & Split View (< md), 1 sleek line on wide Duo/landscape (md+) -->
   <div id="timerBox" class="hidden sticky top-0 z-40 w-full overflow-hidden border-b border-slate-800/90 bg-[#0b0e16]/95 backdrop-blur-md">
-    <div class="mx-auto flex w-full max-w-5xl items-center gap-1.5 sm:gap-2 px-2.5 py-1.5 sm:px-4 md:pr-20">
-      <span id="timerPhaseLabel" class="flex shrink-0 items-center gap-1 text-[10px] sm:text-[11px] font-bold text-slate-300">
-        <i data-lucide="timer" class="h-3.5 w-3.5 text-amber-300"></i>
-        <span class="hidden sm:inline">힌트 제시</span>
-      </span>
-      <span id="timerText" class="shrink-0 rounded-md border border-amber-400/35 bg-slate-900/90 px-1.5 py-0.5 font-mono text-[11px] sm:text-sm font-black tabular-nums text-amber-300">02:00</span>
-      <span id="timerScorePill" class="flex shrink-0 items-center gap-1 rounded-md border border-slate-700/80 bg-slate-900/90 px-1.5 py-0.5 text-[10px] sm:px-2 sm:text-xs font-extrabold text-slate-200">
-        <span id="timerP0Name" class="max-w-[40px] sm:max-w-[84px] truncate text-slate-200">나</span>
-        <span id="timerP0Score" class="font-mono text-amber-300">0</span>
-        <span class="text-slate-500">:</span>
-        <span id="timerP1Score" class="font-mono text-sky-300">0</span>
-        <span id="timerP1Name" class="max-w-[40px] sm:max-w-[84px] truncate text-slate-200">상대</span>
-      </span>
-      <div class="h-1.5 flex-1 min-w-[20px] overflow-hidden rounded-full bg-slate-800">
+    <div class="mx-auto flex w-full max-w-5xl flex-wrap md:flex-nowrap items-center gap-x-2 gap-y-1.5 px-3 py-1.5 sm:px-4 md:pr-20">
+      <!-- Row 1 on Phone/Split View (Score + Mobile Status), Order 2 on Wide Duo -->
+      <div class="order-1 md:order-2 flex w-full md:w-auto items-center justify-between md:justify-start gap-2 min-w-0">
+        <span id="timerScorePill" class="flex shrink-0 items-center gap-1.5 rounded-md border border-slate-700/80 bg-slate-900/90 px-2 py-0.5 text-[11px] sm:text-xs font-extrabold text-slate-200">
+          <span id="timerP0Name" class="max-w-[76px] sm:max-w-[92px] truncate text-slate-200">나</span>
+          <span id="timerP0Score" class="font-mono text-amber-300">0</span>
+          <span class="text-slate-500">:</span>
+          <span id="timerP1Score" class="font-mono text-sky-300">0</span>
+          <span id="timerP1Name" class="max-w-[76px] sm:max-w-[92px] truncate text-slate-200">상대</span>
+        </span>
+        <span id="timerStatusBadgeMobile" class="hidden min-w-0 items-center gap-1 rounded-md border border-sky-400/40 bg-sky-500/15 px-2 py-0.5 text-[10px] font-bold text-sky-200">
+          <i data-lucide="radio" class="h-3 w-3 shrink-0 text-sky-300 animate-pulse-soft"></i>
+          <span id="timerStatusTextMobile" class="truncate">상대 힌트 작성 중</span>
+        </span>
+      </div>
+
+      <!-- Row 2 Left on Phone/Split View (Timer Label + Countdown), Order 1 on Wide Duo -->
+      <div class="order-2 md:order-1 flex shrink-0 items-center gap-1.5">
+        <span id="timerPhaseLabel" class="flex shrink-0 items-center gap-1 text-[11px] font-bold text-slate-300">
+          <i data-lucide="timer" class="h-3.5 w-3.5 text-amber-300"></i>
+          <span>힌트 제시</span>
+        </span>
+        <span id="timerText" class="shrink-0 rounded-md border border-amber-400/35 bg-slate-900/90 px-1.5 py-0.5 font-mono text-xs sm:text-sm font-black tabular-nums text-amber-300">02:00</span>
+      </div>
+
+      <!-- Row 2 Right on Phone/Split View (Full-width Progress Bar), Order 3 on Wide Duo -->
+      <div class="order-3 h-1.5 flex-1 min-w-[40px] overflow-hidden rounded-full bg-slate-800">
         <div id="timerProgressBar" class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-amber-400 to-red-500 transition-all duration-500" style="width: 100%"></div>
       </div>
-      <!-- Inline Opponent Status Pill (truncates smoothly inside Split View!) -->
-      <span id="timerStatusBadge" class="hidden min-w-0 max-w-[125px] sm:max-w-[240px] shrink items-center gap-1 rounded-md border border-sky-400/40 bg-sky-500/15 px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-[11px] font-bold text-sky-200">
+
+      <!-- Order 4 on Wide Duo ONLY (md+): Inline Status Pill on far right -->
+      <span id="timerStatusBadge" class="hidden md:order-4 shrink-0 items-center gap-1 rounded-md border border-sky-400/40 bg-sky-500/15 px-2 py-0.5 text-[11px] font-bold text-sky-200">
         <i data-lucide="radio" class="h-3 w-3 shrink-0 text-sky-300 animate-pulse-soft"></i>
-        <span id="timerStatusText" class="truncate">힌트 작성 중</span>
+        <span id="timerStatusText" class="max-w-[240px] truncate">상대 힌트 작성 중</span>
       </span>
     </div>
   </div>
@@ -2420,7 +2434,7 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
       stopTimer();
       if (state.view !== 'game') return;
       $('timerBox').classList.remove('hidden');
-      $('timerPhaseLabel').innerHTML = `<i data-lucide="clock" class="h-3.5 w-3.5 text-slate-400"></i><span class="hidden sm:inline">${escapeHtml(labelText)}</span>`;
+      $('timerPhaseLabel').innerHTML = `<i data-lucide="clock" class="h-3.5 w-3.5 text-slate-400"></i><span>${escapeHtml(labelText)}</span>`;
       const el = $('timerText');
       el.textContent = '--:--';
       el.className = 'shrink-0 rounded-md border border-slate-700 bg-slate-900/90 px-1.5 py-0.5 font-mono text-xs font-black tabular-nums text-slate-400 sm:text-sm';
@@ -2431,17 +2445,19 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
     }
 
     function setTimerStatusBadge(text = '') {
-      const badge = $('timerStatusBadge');
-      const txt = $('timerStatusText');
-      if (!badge || !txt) return;
+      const deskBadge = $('timerStatusBadge');
+      const deskTxt = $('timerStatusText');
+      const mobBadge = $('timerStatusBadgeMobile');
+      const mobTxt = $('timerStatusTextMobile');
       if (!text) {
-        badge.classList.add('hidden');
-        badge.classList.remove('flex');
+        if (deskBadge) { deskBadge.classList.add('hidden'); deskBadge.classList.remove('md:flex'); }
+        if (mobBadge) { mobBadge.classList.add('hidden'); mobBadge.classList.remove('flex', 'md:hidden'); }
         return;
       }
-      txt.textContent = text;
-      badge.classList.remove('hidden');
-      badge.classList.add('flex');
+      if (deskTxt) deskTxt.textContent = text;
+      if (deskBadge) { deskBadge.classList.add('hidden', 'md:flex'); }
+      if (mobTxt) mobTxt.textContent = text;
+      if (mobBadge) { mobBadge.classList.remove('hidden'); mobBadge.classList.add('flex', 'md:hidden'); }
     }
 
     function tickWallTimer() {
@@ -2504,7 +2520,7 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
       state.remainingSec = total;
       state.timerEndAt = Date.now() + total * 1000;
       $('timerBox').classList.remove('hidden');
-      $('timerPhaseLabel').innerHTML = `<i data-lucide="timer" class="h-3.5 w-3.5 text-amber-300"></i><span class="hidden sm:inline">${escapeHtml(labelText)}</span>`;
+      $('timerPhaseLabel').innerHTML = `<i data-lucide="timer" class="h-3.5 w-3.5 text-amber-300"></i><span>${escapeHtml(labelText)}</span>`;
       if (window.lucide) lucide.createIcons();
       updateTimerText();
       state.timerHandle = setInterval(tickWallTimer, 500);
