@@ -92,6 +92,48 @@
 
     /* Prevent iOS Safari auto-zoom on input focus & keep focused inputs below fixed timer bar */
     input, textarea, select { scroll-margin-top: 96px; }
+    /* Safari 27 / 27.1 (iPhone Duo) Progressive Enhancements */
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-anchor: auto;
+    }
+
+    /* Ultra-narrow iPhone Duo Split View / outer screen (382px CSS width) */
+    @media (max-width: 395px) {
+      #timerBox > div { padding-left: 10px; padding-right: 10px; }
+      #timerScorePill { font-size: 11px; padding-left: 6px; padding-right: 6px; }
+    }
+
+    /* Safari 27.1 Viewport Segments API: Book pose (2 horizontal segments across the fold) */
+    @media (horizontal-viewport-segments: 2) {
+      main {
+        max-width: 100% !important;
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+      }
+      #stageArena:not(.hidden) {
+        display: grid;
+        grid-template-columns:
+          minmax(0, calc(env(viewport-segment-width 0 0) - 16px))
+          minmax(0, calc(env(viewport-segment-width 1 0) - 16px));
+        column-gap: max(16px, calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0)));
+        justify-content: space-between;
+        align-items: start;
+      }
+      #stageArena > div {
+        grid-column: auto !important;
+        min-width: 0;
+      }
+    }
+
+    /* Safari 27.1 Device Posture API: Folded laptop/tent pose (2 vertical segments) */
+    @media (device-posture: folded) and (vertical-viewport-segments: 2) {
+      #stageArena:not(.hidden) {
+        row-gap: max(20px, calc(env(viewport-segment-top 0 1) - env(viewport-segment-bottom 0 0)));
+      }
+    }
+
     @media (max-width: 1024px) {
       input[type="text"], input[type="password"], input[type="search"], textarea, select {
         font-size: 16px !important;
@@ -2574,6 +2616,13 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
       }
       window.addEventListener('scroll', syncTimerViewport, { passive: true });
       window.addEventListener('resize', syncTimerViewport, { passive: true });
+      // Safari 27.1 Device Posture API: re-sync fixed timer bar immediately when folding/unfolding
+      if (typeof navigator !== 'undefined' && navigator.devicePosture && typeof navigator.devicePosture.addEventListener === 'function') {
+        navigator.devicePosture.addEventListener('change', () => {
+          syncTimerViewport();
+          setTimeout(syncTimerViewport, 150);
+        });
+      }
       const onFocusShift = () => {
         syncTimerViewport();
         setTimeout(syncTimerViewport, 120);
