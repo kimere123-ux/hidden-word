@@ -142,11 +142,11 @@
   </style>
 </head>
 <body class="antialiased selection:bg-amber-400/30 selection:text-amber-100" style="overflow-x: clip;">
-  <!-- VERY TOP Sticky Bar: 2 spacious lines on normal phone & Split View (< md), 1 sleek line on wide Duo/landscape (md+) -->
+  <!-- VERY TOP Fixed Bar: Ultra-slim 1 line (Phase + Timer + Bar) on Split View/Phone (< md), Full 1 line (+ Score + Status) on Wide Duo (md+) -->
   <div id="timerBox" class="hidden fixed top-0 left-0 right-0 z-50 w-full overflow-hidden border-b border-slate-800/90 bg-[#0b0e16]/95 backdrop-blur-md will-change-transform" style="padding-top: env(safe-area-inset-top, 0px);">
-    <div class="mx-auto flex w-full max-w-5xl flex-wrap md:flex-nowrap items-center gap-x-2 gap-y-1.5 px-3 py-1.5 sm:px-4 md:pr-20">
-      <!-- Row 1 on Phone/Split View (Score + Mobile Status), Order 2 on Wide Duo -->
-      <div class="order-1 md:order-2 flex w-full md:w-auto items-center justify-between md:justify-start gap-2 min-w-0">
+    <div class="mx-auto flex w-full max-w-5xl flex-nowrap items-center gap-x-2 px-3 py-1.5 sm:px-4">
+      <!-- Hidden on Split View/Phone (< md) for 1-line slim bar; shown as Order 2 on Wide Duo (md+) -->
+      <div class="hidden md:flex md:order-2 md:w-auto items-center justify-start gap-2 min-w-0">
         <span id="timerScorePill" class="flex shrink-0 items-center gap-1.5 rounded-md border border-slate-700/80 bg-slate-900/90 px-2 py-0.5 text-[11px] sm:text-xs font-extrabold text-slate-200">
           <span id="timerP0Name" class="max-w-[76px] sm:max-w-[92px] truncate text-slate-200">나</span>
           <span id="timerP0Score" class="font-mono text-amber-300">0</span>
@@ -1442,12 +1442,12 @@
         '2점: 아주 멀지만 기발한 상상으로 희미하게 스치는 약한 연상',
         '3점: 사전적 의미는 달라도 특정 상황·속담·유머·감정으로 살짝 연상되는 단어',
         '4점: 직접 유사하진 않지만 일상 경험이나 스토리로 제법 자연스럽게 이어지는 간접 연상어 (예: 시험-미역국, 도서관-졸음)',
-        '5점: 같은 큰 분야이거나 생활 속 장면에서 충분히 함께 떠오르는 연상어 (예: 월요일-커피, 돌고래-오호츠크해)',
+        '5점: 같은 큰 분야이거나 생활 속 장면·형태적 연상에서 충분히 함께 떠오르는 연상어 (예: 월요일-커피, 화장품-화장실)',
         '6점: 일상 문맥·특징·감각으로 자주 함께 언급되는 보통 연관어 (예: 돌고래-똑똑, 병원-냄새)',
         '7점: 명확한 관련성이 있어 바로 떠오르는 좋은 연관어·특징·상황 짝꿍',
-        '8점: 매우 밀접한 핵심 연관어·대표 장소·대표 특징·유명한 문화적 연상어',
-        '9점: 직계 짝꿍·핵심 원재료·대표 상징물·반의어·누구나 떠올리는 대표 연상 조합 (예: 비-파전, 겨울-군고구마, 돌고래-초음파)',
-        '10점: 동의어·유사어·직계 상위/하위어·본질적 핵심 재료 등 거의 같은 범주의 최상위 단어 (예: 태양-해, 엄마-어머니, 돌고래-고래, 밥-쌀)'
+        '8점: 매우 밀접한 핵심 연관어·직계 하위 품목·대표 장소·대표 특징 (예: 화장품-파운데이션, 화장품-파우치)',
+        '9점: 핵심 어근과 의미가 직접 이어지는 파생어·합성어·직계 상위어·본질적 핵심 원재료 (예: 화장품-화장, 요리사-요리, 축구장-축구, 밥-쌀)',
+        '10점: 사전적으로 거의 같은 뜻인 동의어·유사어·지칭 대상이 동일한 단어만 부여 (예: 태양-해, 엄마-어머니, 자동차-승용차)'
       ];
 
       // Smooth monotonic calibration mapping Decision 1 raw score (0.0~10.0) to Hidden Word 1.0~99.5% scale
@@ -1462,10 +1462,10 @@
           [5.0, 62.0],
           [6.5, 88.0],
           [7.5, 92.8],
-          [8.2, 95.6],
-          [8.8, 97.7],
-          [9.1, 98.6],
-          [9.5, 99.3],
+          [8.2, 95.8],
+          [8.8, 98.1],
+          [9.0, 98.6],
+          [9.5, 99.1],
           [10.0, 99.5]
         ];
         for (let i = 0; i < knots.length - 1; i++) {
@@ -1505,7 +1505,7 @@ JSON만 반환: {"reason": "한 문장 설명"}`;
           questions: {
             similarity: {
               type: 'score',
-              instructions: '한국어 단어 연상 게임(히든 워드) 심판으로서 두 단어의 연관도를 0~10단계로 평가하세요. 핵심 원칙: 사전적 의미가 다르거나 쌩뚱맞아 보여도, 한국어 일상·문화·속담·경험·감정으로 자연스럽게 연상되거나 관련이 있으면 진짜 직계 연관어보다는 낮더라도 합당한 중간 점수(3~7점)를 반드시 부여하세요. 전혀 연상 고리가 없는 완전 무관 단어만 0~1점을 줍니다. 또한 동음이의어·다의어(예: 주식, 밤, 배, 눈, 다리, 차, 말 등)는 가능한 여러 뜻 중 두 단어가 가장 강하게 연결되는 의미를 기준으로 평가하세요.',
+              instructions: '한국어 단어 연상 게임(히든 워드) 심판으로서 두 단어의 연관도를 0~10단계로 평가하세요. 핵심 원칙: 사전적 의미가 다르거나 쌩뚱맞아 보여도, 한국어 일상·문화·속담·경험·감정으로 자연스럽게 연상되거나 관련이 있으면 진짜 직계 연관어보다는 낮더라도 합당한 중간 점수(3~7점)를 반드시 부여하세요. 전혀 연상 고리가 없는 완전 무관 단어만 0~1점을 줍니다. 동음이의어·다의어(예: 주식, 밤, 배, 눈, 다리, 차, 말 등)는 가능한 여러 뜻 중 두 단어가 가장 강하게 연결되는 의미를 기준으로 평가하세요. 핵심 어근과 의미가 직접 이어지는 파생어·합성어(예: 화장품-화장, 요리사-요리, 축구장-축구)는 일반 하위 품목보다 높지만 완전 동의어(10점)보다는 한 단계 낮은 9점대로 평가하고, 뜻이 달라도 글자·어근이 겹치며 생활 속 접점이 있는 단어(예: 화장품-화장실)는 억지로 깎지 말고 자연스러운 중간~중상위 점수(5~6점)를 주세요.',
               criteria: DECISION1_CRITERIA
             }
           }
