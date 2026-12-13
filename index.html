@@ -3097,7 +3097,7 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
         markEnvelopeUsed(state.wordPool, state.envelopePack);
         renderEnvelopePicker(false);
       }
-      state.moraLevel = $('selectMoraLevel').value;
+      state.moraLevel = ($('selectMoraLevel') && $('selectMoraLevel').value) || 'hard';
 
       state.players = [
         { id: 'p0', name: p0Name, isAI: false, score: 0, pieces: state.initialPieces },
