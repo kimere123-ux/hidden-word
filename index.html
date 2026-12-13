@@ -6,6 +6,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="히든 워드" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=1" />
   <link rel="icon" type="image/png" href="./apple-touch-icon.png?v=1" />
   <title>HIDDEN WORD 1:1 — 데블스 플랜 AI 연관도 심리전</title>
@@ -199,6 +201,7 @@
           <div class="flex items-center gap-1">
             <span class="text-xs font-extrabold tracking-wider text-amber-300 sm:text-sm md:text-base whitespace-nowrap">HIDDEN WORD</span>
             <span class="rounded bg-amber-400/20 px-1 py-0.5 text-[10px] font-black text-amber-300">1:1</span>
+            <span id="appVersionBadge" class="rounded bg-slate-800/90 px-1.5 py-0.5 text-[10px] font-bold text-slate-300">v17</span>
             <span class="hidden rounded bg-red-500/20 px-1.5 py-0.5 text-[10px] font-bold text-red-300 lg:inline whitespace-nowrap">88~94% CUT</span>
           </div>
           <p class="hidden text-[11px] text-slate-400 md:block">Gemini AI 연관도 · 2자리 코드 실시간 1:1 대전</p>
@@ -219,6 +222,9 @@
 
         <button id="btnMute" type="button" class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-slate-800 bg-slate-900/70 text-slate-300 transition hover:border-slate-600 hover:text-white sm:h-8 sm:w-8" title="효과음 켜기/끄기">
           <i id="muteIcon" data-lucide="volume-2" class="h-3.5 w-3.5 sm:h-4 sm:w-4"></i>
+        </button>
+        <button id="btnForceReload" type="button" class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-slate-800 bg-slate-900/70 text-slate-300 transition hover:border-amber-400/60 hover:text-amber-200 sm:h-8 sm:w-8" title="최신 버전 강제 새로고침 (홈 화면 앱용)">
+          <i data-lucide="refresh-cw" class="h-3.5 w-3.5 sm:h-4 sm:w-4"></i>
         </button>
       </div>
     </div>
@@ -4987,6 +4993,18 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
       });
 
       // Mute & Modals
+            const btnForceReloadEl = $('btnForceReload');
+      if (btnForceReloadEl) {
+        btnForceReloadEl.addEventListener('click', () => {
+          try {
+            const u = new URL(window.location.href);
+            u.searchParams.set('_v', String(Date.now()));
+            window.location.replace(u.toString());
+          } catch (e) {
+            window.location.reload();
+          }
+        });
+      }
       $('btnMute').addEventListener('click', () => {
         const m = Sound.toggleMute();
         $('muteIcon').setAttribute('data-lucide', m ? 'volume-x' : 'volume-2');
