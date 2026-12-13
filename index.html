@@ -6,6 +6,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="히든 워드" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=1" />
+  <link rel="icon" type="image/png" href="./apple-touch-icon.png?v=1" />
   <title>HIDDEN WORD 1:1 — 데블스 플랜 AI 연관도 심리전</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -269,17 +271,17 @@
           </p>
         </button>
 
-        <!-- 1:1 AI MORA -->
-        <button id="cardModeAi" type="button" class="mode-card rounded-2xl border border-slate-700/80 bg-[#121622] p-4 text-left transition hover:border-sky-400/60">
+        <!-- 3~6P PARTY MODE -->
+        <button id="cardModeParty" type="button" class="mode-card rounded-2xl border border-slate-700/80 bg-[#121622] p-4 text-left transition hover:border-emerald-400/60">
           <div class="mb-2.5 flex items-center justify-between">
-            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-400/15 text-sky-300">
-              <i data-lucide="bot" class="h-5 w-5"></i>
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-400/15 text-emerald-300">
+              <i data-lucide="users" class="h-5 w-5"></i>
             </span>
-            <span class="rounded-full bg-sky-400/15 px-2 py-0.5 text-[10px] font-bold text-sky-300">혼자 빡겜</span>
+            <span class="rounded-full bg-emerald-400/15 px-2 py-0.5 text-[10px] font-bold text-emerald-300">3~6인 · 폰 여러 대</span>
           </div>
-          <h3 class="text-sm font-extrabold text-white">1:1 AI '모라' 대전</h3>
+          <h3 class="text-sm font-extrabold text-white">3~6인 단체전</h3>
           <p class="mt-1 text-[11px] leading-relaxed text-slate-400">
-            지능형 AI 모라와 번갈아 출제하고 추리하는 1:1 심리전 연습.
+            1명 출제 · 나머지 동시 추리! 풀 1~4 랜덤 배정으로 다같이 붙는 실시간 방.
           </p>
         </button>
 
@@ -380,30 +382,85 @@
             </div>
           </div>
 
-          <!-- PANEL B: 1:1 AI MORA SETUP -->
-          <div id="panelAiSetup" class="hidden space-y-4">
-            <div class="border-b border-slate-800 pb-3">
-              <h2 class="text-base font-black text-white">1:1 AI '모라' 대전 설정</h2>
-              <p class="text-xs text-slate-400">2라운드(동일 배점) 동안 모라와 번갈아 출제·추리 승부를 펼칩니다.</p>
-            </div>
-            <div class="grid gap-3 sm:grid-cols-2">
+          <!-- PANEL B: 3~6P PARTY ONLINE SETUP -->
+          <div id="panelPartySetup" class="hidden space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
               <div>
-                <label for="inputSoloName" class="mb-1 block text-xs font-semibold text-slate-300">내 닉네임</label>
-                <input id="inputSoloName" type="text" value="플레이어" maxlength="10" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white outline-none focus:border-amber-400" />
+                <h2 class="text-base font-black text-white">3~6인 단체전 (2자리 코드)</h2>
+                <p class="text-xs text-slate-400">최소 3명~최대 6명 동시 참가 · 1명 출제, 나머지 전원 동시 추리 (적중 5·4·2·1·1점)</p>
               </div>
-              <div>
-                <label for="selectMoraLevel" class="mb-1 block text-xs font-semibold text-slate-300">AI '모라' 성향</label>
-                <select id="selectMoraLevel" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white outline-none focus:border-amber-400">
-                  <option value="normal">표준 (치열한 심리전)</option>
-                  <option value="hard" selected>빡겜 (데블스 플랜 프로)</option>
-                  <option value="chaos">트렌드 모드 (대중 정착어 중심)</option>
-                </select>
+              <span id="partyStatusPill" class="rounded-full border border-emerald-400/40 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-bold text-emerald-300">대기 중</span>
+            </div>
+
+            <div>
+              <label for="inputPartyNick" class="mb-1 block text-xs font-semibold text-slate-300">내 닉네임</label>
+              <input id="inputPartyNick" type="text" value="플레이어" maxlength="10" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-base font-semibold text-white outline-none focus:border-emerald-400" />
+            </div>
+
+            <div class="grid gap-3.5 sm:grid-cols-2">
+              <!-- Create Party Room (Host) -->
+              <div class="rounded-2xl border border-emerald-400/35 bg-emerald-400/5 p-4 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold text-emerald-300">1. 단체 방 만들기 (호스트)</span>
+                  <span class="text-[10px] text-slate-400">3~6인 · 풀 랜덤</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <input id="inputPartyHostCode" type="text" inputmode="numeric" maxlength="2" placeholder="77" class="w-20 rounded-xl border border-emerald-400/50 bg-slate-950 py-2.5 text-center font-mono text-2xl font-black tracking-widest text-emerald-300 outline-none focus:border-emerald-300" />
+                  <button id="btnPartyRandomCode" type="button" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-700 bg-slate-900 text-slate-300 hover:border-emerald-400 hover:text-emerald-300" title="랜덤 2자리 코드">
+                    <i data-lucide="dices" class="h-5 w-5"></i>
+                  </button>
+                  <button id="btnCreatePartyRoom" type="button" class="flex-1 rounded-xl bg-emerald-400 py-3 text-xs font-black text-slate-950 transition hover:brightness-110">
+                    단체 방 열기
+                  </button>
+                </div>
+
+                <!-- Party Host Waiting Room -->
+                <div id="partyHostWaitingBox" class="hidden space-y-2.5 rounded-xl border border-emerald-400/40 bg-slate-950/90 p-3">
+                  <div class="flex items-center justify-between">
+                    <span id="partyHostCount" class="text-[11px] font-bold text-emerald-200">참가자 1 / 6명 (최소 3명)</span>
+                    <span id="partyHostCodeDisplay" class="font-mono text-lg font-black text-emerald-300">#00</span>
+                  </div>
+                  <div id="partyHostRoster" class="flex flex-wrap gap-1.5"></div>
+                  <input id="partyInviteUrlPreview" type="text" readonly class="w-full rounded-lg border border-slate-800 bg-slate-900/90 px-2.5 py-1.5 font-mono text-[11px] text-emerald-200 outline-none select-all" />
+                  <div class="flex gap-2">
+                    <button id="btnCopyPartyInvite" type="button" class="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-emerald-400/20 py-2 text-xs font-bold text-emerald-200 hover:bg-emerald-400/30">
+                      <i data-lucide="link" class="h-3.5 w-3.5"></i>
+                      <span id="copyPartyInviteLabel">초대 링크 복사</span>
+                    </button>
+                    <button id="btnCancelPartyRoom" type="button" class="rounded-lg border border-slate-700 px-3 py-2 text-xs text-slate-400 hover:text-red-300">
+                      취소
+                    </button>
+                  </div>
+                  <button id="btnStartPartyGame" type="button" disabled class="w-full cursor-not-allowed rounded-xl border border-slate-700 bg-slate-900 py-2.5 text-xs font-black text-slate-400 transition">
+                    최소 3명 모이면 시작 가능 (현재 1명)
+                  </button>
+                </div>
+              </div>
+
+              <!-- Join Party Room (Guest) -->
+              <div class="rounded-2xl border border-sky-400/35 bg-sky-500/5 p-4 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold text-sky-300">2. 단체 방 코드 입장</span>
+                  <span class="text-[10px] text-slate-400">API 키 불필요</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <input id="inputPartyJoinCode" type="text" inputmode="numeric" maxlength="2" placeholder="00" class="w-24 rounded-xl border border-sky-400/50 bg-slate-950 py-2.5 text-center font-mono text-2xl font-black tracking-widest text-sky-300 outline-none focus:border-sky-300" />
+                  <button id="btnJoinPartyRoom" type="button" class="flex-1 rounded-xl bg-sky-400 py-3 text-xs font-black text-slate-950 transition hover:brightness-110">
+                    방 입장
+                  </button>
+                </div>
+                <div id="partyGuestWaitingBox" class="hidden space-y-2 rounded-xl border border-sky-400/40 bg-slate-950/90 p-3 text-[11px]">
+                  <div class="flex items-center justify-between">
+                    <span id="partyGuestStatusText" class="font-bold text-sky-300 animate-pulse-soft">단체 방 연결 중...</span>
+                    <button id="btnCancelPartyJoin" type="button" class="text-slate-400 hover:text-red-300">나가기</button>
+                  </div>
+                  <div id="partyGuestRoster" class="flex flex-wrap gap-1.5"></div>
+                </div>
+                <p class="text-[11px] leading-relaxed text-slate-400">
+                  호스트가 알려준 <strong class="text-sky-200">2자리 코드</strong>로 입장하면 대기실에 모인 뒤, 호스트가 시작을 누르면 전원 동시에 시작됩니다.
+                </p>
               </div>
             </div>
-            <button id="btnStartAiMatch" type="button" class="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 py-3.5 text-sm font-black text-slate-950 shadow-lg transition hover:brightness-110">
-              <i data-lucide="play" class="h-4 w-4 fill-current"></i>
-              AI '모라'와 1:1 시작
-            </button>
           </div>
 
           <!-- PANEL C: 1:1 SAME DEVICE SETUP -->
@@ -476,6 +533,9 @@
             </div>
             <div id="envelopePackGrid" class="grid grid-cols-5 gap-1.5"></div>
           </div>
+          <div id="partyPoolNotice" class="hidden mt-3 rounded-xl border border-emerald-400/30 bg-emerald-950/20 px-3 py-2 text-[11px] text-emerald-200">
+            🎲 <strong>단체전 랜덤 배정:</strong> 선택한 <strong>단어 풀(1~4)</strong> 100단어 중에서 각 참가자에게 겹치지 않는 5단어가 랜덤 배정됩니다.
+          </div>
         </div>
 
         <!-- Right Sidebar: Lab & Quick Rules -->
@@ -496,12 +556,13 @@
           <div class="glass-card rounded-2xl p-5 space-y-2.5">
             <h3 class="flex items-center gap-2 text-sm font-bold text-white">
               <i data-lucide="flame" class="h-4 w-4 text-red-400"></i>
-              1:1 심리전 핵심 룰
+              심리전 핵심 룰
             </h3>
             <ul class="space-y-2 text-[11px] leading-relaxed text-slate-300">
-              <li>• <strong class="text-white">88% 컷 돌파:</strong> 출제자가 힌트를 낼 때마다 <strong class="text-sky-300">최고 점수 + 방금 낸 종합 점수</strong>가 실시간 공개됩니다.</li>
-              <li>• <strong class="text-white">최대 4차 배점:</strong> 정답 적중 <strong class="text-emerald-300">4·3·2·1점</strong> / 출제자 방어 <strong class="text-amber-300">1·1·2·3점</strong> (AI 해설은 출제자만 열람)</li>
-              <li>• <strong class="text-white">피스(Piece) 찬스:</strong> 추리할 때 피스 1개를 쓰면 정답을 <strong class="text-amber-300">2개</strong> 적을 수 있습니다.</li>
+              <li>• <strong class="text-white">차수별 컷(최대 5차):</strong> <strong class="text-red-300">88 / 88 / 92 / 93 / 94%</strong> 돌파 시 즉시 추리 단계로 전환됩니다.</li>
+              <li>• <strong class="text-white">1:1 배점:</strong> 적중 <strong class="text-emerald-300">7·5·3·2·1점</strong> / 방어 <strong class="text-amber-300">1·1·2·2·4점</strong></li>
+              <li>• <strong class="text-white">3~6인 단체전:</strong> 1명 출제·나머지 동시 추리 · 적중 <strong class="text-emerald-300">5·4·2·1·1점</strong> / 전원 오답 시 출제자 방어 <strong class="text-amber-300">1·1·2·2·4점</strong></li>
+              <li>• <strong class="text-white">피스(Piece):</strong> 추리 시 피스 1개로 정답 <strong class="text-amber-300">2개</strong> 동시 제출 가능.</li>
             </ul>
           </div>
         </div>
@@ -532,7 +593,7 @@
         </div>
 
         <!-- Compact 1:1 VS Bar -->
-        <div class="grid grid-cols-11 items-center gap-1.5">
+        <div id="scoreboard1v1" class="grid grid-cols-11 items-center gap-1.5">
           <div id="p0Card" class="col-span-5 rounded-xl border border-amber-400/60 bg-amber-400/10 px-2.5 py-1.5">
             <div class="flex items-center justify-between gap-1">
               <div class="min-w-0">
@@ -561,6 +622,8 @@
             </div>
           </div>
         </div>
+        <!-- Compact 3~6P Party Scoreboard -->
+        <div id="scoreboardParty" class="hidden grid grid-cols-2 sm:grid-cols-3 gap-1.5"></div>
       </div>
 
       <!-- Stage: Privacy Curtain (Same-device 1:1 only) -->
@@ -936,16 +999,16 @@
   <div id="modalRules" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
     <div class="glass-card w-full max-w-lg rounded-2xl p-5 sm:p-6 space-y-4 animate-slide-up">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-        <h3 class="text-base font-extrabold text-amber-300">히든 워드 1:1 공식 룰</h3>
+        <h3 class="text-base font-extrabold text-amber-300">히든 워드 공식 룰 (1:1 · 3~6인 단체전)</h3>
         <button id="btnCloseRules" type="button" class="text-slate-400 hover:text-white"><i data-lucide="x" class="h-5 w-5"></i></button>
       </div>
       <div class="max-h-[65vh] space-y-3 overflow-y-auto pr-1 text-xs leading-relaxed text-slate-300">
-        <p><strong class="text-white">1. 1:1 번갈아 진행:</strong> 총 2라운드(또는 단판)로 두 사람이 번갈아 출제·추리합니다. <strong class="text-amber-300">1·2라운드 모두 동일 배점</strong>입니다.</p>
-        <p><strong class="text-white">2. 고정 봉투 5단어:</strong> 매치마다 서로 다른 5단어 봉투가 배정되며, 라운드가 바뀌어도 유지되고 이미 선택한 단어는 목록에서 제외됩니다.</p>
+        <p><strong class="text-white">1. 진행 방식:</strong> <strong class="text-amber-300">1:1</strong>은 두 사람이 번갈아 출제·추리하며, <strong class="text-emerald-300">3~6인 단체전</strong>은 1명이 출제하고 나머지 전원이 동시에 추리합니다. 라운드마다 모든 참가자가 1회씩 출제하며 <strong class="text-amber-300">모든 라운드 동일 배점</strong>입니다.</p>
+        <p><strong class="text-white">2. 단어 배정:</strong> 1:1은 방장 전용 1~10번 봉투(각 5단어)를 쓰고, <strong class="text-emerald-300">3~6인 단체전</strong>은 선택한 단어 풀(1~4) 100단어 중에서 전원에게 5단어가 랜덤 배정됩니다.</p>
         <p><strong class="text-white">3. 힌트 제시 & 차수별 컷(최대 5차):</strong> 힌트를 낼 때마다 <strong class="text-sky-300">방금 낸 힌트 점수</strong>와 <strong class="text-amber-300">최고 유사도</strong>가 공개됩니다. <strong class="text-red-300">1·2차 88% / 3차 92% / 4차 93% / 5차 94%</strong>를 넘기면 즉시 추리 단계로 넘어가며, 각 차수 5회 안에 못 넘기거나 시간 초과 시 AI 강제 힌트(컷+2% 이상 중 최저 수준: 90/90/94/95/96%+)가 공개됩니다.</p>
-        <p><strong class="text-white">4. 정답 적중 & 피스(Piece):</strong> 추리자가 맞히면 <strong class="text-emerald-300">1차 +7점 / 2차 +5점 / 3차 +3점 / 4차 +2점 / 5차 +1점</strong>을 얻고 공수 교대합니다. 피스 1개를 쓰면 정답을 <strong class="text-amber-300">2개</strong> 적을 수 있습니다. (제한시간 종료 시 +5초 유예 후 입력한 단어 자동 제출)</p>
-        <p><strong class="text-white">5. 방어 연쇄 득점:</strong> 상대가 못 맞히면 출제자가 방어 점수(<strong class="text-amber-300">1차 +1점 → 2차 +1점 → 3차 +2점 → 4차 +2점 → 5차 +4점</strong>)를 얻고 최대 5차까지 이어집니다.</p>
-        <p><strong class="text-white">6. 동음이의어·다의어 기준:</strong> <strong class="text-sky-300">주식·배·밤·눈·다리·차·말</strong>처럼 뜻이 여러 개인 단어는 두 단어가 <strong class="text-amber-300">가장 강하게 연결되는 의미</strong>를 기준으로 점수를 매깁니다.</p>
+        <p><strong class="text-white">4. 정답 적중 & 피스(Piece):</strong> 1:1 적중 시 <strong class="text-emerald-300">7·5·3·2·1점</strong>, <strong class="text-emerald-300">3~6인 단체전 적중 시 5·4·2·1·1점</strong>(복수 정답자 전원 획득)을 얻고 다음 출제자로 넘어갑니다. 피스 1개를 쓰면 정답을 <strong class="text-amber-300">2개</strong> 적을 수 있습니다. (시간 종료 시 +5초 유예 후 자동 제출)</p>
+        <p><strong class="text-white">5. 방어 연쇄 득점:</strong> 추리자 전원이 못 맞히면 출제자가 방어 점수(<strong class="text-amber-300">1차 +1 → 2차 +1 → 3차 +2 → 4차 +2 → 5차 +4점</strong>)를 얻고 최대 5차까지 이어집니다.</p>
+        <p><strong class="text-white">6. 채점 기준:</strong> <strong class="text-sky-300">동음이의어·다의어</strong>는 가장 강하게 연결되는 의미를 기준으로 채점하며, <strong class="text-amber-300">완전 동의어는 99%+</strong>, <strong class="text-sky-300">어근 직결 파생어(화장품↔화장 등)는 98.5%대</strong>로 판정됩니다.</p>
       </div>
       <button id="btnCloseRulesBottom" type="button" class="w-full rounded-xl bg-slate-800 py-2.5 text-xs font-bold text-white hover:bg-slate-700">닫기</button>
     </div>
@@ -2083,6 +2146,9 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
         seenIds.clear();
         $('hostWaitingBox').classList.add('hidden');
         $('guestJoiningBox').classList.add('hidden');
+        if ($('partyHostWaitingBox')) $('partyHostWaitingBox').classList.add('hidden');
+        if ($('partyGuestWaitingBox')) $('partyGuestWaitingBox').classList.add('hidden');
+        if ($('partyStatusPill')) $('partyStatusPill').textContent = '대기 중';
         $('guestJoiningBox').classList.remove('flex');
         $('p2pStatusPill').textContent = '대기 중';
         $('p2pStatusPill').className = 'rounded-full border border-slate-700 bg-slate-900 px-2.5 py-1 text-[11px] font-bold text-slate-300';
@@ -2298,13 +2364,14 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
         }
       }
 
-      function getShareText(code) {
+      function getShareText(code, isParty = false) {
         const href = window.location.href || '';
+        const param = isParty ? 'party' : 'room';
         if (/^https?:\/\//.test(href)) {
           const base = href.split('?')[0].split('#')[0];
-          return { isUrl: true, text: `${base}?room=${code}` };
+          return { isUrl: true, text: `${base}?${param}=${code}` };
         }
-        return { isUrl: false, text: `히든 워드 1:1 방 코드: ${code}` };
+        return { isUrl: false, text: isParty ? `히든 워드 3~6인 단체전 방 코드: ${code}` : `히든 워드 1:1 방 코드: ${code}` };
       }
 
       async function createRoom(code, nick) {
@@ -2396,9 +2463,82 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
         }
       }
 
+      async function createPartyRoom(code, nick) {
+        cleanup();
+        await detectLocalServer();
+        roomCode = code;
+        role = 'host';
+        topic = RELAY_PREFIX + 'party-' + code;
+        sessionStartTs = Date.now();
+        connected = true;
+
+        const share = getShareText(code, true);
+        $('partyHostWaitingBox').classList.remove('hidden');
+        $('partyHostCodeDisplay').textContent = `#${code}`;
+        $('partyInviteUrlPreview').value = share.text;
+        $('copyPartyInviteLabel').textContent = share.isUrl ? '초대 링크 복사' : `단체 방 코드 [${code}] 복사`;
+        $('partyStatusPill').textContent = `단체방 #${code} 여는 중...`;
+
+        startPolling();
+        const r = await sendReliable({ type: 'party_host_ready', hostName: nick, hostId: clientId }, 3);
+        if (r.ok) {
+          $('partyStatusPill').textContent = `단체방 #${code} 모집 중`;
+          showToast(`단체 방 [#${code}] 오픈! 3~6명 모이면 시작 버튼을 누르세요.`, 'info');
+        } else {
+          $('partyStatusPill').textContent = `단체방 #${code} 오류(${r.status})`;
+          showToast(`단체 방 연결 오류(${r.status}). 네트워크를 확인해 주세요.`, 'error');
+        }
+      }
+
+      async function joinPartyRoom(code, nick) {
+        if (role === 'host' && roomCode === code && topic.includes('party-')) {
+          showToast(`현재 이 화면이 단체방 #${code} 호스트입니다!`, 'warn');
+          return;
+        }
+        cleanup();
+        await detectLocalServer();
+        roomCode = code;
+        role = 'guest';
+        topic = RELAY_PREFIX + 'party-' + code;
+        sessionStartTs = Date.now();
+
+        $('partyStatusPill').textContent = `단체방 #${code} 접속 중...`;
+        $('partyGuestWaitingBox').classList.remove('hidden');
+        $('partyGuestStatusText').textContent = `단체방 #${code} 입장 요청 중...`;
+
+        startPolling();
+        const r = await sendReliable({ type: 'party_guest_hello', name: nick, peerId: clientId }, 3);
+        if (!r.ok) {
+          showToast(`단체방 #${code} 연결 실패(${r.status}).`, 'error');
+          cleanup();
+          return;
+        }
+        let attempts = 0;
+        retryTimer = setInterval(async () => {
+          if (connected || role !== 'guest') {
+            clearInterval(retryTimer);
+            retryTimer = null;
+            return;
+          }
+          attempts++;
+          if (attempts >= 5) {
+            clearInterval(retryTimer);
+            retryTimer = null;
+            if (!connected && role === 'guest') {
+              showToast(`단체방 #${code} 호스트 응답 없음. 방 번호를 확인하세요.`, 'warn');
+              cleanup();
+            }
+            return;
+          }
+          await send({ type: 'party_guest_hello', name: nick, peerId: clientId });
+        }, 3000);
+      }
+
       return {
         createRoom,
         joinRoom,
+        createPartyRoom,
+        joinPartyRoom,
         reviveStream,
         send,
         sendReliable,
@@ -2407,6 +2547,8 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
         detectLocalServer,
         getShareText,
         setRelayBaseUrl: (u) => { if (u && !RELAY_HTTP_URLS.includes(u)) RELAY_HTTP_URLS.unshift(u); },
+        setConnected: (v) => { connected = Boolean(v); },
+        getClientId: () => clientId,
         isLocalServer: () => useLocalServer,
         isStreamActive: () => streamActive,
         getRole: () => role,
@@ -2448,8 +2590,16 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
       envelopeRerollsLeft: 3,
       guessLog: [],
       privacyNextFn: null,
-      lastResult: null
+      lastResult: null,
+      // 3~6P Party Mode State
+      partyRoster: [],         // [{ peerId, name, isHost }]
+      partyHands: {},          // { playerIndex: [5 words] }
+      partySubmissions: {},    // { playerIndex: { guesses, usedPiece, timedOut } }
+      partySubmittedSet: new Set(),
+      partyTimeoutFinalizeHandle: null
     };
+    function isPartyMode() { return state.mode === 'party'; }
+    function isRemoteMode() { return state.mode === 'online' || state.mode === 'party'; }
 
     const $ = id => document.getElementById(id);
 
@@ -2537,21 +2687,29 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
     }
 
     function setLobbyMode(mode) {
+      if (mode === 'ai') mode = 'party';
       state.mode = mode;
       Sound.click();
-      const styles = {
-        online: 'mode-card rounded-2xl border-2 border-amber-400/80 bg-[#161c2e] p-4 text-left transition',
-        ai: 'mode-card rounded-2xl border-2 border-sky-400/80 bg-[#131d2c] p-4 text-left transition',
-        local: 'mode-card rounded-2xl border-2 border-purple-400/80 bg-[#1a162b] p-4 text-left transition',
-        idle: 'mode-card rounded-2xl border border-slate-700/80 bg-[#121622] p-4 text-left transition hover:border-slate-500'
-      };
-      $('cardModeOnline').className = mode === 'online' ? styles.online : styles.idle;
-      $('cardModeAi').className = mode === 'ai' ? styles.ai : styles.idle;
-      $('cardModeLocal').className = mode === 'local' ? styles.local : styles.idle;
-
+      const map = { online: 'cardModeOnline', party: 'cardModeParty', local: 'cardModeLocal' };
+      Object.entries(map).forEach(([m, id]) => {
+        const el = $(id);
+        if (!el) return;
+        const activeBorder = m === 'party' ? 'border-emerald-400/80' : 'border-amber-400/80';
+        el.classList.remove('border-2', 'border-amber-400/80', 'border-emerald-400/80', 'bg-[#161c2e]', 'border', 'border-slate-700/80', 'bg-[#121622]');
+        if (m === mode) {
+          el.classList.add('border-2', activeBorder, 'bg-[#161c2e]');
+        } else {
+          el.classList.add('border', 'border-slate-700/80', 'bg-[#121622]');
+        }
+      });
       $('panelOnlineSetup').classList.toggle('hidden', mode !== 'online');
-      $('panelAiSetup').classList.toggle('hidden', mode !== 'ai');
+      if ($('panelPartySetup')) $('panelPartySetup').classList.toggle('hidden', mode !== 'party');
       $('panelLocalSetup').classList.toggle('hidden', mode !== 'local');
+      if ($('envelopePickerSection')) $('envelopePickerSection').classList.toggle('hidden', mode === 'party');
+      if ($('partyPoolNotice')) $('partyPoolNotice').classList.toggle('hidden', mode !== 'party');
+      if ($('selectRounds')) {
+        $('selectRounds').value = mode === 'party' ? '1' : '2';
+      }
     }
 
     // =========================================================================
@@ -2680,16 +2838,24 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
       if (state.arenaSub === 'hints') {
         if (rawRem <= 0) {
           stopTimer();
-          if (state.mode !== 'online' || isMySetterTurn()) {
+          if (!isRemoteMode() || isMySetterTurn()) {
             showToast('힌트 제한시간 종료! AI 최근접 단어가 공개됩니다.', 'warn');
             triggerForcedCutAndGuess('timeout');
           }
         }
       } else if (state.arenaSub === 'guess') {
-        if (state.guessSubmitted) { stopTimer(); return; }
-        if (rawRem <= -GUESS_GRACE_SEC) {
+        if (isPartyMode() && P2P.getRole() === 'host' && rawRem <= -(GUESS_GRACE_SEC + 2)) {
           stopTimer();
-          const isHumanGuesser = (state.mode === 'online')
+          finalizePartyGuessTimeout();
+          return;
+        }
+        if (state.guessSubmitted) {
+          if (!isPartyMode() || P2P.getRole() !== 'host') stopTimer();
+          return;
+        }
+        if (rawRem <= -GUESS_GRACE_SEC) {
+          if (!isPartyMode() || P2P.getRole() !== 'host') stopTimer();
+          const isHumanGuesser = isRemoteMode()
             ? !isMySetterTurn()
             : (getGuesser() && !getGuesser().isAI);
           if (!isHumanGuesser) return;
@@ -2703,15 +2869,19 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
             const autoGuesses = (state.usePieceActive && typed2) ? [typed1, typed2] : [typed1];
             const autoPiece = Boolean(state.usePieceActive && typed2);
             showToast('제한시간 종료 — 입력해 둔 정답을 자동 제출합니다!', 'info');
-            if (state.mode === 'online') {
+            if (isPartyMode()) {
+              submitPartyGuessLocal(autoGuesses, autoPiece, false);
+            } else if (state.mode === 'online') {
               P2P.sendReliable({ type: 'submit_guess', guesses: autoGuesses, usedPiece: autoPiece });
               setGuessWaitingCompact('정답 판정 중...', '· 출제자와 정답 대조 중');
             } else {
               resolveGuess(autoGuesses, autoPiece, true, false);
             }
           } else {
-            showToast('정답 제한시간 초과! 출제자 방어 성공으로 턴이 넘어갑니다.', 'warn');
-            if (state.mode === 'online') {
+            showToast('정답 제한시간 초과! 오답 처리됩니다.', 'warn');
+            if (isPartyMode()) {
+              submitPartyGuessLocal(['(시간 초과)'], false, true);
+            } else if (state.mode === 'online') {
               P2P.sendReliable({ type: 'submit_guess', guesses: ['(시간 초과)'], usedPiece: false, timedOut: true });
               setGuessWaitingCompact('시간 초과 처리 중...', '· 출제자 방어 성공 동기화 중');
             } else {
@@ -2787,13 +2957,13 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
     // 7. 1:1 GAME ENGINE + P2P SYNC
     // =========================================================================
     function isMySetterTurn() {
-      if (state.mode === 'online') return state.setterIndex === state.myIndex;
+      if (isRemoteMode()) return state.setterIndex === state.myIndex;
       if (state.mode === 'ai') return state.setterIndex === 0;
       return true;
     }
 
     function isMyGuesserTurn() {
-      if (state.mode === 'online') return state.setterIndex !== state.myIndex;
+      if (isRemoteMode()) return state.setterIndex !== state.myIndex;
       if (state.mode === 'ai') return state.setterIndex === 1;
       return true;
     }
@@ -2864,7 +3034,18 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
       const grid = $('rematchEnvelopeGrid');
       const poolSel = $('selectRematchPool');
       if (!box || !grid || !poolSel) return;
-      const isHostOrLocal = state.mode !== 'online' || P2P.getRole() === 'host';
+      const isHostOrLocal = !isRemoteMode() || P2P.getRole() === 'host';
+      if (isPartyMode()) {
+        if ($('rematchEnvelopeBox')) $('rematchEnvelopeBox').classList.toggle('hidden', !isHostOrLocal);
+        if ($('rematchEnvelopeGrid')) $('rematchEnvelopeGrid').classList.add('hidden');
+        const poolNum = String(($('selectRematchPool') && $('selectRematchPool').value) || state.wordPool || '1');
+        if ($('btnPlayAgain')) {
+          $('btnPlayAgain').textContent = isHostOrLocal ? `풀 ${poolNum} · 랜덤 단어로 단체 리매치 시작` : '방장 리매치 대기 중...';
+          $('btnPlayAgain').disabled = !isHostOrLocal;
+        }
+        return;
+      }
+      if ($('rematchEnvelopeGrid')) $('rematchEnvelopeGrid').classList.remove('hidden');
       box.classList.toggle('hidden', !isHostOrLocal);
       if ($('guestRematchWaitText')) $('guestRematchWaitText').classList.toggle('hidden', isHostOrLocal);
       if ($('btnPlayAgain')) $('btnPlayAgain').classList.toggle('hidden', !isHostOrLocal);
@@ -2928,6 +3109,192 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
       beginSetterTurn();
     }
 
+
+    function renderPartyRosterUI() {
+      const count = state.partyRoster.length;
+      const pillsHtml = state.partyRoster.map((p, idx) => `
+        <span class="inline-flex items-center gap-1 rounded-full border ${p.isHost ? 'border-amber-400/50 bg-amber-400/15 text-amber-200' : 'border-emerald-400/40 bg-emerald-500/15 text-emerald-200'} px-2.5 py-1 text-[11px] font-bold">
+          <span>${idx + 1}. ${escapeHtml(p.name)}${p.peerId === P2P.getClientId() ? ' (나)' : ''}</span>
+          ${p.isHost ? '<span class="text-[9px] text-amber-300">방장</span>' : ''}
+        </span>
+      `).join('');
+      if ($('partyHostCount')) $('partyHostCount').textContent = `참가자 ${count} / 6명 (최소 3명)`;
+      if ($('partyHostRoster')) $('partyHostRoster').innerHTML = pillsHtml;
+      if ($('partyGuestRoster')) $('partyGuestRoster').innerHTML = pillsHtml;
+      const btn = $('btnStartPartyGame');
+      if (btn) {
+        const ready = count >= 3;
+        btn.disabled = !ready;
+        btn.className = ready
+          ? 'w-full rounded-xl bg-gradient-to-r from-emerald-400 to-sky-400 py-2.5 text-xs font-black text-slate-950 shadow-lg transition hover:brightness-110'
+          : 'w-full cursor-not-allowed rounded-xl border border-slate-700 bg-slate-900 py-2.5 text-xs font-black text-slate-400 transition';
+        btn.textContent = ready ? `단체전 시작 (${count}명 · 풀 ${$('selectWordPool').value} 랜덤)` : `최소 3명 모이면 시작 가능 (현재 ${count}명)`;
+      }
+    }
+
+    function dealPartyHands(poolNum, playerCount) {
+      const pNum = Number(poolNum) || 1;
+      const poolWords = WORD_BANK.filter(w => Number(w.pool) === pNum).map(w => w.word);
+      const shuffled = fisherYatesShuffle(poolWords);
+      const hands = {};
+      for (let i = 0; i < playerCount; i++) {
+        hands[i] = shuffled.slice(i * 5, i * 5 + 5);
+      }
+      return hands;
+    }
+
+    function startPartyMatch(roster, cfg, hands) {
+      state.mode = 'party';
+      state.timerSec = Number(cfg.timerSec) || 0;
+      state.initialPieces = Number(cfg.initialPieces) || 2;
+      state.maxRounds = Number(cfg.maxRounds) || 1;
+      state.wordPool = String(cfg.wordPool || '1');
+      state.round = 1;
+      state.setterIndex = 0;
+      state.phase = 1;
+      state.partyHands = hands || {};
+      state.pickedWordsByPlayer = {};
+      state.partySubmissions = {};
+      state.partySubmittedSet = new Set();
+      state.players = roster.map((r, idx) => {
+        state.pickedWordsByPlayer[idx] = [];
+        return { name: r.name, peerId: r.peerId, score: 0, pieces: state.initialPieces, isAI: false };
+      });
+      const myIdx = state.players.findIndex(p => p.peerId === P2P.getClientId());
+      state.myIndex = myIdx >= 0 ? myIdx : 0;
+      switchView('game');
+      renderScoreboard();
+      beginSetterTurn();
+    }
+
+    function submitPartyGuessLocal(guesses, usedPiece, timedOut = false) {
+      if (P2P.getRole() === 'host') {
+        recordPartySubmission(state.myIndex, guesses, usedPiece, timedOut);
+        if (state.arenaSub === 'guess') {
+          const totalGuessers = Math.max(1, state.players.length - 1);
+          const done = Object.keys(state.partySubmissions).length;
+          setGuessWaitingCompact('내 정답 제출 완료!', `· 다른 추리자 대기 중 (${done}/${totalGuessers}명)`, 'check-circle');
+        }
+      } else {
+        P2P.sendReliable({
+          type: 'party_submit_guess',
+          playerIndex: state.myIndex,
+          guesses,
+          usedPiece,
+          timedOut
+        });
+        setGuessWaitingCompact('내 정답 제출 완료!', '· 다른 추리자들과 동시 판정 대기 중...', 'loader');
+      }
+    }
+
+    function recordPartySubmission(playerIndex, guesses, usedPiece, timedOut = false) {
+      if (state.arenaSub !== 'guess') return;
+      if (playerIndex === state.setterIndex) return;
+      if (state.partySubmissions[playerIndex]) return;
+      state.partySubmissions[playerIndex] = {
+        guesses: timedOut ? ['(시간 초과)'] : guesses,
+        usedPiece: timedOut ? false : Boolean(usedPiece),
+        timedOut: Boolean(timedOut)
+      };
+      state.partySubmittedSet.add(playerIndex);
+      const submittedIndices = Object.keys(state.partySubmissions).map(Number);
+      const totalGuessers = Math.max(1, state.players.length - 1);
+      P2P.send({ type: 'party_guess_progress', submittedIndices, totalGuessers });
+      renderScoreboard();
+      if (isMySetterTurn() || state.guessSubmitted) {
+        setGuessWaitingCompact(
+          isMySetterTurn() ? `추리자 ${totalGuessers}명 동시 추리 중` : '내 정답 제출 완료!',
+          `· 제출 현황 ${submittedIndices.length} / ${totalGuessers}명`,
+          'clock'
+        );
+      }
+      if (submittedIndices.length >= totalGuessers) {
+        resolvePartyGuesses();
+      }
+    }
+
+    function finalizePartyGuessTimeout() {
+      if (!isPartyMode() || P2P.getRole() !== 'host' || state.arenaSub !== 'guess') return;
+      for (let i = 0; i < state.players.length; i++) {
+        if (i === state.setterIndex) continue;
+        if (!state.partySubmissions[i]) {
+          state.partySubmissions[i] = { guesses: ['(시간 초과)'], usedPiece: false, timedOut: true };
+          state.partySubmittedSet.add(i);
+        }
+      }
+      resolvePartyGuesses();
+    }
+
+    let partyResolving = false;
+    async function resolvePartyGuesses() {
+      if (partyResolving || state.arenaSub !== 'guess') return;
+      partyResolving = true;
+      stopTimer();
+      try {
+        const secretWord = (P2P.getRole() === 'host' && !isMySetterTurn() && hostHiddenShadow)
+          ? hostHiddenShadow
+          : state.hiddenWord;
+        const target = normalizeWord(secretWord);
+        const uniqueWords = new Set();
+        Object.values(state.partySubmissions).forEach(sub => {
+          if (!sub.timedOut) {
+            (sub.guesses || []).forEach(w => {
+              const nw = normalizeWord(w);
+              if (nw && nw !== target) uniqueWords.add(w);
+            });
+          }
+        });
+        const scoreMap = {};
+        await Promise.all([...uniqueWords].map(async (w) => {
+          try {
+            const sim = await AiEngine.scoreSimilarity(secretWord, w);
+            scoreMap[w] = Number(sim.score) || 0;
+          } catch (e) {
+            scoreMap[w] = 0;
+          }
+        }));
+
+        const submissions = [];
+        const winners = [];
+        for (let i = 0; i < state.players.length; i++) {
+          if (i === state.setterIndex) continue;
+          const sub = state.partySubmissions[i] || { guesses: ['(시간 초과)'], usedPiece: false, timedOut: true };
+          const isTimeout = Boolean(sub.timedOut);
+          const scoredGuesses = isTimeout
+            ? [{ word: '시간 초과', score: 0 }]
+            : (sub.guesses || []).map(w => ({
+                word: w,
+                score: normalizeWord(w) === target ? 100.0 : (scoreMap[w] ?? 0)
+              }));
+          const hit = !isTimeout && scoredGuesses.some(sg => sg.score >= 100.0);
+          if (hit) winners.push(i);
+          submissions.push({
+            playerIndex: i,
+            name: state.players[i].name,
+            guesses: isTimeout ? ['시간 초과'] : sub.guesses,
+            scoredGuesses,
+            usedPiece: isTimeout ? false : Boolean(sub.usedPiece),
+            hit,
+            timedOut: isTimeout
+          });
+        }
+
+        const anyHit = winners.length > 0;
+        const resultPayload = {
+          isParty: true,
+          phase: state.phase,
+          submissions,
+          winners,
+          hit: anyHit,
+          revealedWord: (anyHit || state.phase >= MAX_PHASE) ? secretWord : null
+        };
+        P2P.sendReliable({ type: 'turn_result', result: resultPayload });
+        applyTurnResult(resultPayload);
+      } finally {
+        partyResolving = false;
+      }
+    }
+
     function renderScoreboard() {
       $('badgeRound').textContent = state.round === 2 ? 'ROUND 2' : 'ROUND 1';
       $('badgeRound').className = state.round === 2
@@ -2935,9 +3302,9 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
         : 'rounded-lg bg-amber-400/20 px-2.5 py-1 text-xs font-extrabold text-amber-300';
       $('badgePhase').textContent = `${state.phase}차 심리전`;
 
-      if (state.mode === 'online') {
+      if (isRemoteMode()) {
         $('badgeRoomInfo').classList.remove('hidden');
-        $('badgeRoomInfo').textContent = `방 #${P2P.getRoomCode()}`;
+        $('badgeRoomInfo').textContent = isPartyMode() ? `단체 #${P2P.getRoomCode()} (${state.players.length}인)` : `방 #${P2P.getRoomCode()}`;
         $('btnSyncNow').classList.remove('hidden');
         $('btnSyncNow').classList.add('flex');
       } else {
@@ -2945,6 +3312,54 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
         $('btnSyncNow').classList.add('hidden');
       }
 
+      if (isPartyMode()) {
+        if ($('scoreboard1v1')) $('scoreboard1v1').classList.add('hidden');
+        const partySb = $('scoreboardParty');
+        if (partySb) {
+          partySb.classList.remove('hidden');
+          partySb.innerHTML = state.players.map((p, idx) => {
+            const isSet = idx === state.setterIndex;
+            const isMe = idx === state.myIndex;
+            const submitted = state.arenaSub === 'guess' && !isSet && state.partySubmittedSet && state.partySubmittedSet.has(idx);
+            const cardCls = isSet
+              ? 'border-amber-400/65 bg-amber-400/12'
+              : submitted
+                ? 'border-emerald-400/50 bg-emerald-950/30'
+                : isMe
+                  ? 'border-sky-400/45 bg-slate-900/90'
+                  : 'border-slate-800 bg-slate-950/75';
+            const roleBadge = isSet
+              ? '<span class="rounded bg-amber-400/25 px-1 py-0.5 text-[9px] font-black text-amber-200">출제</span>'
+              : submitted
+                ? '<span class="rounded bg-emerald-500/25 px-1 py-0.5 text-[9px] font-black text-emerald-200">제출✓</span>'
+                : '<span class="rounded bg-sky-400/20 px-1 py-0.5 text-[9px] font-black text-sky-300">추리</span>';
+            return `
+              <div class="rounded-xl border px-2.5 py-1.5 ${cardCls}">
+                <div class="flex items-center justify-between gap-1">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1">
+                      <span class="truncate text-xs font-extrabold text-white">${escapeHtml(p.name)}${isMe ? ' (나)' : ''}</span>
+                      ${roleBadge}
+                    </div>
+                    <div class="text-[10px] text-slate-400">피스 ${'🪙'.repeat(p.pieces) || '0'}</div>
+                  </div>
+                  <div class="text-base font-black tabular-nums ${isSet ? 'text-amber-300' : 'text-white'}">${p.score}</div>
+                </div>
+              </div>`;
+          }).join('');
+        }
+        // Compact Duo top bar score summary for Party mode
+        const leader = [...state.players].sort((a, b) => b.score - a.score)[0];
+        const me = state.players[state.myIndex] || state.players[0];
+        if ($('timerP0Name')) $('timerP0Name').textContent = `1위 ${leader.name}`;
+        if ($('timerP0Score')) $('timerP0Score').textContent = leader.score;
+        if ($('timerP1Score')) $('timerP1Score').textContent = me.score;
+        if ($('timerP1Name')) $('timerP1Name').textContent = `나 (${state.players.length}인)`;
+        return;
+      }
+
+      if ($('scoreboard1v1')) $('scoreboard1v1').classList.remove('hidden');
+      if ($('scoreboardParty')) $('scoreboardParty').classList.add('hidden');
       const [p0, p1] = state.players;
       const p0IsSetter = state.setterIndex === 0;
 
@@ -3042,6 +3457,25 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
     }
 
     function drawEnvelopeWords(excludePrevious = false) {
+      if (isPartyMode()) {
+        const used = (state.pickedWordsByPlayer && state.pickedWordsByPlayer[state.setterIndex]) || [];
+        const hand = (state.partyHands && state.partyHands[state.setterIndex]) || [];
+        state.envelopeWords = hand.filter(w => !used.includes(w));
+        const grid = $('envelopeWordGrid');
+        grid.innerHTML = '';
+        state.envelopeWords.forEach((word, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'group rounded-xl border border-slate-700/80 bg-slate-950/90 p-3.5 text-center transition hover:border-amber-400 hover:bg-amber-400/10';
+          btn.innerHTML = `
+            <div class="text-[10px] font-bold text-slate-500 group-hover:text-amber-300">#${i + 1}</div>
+            <div class="mt-1 text-base font-black text-white group-hover:text-amber-200">${escapeHtml(word)}</div>
+          `;
+          btn.addEventListener('click', () => selectHiddenWord(word));
+          grid.appendChild(btn);
+        });
+        return;
+      }
       if (!state.sessionShownWords) state.sessionShownWords = new Set();
       if (excludePrevious && Array.isArray(state.envelopeWords)) {
         state.envelopeWords.forEach(w => state.sessionShownWords.add(w));
@@ -3094,7 +3528,7 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
 
       const setter = state.players[state.setterIndex];
 
-      if (state.mode === 'online') {
+      if (isRemoteMode()) {
         if (isMySetterTurn()) {
           $('pickWordHeader').textContent = `${setter.name}님(출제자), 히든 워드를 고르세요`;
           drawEnvelopeWords();
@@ -3136,7 +3570,7 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
       Sound.click();
       state.hiddenWord = clean;
 
-      if (state.mode === 'online') {
+      if (isRemoteMode()) {
         // Tell opponent we sealed our word (never send the actual word unless guest needs host to score)
         // If Guest is setter, send word to Host ONLY for Gemini scoring (Host UI never displays it!)
         P2P.sendReliable({
@@ -3155,8 +3589,8 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
       $('guessPanel').classList.add('hidden');
       $('turnResultPanel').classList.add('hidden');
 
-      const showHumanHints = (state.mode === 'online') ? isMySetterTurn() : !setter.isAI;
-      const showRemoteWait = (state.mode === 'online') && !isMySetterTurn();
+      const showHumanHints = isRemoteMode() ? isMySetterTurn() : !setter.isAI;
+      const showRemoteWait = isRemoteMode() && !isMySetterTurn();
       const showMoraSetter = (state.mode === 'ai') && setter.isAI;
 
       $('humanHintControls').classList.toggle('hidden', !showHumanHints);
@@ -3188,7 +3622,7 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
     }
 
     function canSeeHintReason() {
-      if (state.mode === 'online' || state.mode === 'ai') return isMySetterTurn();
+      if (isRemoteMode() || state.mode === 'ai') return isMySetterTurn();
       return state.arenaSub === 'hints';
     }
 
@@ -3201,7 +3635,7 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
       if ($('simMeterTrack')) $('simMeterTrack').style.background = `linear-gradient(90deg, #1e293b 0%, #1e293b ${curCut}%, rgba(239, 68, 68, 0.35) ${curCut}%, rgba(239, 68, 68, 0.52) 100%)`;
       if ($('hintInputCutLabel')) $('hintInputCutLabel').textContent = `힌트 단어 제시 (${curCut}% 돌파 시 추리 단계로)`;
       if ($('remoteSetterCutText')) $('remoteSetterCutText').textContent = `· ${curCut}% 돌파 시 추리 시작`;
-      if (state.arenaSub === 'hints' && state.mode === 'online' && !isMySetterTurn()) setTimerStatusBadge(`상대 힌트 작성 중 · ${curCut}% CUT`);
+      if (state.arenaSub === 'hints' && isRemoteMode() && !isMySetterTurn()) setTimerStatusBadge(`상대 힌트 작성 중 · ${curCut}% CUT`);
       if ($('guessCutBannerText')) $('guessCutBannerText').textContent = `${curCut}% 컷 돌파 · 정답 유추!`;
       const forcedHint = phaseHints.find(h => h.forced);
       const normalCount = phaseHints.filter(h => !h.forced).length;
@@ -3336,7 +3770,7 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
 
       try {
         // In Online mode, if Guest is setter and Guest has no Gemini key, ask Host to score via Host's Gemini API!
-        if (state.mode === 'online' && P2P.getRole() === 'guest' && !AiEngine.isGeminiActive()) {
+        if (isRemoteMode() && P2P.getRole() === 'guest' && !AiEngine.isGeminiActive()) {
           $('inputHintWord').value = '';
           P2P.send({ type: 'request_host_score', word });
           showToast('호스트 Gemini AI로 유사도를 계산하는 중...', 'info');
@@ -3383,7 +3817,7 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
       const cutTarget = getPhaseCutline(state.phase);
       const brokeCut = hintObj.score >= cutTarget;
 
-      if (broadcast && state.mode === 'online') {
+      if (broadcast && isRemoteMode()) {
         // Fire-and-forget reliable send in background so the setter UI never freezes for 30s!
         P2P.sendReliable({
           type: 'hint_scored',
@@ -3431,14 +3865,14 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
 
     async function triggerForcedCutAndGuess(cause = 'limit') {
       if (state.arenaSub !== 'hints') return;
-      if (state.mode === 'online' && P2P.getRole() === 'guest' && !AiEngine.isGeminiActive()) {
+      if (isRemoteMode() && P2P.getRole() === 'guest' && !AiEngine.isGeminiActive()) {
         P2P.send({ type: 'request_host_forced', cause });
         return;
       }
       const forced = await AiEngine.getForcedTopHint(state.hiddenWord, state.hints);
       const hintObj = { ...forced, phase: state.phase, forced: true, forcedBy: cause };
       state.hints.push(hintObj);
-      if (state.mode === 'online') {
+      if (isRemoteMode()) {
         P2P.sendReliable({
           type: 'hint_scored',
           hint: { ...hintObj, reason: '' },
@@ -3476,6 +3910,7 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
     // 8. GUESSING & 1:1 SCORING
     // =========================================================================
     function getGuesser() {
+      if (isPartyMode()) return state.players[state.myIndex] || state.players[0];
       return state.players[1 - state.setterIndex];
     }
 
@@ -3503,6 +3938,18 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
       const guesser = getGuesser();
       const curCut = getPhaseCutline(state.phase);
 
+      if (isPartyMode()) {
+        state.partySubmissions = {};
+        state.partySubmittedSet = new Set();
+        renderScoreboard();
+        if (isMyGuesserTurn()) {
+          openHumanGuessForm(state.players[state.myIndex]);
+        } else {
+          const totalGuessers = Math.max(1, state.players.length - 1);
+          setGuessWaitingCompact(`${curCut}% 돌파 · 추리자 ${totalGuessers}명 동시 추리 중`, `· 제출 현황 0 / ${totalGuessers}명`, 'clock');
+        }
+        return;
+      }
       if (state.mode === 'online') {
         if (isMyGuesserTurn()) {
           openHumanGuessForm(guesser);
@@ -3562,7 +4009,9 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
       Sound.click();
       const guesses = state.usePieceActive ? [g1, g2] : [g1];
 
-      if (state.mode === 'online') {
+      if (isPartyMode()) {
+        submitPartyGuessLocal(guesses, state.usePieceActive, false);
+      } else if (state.mode === 'online') {
         P2P.sendReliable({ type: 'submit_guess', guesses, usedPiece: state.usePieceActive });
         setGuessWaitingCompact('정답 판정 중...', '· 출제자와 정답 대조 중', 'loader');
       } else {
@@ -3593,7 +4042,15 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
             <span class="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-300">${entry.phase}차 시도</span>
             <span class="text-[11px] font-bold ${entry.hit ? 'text-emerald-300' : 'text-slate-400'}">${entry.hit ? '✅ 정답 적중' : '❌ 오답'}</span>
           </div>
-          <div class="flex flex-wrap gap-1.5">${itemsHtml}</div>
+          <div class="flex flex-wrap gap-1.5">${
+            entry.partyRows
+              ? entry.partyRows.map(pr => `<div class="flex w-full flex-wrap items-center justify-between gap-1 rounded-lg bg-slate-900/70 px-2 py-1"><span class="font-bold text-slate-300">${escapeHtml(pr.name)}</span><div class="flex flex-wrap items-center gap-1">${(pr.scoredGuesses||[]).map(sg => {
+                  const pct = typeof sg.score === 'number' ? `${sg.score.toFixed(1)}%` : '—';
+                  const pctCls = sg.score >= 100 ? 'text-emerald-300' : sg.score >= CUTLINE ? 'text-red-300' : sg.score >= 75 ? 'text-amber-300' : 'text-sky-300';
+                  return `<span class="inline-flex items-center gap-1 rounded border border-slate-700/80 bg-slate-950 px-1.5 py-0.5 font-bold text-white">"${escapeHtml(sg.word)}" <span class="font-mono ${pctCls}">${pct}</span></span>`;
+                }).join(' ')} <span>${pr.hit ? '✅' : '❌'}</span></div></div>`).join('')
+              : itemsHtml
+          }</div>
         `;
         box.appendChild(row);
       });
@@ -3642,8 +4099,95 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
       $('turnResultPanel').classList.remove('hidden');
 
       const setter = state.players[state.setterIndex];
+      const multiplier = 1; // 모든 라운드 동일 배점
+
+      if (res.isParty || isPartyMode()) {
+        const subs = Array.isArray(res.submissions) ? res.submissions : [];
+        const winners = Array.isArray(res.winners) ? res.winners : [];
+        const partyHitTable = { 1: 5, 2: 4, 3: 2, 4: 1, 5: 1 };
+        const defenseScoreTable = { 1: 1, 2: 1, 3: 2, 4: 2, 5: 4 };
+
+        subs.forEach(s => {
+          const p = state.players[s.playerIndex];
+          if (p && s.usedPiece && p.pieces > 0) p.pieces--;
+        });
+
+        const entryPhase = res.phase || state.phase;
+        if (!state.guessLog.some(e => e.phase === entryPhase)) {
+          state.guessLog.push({ phase: entryPhase, hit: winners.length > 0, partyRows: subs, scoredGuesses: [] });
+        }
+        renderGuessLog();
+
+        $('resultGuessesList').innerHTML = subs.map(s => `
+          <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3.5 py-2 text-xs ${
+            s.hit ? 'border-emerald-400/50 bg-emerald-950/30 text-emerald-200' : 'border-slate-800 bg-slate-950/70 text-slate-300'
+          }">
+            <div>
+              <span class="font-bold">${escapeHtml(s.name)}</span>
+              ${s.usedPiece ? '<span class="ml-1 rounded bg-amber-400/20 px-1.5 py-0.5 text-[10px] text-amber-300">피스 사용</span>' : ''}
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 font-extrabold">
+              ${(s.scoredGuesses || []).map(sg => `"${escapeHtml(sg.word)}"${typeof sg.score === 'number' ? ` <span class="font-mono text-sky-300">(${sg.score.toFixed(1)}%)</span>` : ''}`).join(' / ')}
+              <span class="ml-1">${s.hit ? '✅ 정답!' : '❌ 오답'}</span>
+            </div>
+          </div>
+        `).join('');
+
+        if (winners.length > 0) {
+          const hitPts = partyHitTable[state.phase] || 1;
+          const winnerNames = [];
+          winners.forEach(idx => {
+            if (state.players[idx]) {
+              state.players[idx].score += hitPts;
+              winnerNames.push(state.players[idx].name);
+            }
+          });
+          Sound.win();
+          $('resultTag').textContent = `${state.phase}차 정답 적중!`;
+          $('resultTag').className = 'rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-xs font-bold text-emerald-300';
+          $('resultHeadline').textContent = `${winnerNames.join(', ')} 정답 적중!`;
+          $('resultSubtext').innerHTML = `히든 워드는 <strong class="text-amber-300">"${escapeHtml(res.revealedWord || state.hiddenWord)}"</strong>였습니다. (단체전 적중 5·4·2·1·1점)`;
+          $('resultPointsValue').textContent = `각 +${hitPts}점`;
+          $('btnNextStep').textContent = '다음 출제자로 넘어가기';
+          $('btnNextStep').dataset.action = 'nextSetter';
+        } else {
+          const defPts = defenseScoreTable[state.phase] || 1;
+          setter.score += defPts;
+          Sound.win();
+          $('resultTag').textContent = `${state.phase}차 전원 방어 성공!`;
+          $('resultTag').className = 'rounded-full bg-amber-400/20 px-2.5 py-0.5 text-xs font-bold text-amber-300';
+          $('resultHeadline').textContent = `${setter.name} 철벽 방어!`;
+          $('resultPointsValue').textContent = `+${defPts}점`;
+          if (state.phase < MAX_PHASE) {
+            const nextDef = defenseScoreTable[state.phase + 1] || 1;
+            $('resultSubtext').textContent = `추리자 전원 오답! 히든 워드는 유지되며 ${state.phase + 1}차 심리전으로 이어집니다. (${state.phase + 1}차 방어 시 +${nextDef}점)`;
+            $('btnNextStep').textContent = `${state.phase + 1}차 힌트 계속 진행`;
+            $('btnNextStep').dataset.action = 'nextPhase';
+          } else {
+            $('resultSubtext').innerHTML = `5차까지 전원 완벽 방어! 히든 워드는 <strong class="text-amber-300">"${escapeHtml(res.revealedWord || state.hiddenWord)}"</strong>였습니다.`;
+            $('btnNextStep').textContent = '다음 출제자로 넘어가기';
+            $('btnNextStep').dataset.action = 'nextSetter';
+          }
+        }
+
+        const nextBtn = $('btnNextStep');
+        const isNextPhase = nextBtn.dataset.action === 'nextPhase';
+        const canControl = isNextPhase ? isMySetterTurn() : (P2P.getRole() === 'host' || isMySetterTurn());
+        if (!canControl) {
+          nextBtn.disabled = true;
+          nextBtn.className = 'w-full cursor-not-allowed rounded-xl border border-slate-700 bg-slate-900 py-3 text-xs font-bold text-slate-400';
+          nextBtn.textContent = isNextPhase
+            ? `${setter.name}님(출제자)이 ${state.phase + 1}차 힌트를 시작하기를 기다리는 중...`
+            : '방장 또는 출제자가 다음 턴으로 넘어가기를 기다리는 중...';
+        } else {
+          nextBtn.disabled = false;
+          nextBtn.className = 'w-full rounded-xl bg-amber-400 py-3 text-sm font-black text-slate-950 transition hover:brightness-110';
+        }
+        renderScoreboard();
+        return;
+      }
+
       const guesser = getGuesser();
-      const multiplier = 1; // 1라운드·2라운드 동일 배점
 
       if (res.usedPiece && guesser.pieces > 0) guesser.pieces--;
 
@@ -3723,10 +4267,10 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
     function advanceAfterResult(broadcast = true) {
       if (state.arenaSub !== 'result') return;
       const action = $('btnNextStep').dataset.action;
-      if (broadcast && state.mode === 'online' && action === 'nextPhase' && !isMySetterTurn()) return;
+      if (broadcast && isRemoteMode() && action === 'nextPhase' && !isMySetterTurn()) return;
       Sound.click();
       const fromMeta = { fromRound: state.round, fromSetter: state.setterIndex, fromPhase: state.phase };
-      if (broadcast && state.mode === 'online') {
+      if (broadcast && isRemoteMode()) {
         P2P.sendReliable({ type: 'advance_step', action, ...fromMeta });
       }
       if (action === 'nextPhase') {
@@ -3738,7 +4282,7 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
       }
 
       state.setterIndex++;
-      if (state.setterIndex >= 2) {
+      if (state.setterIndex >= state.players.length) {
         if (state.round < state.maxRounds) {
           state.round++;
           state.setterIndex = 0;
@@ -3758,7 +4302,7 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
       const ranked = [...state.players].sort((a, b) => b.score - a.score || b.pieces - a.pieces);
       const tie = ranked[0].score === ranked[1].score;
       $('finalWinnerTitle').textContent = tie ? '무승부! 명승부였습니다!' : `최종 우승: ${ranked[0].name}!`;
-      $('finalWinnerDesc').textContent = `${state.maxRounds}라운드 1:1 심리전 결과 (${ranked[0].score} : ${ranked[1].score})`;
+      $('finalWinnerDesc').textContent = isPartyMode() ? `${state.maxRounds}라운드 ${state.players.length}인 단체전 최종 순위` : `${state.maxRounds}라운드 1:1 심리전 결과 (${ranked[0].score} : ${ranked[1].score})`;
 
       const list = $('finalRankList');
       list.innerHTML = '';
@@ -3790,7 +4334,7 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
     // 9. P2P REMOTE MESSAGE HANDLER
     // =========================================================================
     function broadcastStateSnapshot() {
-      if (state.mode !== 'online' || state.view !== 'game') return;
+      if (!isRemoteMode() || state.view !== 'game') return;
       P2P.sendReliable({
         type: 'state_sync',
         round: state.round,
@@ -3810,6 +4354,96 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
 
     async function handleRemoteMessage(msg) {
       if (!msg || !msg.type) return;
+
+
+      // === 3~6P PARTY ROOM MESSAGES ===
+      if (msg.type === 'party_guest_hello' && P2P.getRole() === 'host') {
+        if (state.view === 'game') {
+          P2P.send({ type: 'party_join_rejected', targetId: msg.peerId, reason: '이미 게임이 시작된 방입니다.' });
+          return;
+        }
+        const nick = (msg.name || '참가자').trim().slice(0, 10);
+        const existing = state.partyRoster.find(p => p.peerId === msg.peerId);
+        if (!existing) {
+          if (state.partyRoster.length >= 6) {
+            P2P.send({ type: 'party_join_rejected', targetId: msg.peerId, reason: '정원(6명)이 가득 찼습니다.' });
+            return;
+          }
+          state.partyRoster.push({ peerId: msg.peerId, name: nick, isHost: false });
+          showToast(`${nick}님이 단체 방에 입장했습니다! (${state.partyRoster.length}/6명)`, 'info');
+        } else {
+          existing.name = nick;
+        }
+        renderPartyRosterUI();
+        P2P.sendReliable({ type: 'party_roster_update', roster: state.partyRoster });
+        return;
+      }
+
+      if (msg.type === 'party_join_rejected' && P2P.getRole() === 'guest') {
+        if (msg.targetId && msg.targetId !== P2P.getClientId()) return;
+        showToast(msg.reason || '입장할 수 없는 방입니다.', 'error');
+        P2P.cleanup();
+        return;
+      }
+
+      if (msg.type === 'party_roster_update' && P2P.getRole() === 'guest') {
+        if (state.view === 'game') return;
+        if (Array.isArray(msg.roster)) {
+          state.partyRoster = msg.roster;
+          if (msg.roster.some(p => p.peerId === P2P.getClientId())) {
+            P2P.setConnected(true);
+            if ($('partyStatusPill')) $('partyStatusPill').textContent = `단체방 #${P2P.getRoomCode()} 입장 완료`;
+            if ($('partyGuestStatusText')) $('partyGuestStatusText').textContent = `입장 완료 (${msg.roster.length}/6명) · 호스트 시작 대기 중...`;
+          }
+          renderPartyRosterUI();
+        }
+        return;
+      }
+
+      if (msg.type === 'party_match_start' && P2P.getRole() === 'guest') {
+        if (state.view === 'game') return;
+        P2P.setConnected(true);
+        startPartyMatch(msg.roster || [], msg.cfg || {}, msg.hands || {});
+        return;
+      }
+
+      if (msg.type === 'party_submit_guess' && P2P.getRole() === 'host') {
+        recordPartySubmission(msg.playerIndex, msg.guesses, msg.usedPiece, Boolean(msg.timedOut));
+        return;
+      }
+
+      if (msg.type === 'party_guess_progress') {
+        if (state.arenaSub !== 'guess') return;
+        state.partySubmittedSet = new Set(Array.isArray(msg.submittedIndices) ? msg.submittedIndices : []);
+        renderScoreboard();
+        if (isMySetterTurn() || state.guessSubmitted) {
+          const total = msg.totalGuessers || Math.max(1, state.players.length - 1);
+          setGuessWaitingCompact(
+            isMySetterTurn() ? `추리자 ${total}명 동시 추리 중` : '내 정답 제출 완료!',
+            `· 제출 현황 ${state.partySubmittedSet.size} / ${total}명`,
+            'clock'
+          );
+        }
+        return;
+      }
+
+      if (msg.type === 'party_rematch_start') {
+        if (msg.rematchId && state.lastRematchId === msg.rematchId) return;
+        state.lastRematchId = msg.rematchId || Date.now();
+        P2P.reviveStream();
+        state.wordPool = String(msg.wordPool || '1');
+        state.partyHands = msg.hands || {};
+        state.pickedWordsByPlayer = {};
+        state.players.forEach((p, idx) => {
+          p.score = 0;
+          p.pieces = state.initialPieces;
+          state.pickedWordsByPlayer[idx] = [];
+        });
+        state.round = 1;
+        state.setterIndex = 0;
+        beginSetterTurn();
+        return;
+      }
 
       if (msg.type === 'guest_hello' && P2P.getRole() === 'host') {
         if (state.view === 'game') return;
@@ -3943,11 +4577,11 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
 
       if (msg.type === 'state_sync') {
         if (state.view !== 'game') return;
-        if (Array.isArray(msg.players) && msg.players.length === 2) {
-          state.players[0].score = msg.players[0].score;
-          state.players[0].pieces = msg.players[0].pieces;
-          state.players[1].score = msg.players[1].score;
-          state.players[1].pieces = msg.players[1].pieces;
+        if (Array.isArray(msg.players) && msg.players.length === state.players.length) {
+          msg.players.forEach((mp, idx) => {
+            state.players[idx].score = mp.score;
+            state.players[idx].pieces = mp.pieces;
+          });
         }
         if (typeof msg.round === 'number') state.round = msg.round;
         if (typeof msg.phase === 'number') state.phase = msg.phase;
@@ -4127,6 +4761,12 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
       // Check URL ?room=XX auto-fill
       try {
         const params = new URLSearchParams(window.location.search);
+        const partyParam = params.get('party');
+      if (partyParam && /^\d{2}$/.test(partyParam.trim())) {
+        setLobbyMode('party');
+        if ($('inputPartyJoinCode')) $('inputPartyJoinCode').value = partyParam.trim();
+        showToast(`단체 방 코드 [${partyParam.trim()}]가 자동 입력되었습니다. 닉네임 확인 후 '방 입장'을 누르세요!`, 'info');
+      }
         const roomParam = (params.get('room') || '').replace(/\D/g, '').slice(0, 2);
         if (roomParam.length === 2) {
           $('inputJoinCode').value = roomParam;
@@ -4161,7 +4801,7 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
       $('btnSyncNow').addEventListener('click', async () => {
         Sound.click();
         await P2P.pollOnce(true);
-        if (state.mode === 'online' && state.view === 'game') {
+        if (isRemoteMode() && state.view === 'game') {
           if (isMySetterTurn() || state.arenaSub === 'result') {
             broadcastStateSnapshot();
             showToast('현재 진행 상태를 상대방에게 다시 전송했습니다!', 'info');
@@ -4172,7 +4812,7 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
         }
       });
       document.addEventListener('visibilitychange', () => {
-        if (!document.hidden && state.mode === 'online' && state.view === 'game') {
+        if (!document.hidden && isRemoteMode() && state.view === 'game') {
           P2P.pollOnce();
         }
       });
@@ -4180,7 +4820,7 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
       $('btnBackLobbyFinal').addEventListener('click', () => { P2P.cleanup(); switchView('lobby'); });
 
       $('cardModeOnline').addEventListener('click', () => setLobbyMode('online'));
-      $('cardModeAi').addEventListener('click', () => setLobbyMode('ai'));
+      $('cardModeParty').addEventListener('click', () => setLobbyMode('party'));
       $('cardModeLocal').addEventListener('click', () => setLobbyMode('local'));
 
       // Online 2-digit Room Controls
@@ -4215,21 +4855,96 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
         if (e.key === 'Enter') { e.preventDefault(); triggerJoin(); }
       });
 
-      // Start AI or Local 1:1
-      $('btnStartAiMatch').addEventListener('click', () => {
-        state.mode = 'ai';
-        state.myIndex = 0;
-        startMatchCommon($('inputSoloName').value.trim() || '플레이어', "AI '모라'", true);
+      // 3~6P Party Room Controls
+      if ($('inputPartyHostCode')) $('inputPartyHostCode').value = randomTwoDigit();
+      if ($('inputOnlineNick') && $('inputPartyNick')) {
+        $('inputOnlineNick').addEventListener('input', () => { $('inputPartyNick').value = $('inputOnlineNick').value; });
+        $('inputPartyNick').addEventListener('input', () => { $('inputOnlineNick').value = $('inputPartyNick').value; });
+      }
+      $('btnPartyRandomCode').addEventListener('click', () => {
+        Sound.click();
+        $('inputPartyHostCode').value = randomTwoDigit();
       });
+      $('btnCreatePartyRoom').addEventListener('click', () => {
+        const code = $('inputPartyHostCode').value.replace(/\D/g, '').padStart(2, '0').slice(0, 2);
+        if (code.length !== 2) { showToast('2자리 숫자를 입력해주세요 (예: 77).', 'warn'); return; }
+        $('inputPartyHostCode').value = code;
+        const nick = ($('inputPartyNick').value || $('inputOnlineNick').value || '방장').trim();
+        Sound.click();
+        state.mode = 'party';
+        state.partyRoster = [{ peerId: P2P.getClientId(), name: nick, isHost: true }];
+        renderPartyRosterUI();
+        P2P.createPartyRoom(code, nick);
+      });
+      $('btnCancelPartyRoom').addEventListener('click', () => { Sound.click(); state.partyRoster = []; P2P.cleanup(); });
+      $('btnCancelPartyJoin').addEventListener('click', () => { Sound.click(); state.partyRoster = []; P2P.cleanup(); });
+      $('btnCopyPartyInvite').addEventListener('click', () => {
+        const share = P2P.getShareText(P2P.getRoomCode(), true);
+        const inp = $('partyInviteUrlPreview');
+        if (inp) { inp.value = share.text; inp.focus(); inp.select(); }
+        copyTextFallback(share.text);
+      });
+      const triggerPartyJoin = () => {
+        const code = $('inputPartyJoinCode').value.replace(/\D/g, '').slice(0, 2);
+        if (code.length !== 2) { showToast('단체 방 2자리 코드를 입력해주세요.', 'warn'); return; }
+        const nick = ($('inputPartyNick').value || $('inputOnlineNick').value || '참가자').trim();
+        Sound.click();
+        state.mode = 'party';
+        state.partyRoster = [];
+        P2P.joinPartyRoom(code, nick);
+      };
+      $('btnJoinPartyRoom').addEventListener('click', triggerPartyJoin);
+      $('inputPartyJoinCode').addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); triggerPartyJoin(); }
+      });
+      $('btnStartPartyGame').addEventListener('click', () => {
+        if (state.partyRoster.length < 3) {
+          showToast('최소 3명 이상 모여야 시작할 수 있습니다.', 'warn');
+          return;
+        }
+        Sound.click();
+        const chosenPool = ($('selectWordPool') && $('selectWordPool').value) || '1';
+        const cfg = {
+          timerSec: Number($('selectTimer').value) || 0,
+          initialPieces: Number($('selectPieces').value) || 2,
+          maxRounds: Number($('selectRounds').value) || 1,
+          wordPool: chosenPool
+        };
+        const hands = dealPartyHands(chosenPool, state.partyRoster.length);
+        P2P.sendReliable({ type: 'party_match_start', roster: state.partyRoster, cfg, hands }, 4);
+        startPartyMatch(state.partyRoster, cfg, hands);
+      });
+
+      // Start Local 1:1
       $('btnStartLocalMatch').addEventListener('click', () => {
         state.mode = 'local';
         state.myIndex = 0;
         startMatchCommon($('inputLocalP1').value.trim() || '플레이어 1', $('inputLocalP2').value.trim() || '플레이어 2', false);
       });
 
-      // Play Again / Rematch (Host picks next envelope e.g. 1-2 before starting!)
+      // Play Again / Rematch (Host picks next envelope for 1:1, or Pool 1~4 random for Party)
       $('btnPlayAgain').addEventListener('click', () => {
         const nextPool = ($('selectRematchPool') && $('selectRematchPool').value) || state.wordPool || '1';
+        if (isPartyMode()) {
+          if (!P2P.isConnected() || P2P.getRole() !== 'host') { switchView('lobby'); return; }
+          P2P.reviveStream();
+          const rematchId = Date.now();
+          state.lastRematchId = rematchId;
+          const hands = dealPartyHands(nextPool, state.players.length);
+          state.wordPool = String(nextPool);
+          state.partyHands = hands;
+          state.pickedWordsByPlayer = {};
+          state.players.forEach((p, idx) => {
+            p.score = 0;
+            p.pieces = state.initialPieces;
+            state.pickedWordsByPlayer[idx] = [];
+          });
+          state.round = 1;
+          state.setterIndex = 0;
+          P2P.sendReliable({ type: 'party_rematch_start', rematchId, wordPool: String(nextPool), hands }, 4);
+          beginSetterTurn();
+          return;
+        }
         const nextPack = selectedEnvelopePack || 1;
         if ($('selectWordPool')) $('selectWordPool').value = String(nextPool);
         const split = getEnvelopeSplit(nextPool, nextPack);
