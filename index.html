@@ -145,23 +145,24 @@
     }
   
     /* =====================================================================
-       v39 BUTTER CREAM × SAGE GREEN × ROSE PINK (Golden Key Preserved)
+       v42 BUTTER CREAM × SAGE GREEN × ROSE PINK × IRIS LAVENDER × DENIM BLUE
        Soft Butter Cream #F7F2E7 + Warm Ivory Cards #FFFEFB
-       Sage Green #3B6E5C / Dusty Rose #C2526B / Honey Gold #9A6B1E
+       Sage Green #3B6E5C / Dusty Rose #C2526B / Iris Lavender #6D5CAE / Denim Blue #3E6896
+       (Honey Gold & Charcoal completely removed)
        ===================================================================== */
     :root {
       --bg-base: #F7F2E7;
       --bg-card: #FFFEFB;
-      --gold: #9A6B1E;
+      --gold: #6D5CAE;
       --crimson: #B84561;
       --cyan: #3B6E5C;
     }
 
     body {
       background-color: #F7F2E7 !important;
-      color: #2B2A26 !important;
+      color: #1F2F42 !important;
       background-image:
-        radial-gradient(circle at 10% 6%, rgba(232, 207, 152, 0.24), transparent 38%),
+        radial-gradient(circle at 10% 6%, rgba(196, 183, 236, 0.26), transparent 38%),
         radial-gradient(circle at 90% 10%, rgba(169, 198, 185, 0.28), transparent 36%),
         radial-gradient(circle at 52% 94%, rgba(232, 181, 193, 0.24), transparent 42%) !important;
     }
@@ -170,12 +171,12 @@
     .glass-card {
       background: #FFFEFB !important;
       border: 1px solid #E5DCCB !important;
-      box-shadow: 0 12px 30px rgba(74, 62, 42, 0.06), 0 1px 3px rgba(43, 42, 38, 0.04) !important;
+      box-shadow: 0 12px 30px rgba(42, 58, 78, 0.055), 0 1px 3px rgba(31, 47, 66, 0.04) !important;
     }
 
     .gold-border {
       border: 1.5px solid #B7CEBF !important;
-      box-shadow: 0 14px 32px rgba(59, 110, 92, 0.09), 0 2px 6px rgba(43, 42, 38, 0.04) !important;
+      box-shadow: 0 14px 32px rgba(59, 110, 92, 0.09), 0 2px 6px rgba(31, 47, 66, 0.04) !important;
     }
 
     .cutline-glow {
@@ -191,19 +192,19 @@
     }
 
     ::-webkit-scrollbar-track { background: #EFE9DC !important; }
-    ::-webkit-scrollbar-thumb { background: #C8BDA9 !important; }
+    ::-webkit-scrollbar-thumb { background: #C2C9D2 !important; }
 
-    /* Mode Selector Cards: Butter-Ivory + Sage / Honey / Rose Active States */
+    /* Mode Selector Cards: Butter-Ivory + Sage / Iris Lavender / Rose Active States */
     .mode-card {
       background: #FFFEFB !important;
       border-color: #E2D9C7 !important;
-      box-shadow: 0 4px 12px rgba(74, 62, 42, 0.045) !important;
+      box-shadow: 0 4px 12px rgba(42, 58, 78, 0.045) !important;
     }
     .mode-card:hover {
       background: #FFFBF2 !important;
       border-color: #A9C6B9 !important;
       transform: translateY(-2px);
-      box-shadow: 0 10px 22px rgba(74, 62, 42, 0.08) !important;
+      box-shadow: 0 10px 22px rgba(42, 58, 78, 0.08) !important;
     }
     .mode-card.border-2 {
       background: linear-gradient(145deg, #FFFEFB 0%, #EDF4F0 100%) !important;
@@ -211,9 +212,9 @@
       box-shadow: 0 12px 26px rgba(59, 110, 92, 0.15) !important;
     }
     #cardModeParty.mode-card.border-2 {
-      background: linear-gradient(145deg, #FFFEFB 0%, #FCF4E2 100%) !important;
-      border-color: #B47B22 !important;
-      box-shadow: 0 12px 26px rgba(180, 123, 34, 0.14) !important;
+      background: linear-gradient(145deg, #FFFEFB 0%, #F2EFFC 100%) !important;
+      border-color: #6D5CAE !important;
+      box-shadow: 0 12px 26px rgba(109, 92, 174, 0.15) !important;
     }
     #cardModeLocal.mode-card.border-2 {
       background: linear-gradient(145deg, #FFFEFB 0%, #FDF1F3 100%) !important;
@@ -233,7 +234,7 @@
       backdrop-filter: blur(12px) !important;
     }
     #timerBox {
-      box-shadow: 0 6px 20px rgba(74, 62, 42, 0.08) !important;
+      box-shadow: 0 6px 20px rgba(42, 58, 78, 0.08) !important;
     }
 
     /* Dark Surface Remapping -> Butter Cream & Warm Ivory */
@@ -275,11 +276,11 @@
     /* Inputs & Form Controls */
     input, textarea, select {
       background-color: #FFFFFF !important;
-      color: #2B2A26 !important;
+      color: #1F2F42 !important;
       border-color: #D6CBB7 !important;
     }
     input::placeholder, textarea::placeholder {
-      color: #9A9081 !important;
+      color: #8494A6 !important;
     }
     input:focus, textarea:focus, select:focus {
       border-color: #3B6E5C !important;
@@ -289,7 +290,7 @@
 
     /* Modal Backdrop */
     .bg-black\/75, .bg-black\/80, .bg-slate-950\/85 {
-      background-color: rgba(43, 42, 38, 0.40) !important;
+      background-color: rgba(31, 47, 66, 0.36) !important;
       backdrop-filter: blur(8px) !important;
     }
 
@@ -302,15 +303,15 @@
       border-color: #D2C6B0 !important;
     }
 
-    /* Base Typography -> Warm Espresso-Charcoal Ink */
+    /* Base Typography -> Clean Deep Navy Ink (no charcoal) */
     .text-white, .text-slate-100, .text-slate-200 {
-      color: #2B2A26 !important;
+      color: #1F2F42 !important;
     }
     .text-slate-300 {
-      color: #4F4A41 !important;
+      color: #3F5268 !important;
     }
     .text-slate-400, .text-slate-500 {
-      color: #6B6458 !important;
+      color: #62758C !important;
     }
 
     /* Primary Accent: Calm Trendy Sage Green */
@@ -349,21 +350,21 @@
       border-color: #E7B2C0 !important;
     }
 
-    /* Success / Party Accent: Warm Honey-Gold (harmonizes with the Golden Key icon!) */
+    /* Success / Party Accent: Soft Iris Lavender (replaces Honey Gold) */
     .text-emerald-100, .text-emerald-200, .text-emerald-300, .text-emerald-400, .text-emerald-400\/80 {
-      color: #8A5E14 !important;
+      color: #564596 !important;
     }
     .bg-emerald-950\/30, .bg-emerald-950\/20, .bg-emerald-500\/10, .bg-emerald-500\/15,
     .bg-emerald-400\/5, .bg-emerald-400\/15 {
-      background-color: #FCF5E6 !important;
+      background-color: #F4F1FC !important;
     }
     .bg-emerald-500\/20, .bg-emerald-500\/25, .bg-emerald-400\/20, .bg-emerald-400\/30 {
-      background-color: #F5E6C4 !important;
+      background-color: #E7E0F8 !important;
     }
     .border-emerald-300, .border-emerald-400, .border-emerald-400\/80, .border-emerald-400\/60,
     .border-emerald-400\/50, .border-emerald-400\/40, .border-emerald-400\/35,
     .border-emerald-400\/30, .border-emerald-500\/25 {
-      border-color: #E2C78E !important;
+      border-color: #C4B7EC !important;
     }
 
     /* Alert / Cutline Accent: Vivid Rose-Crimson */
@@ -400,14 +401,14 @@
       box-shadow: 0 8px 18px rgba(59, 110, 92, 0.24);
     }
     .bg-sky-400 {
-      background-color: #2C332E !important;
+      background-color: #3E6896 !important;
       color: #FFFFFF !important;
-      box-shadow: 0 8px 16px rgba(44, 51, 46, 0.20);
+      box-shadow: 0 8px 16px rgba(62, 104, 150, 0.24);
     }
     .bg-emerald-400 {
-      background-color: #B47B22 !important;
+      background-color: #6D5CAE !important;
       color: #FFFFFF !important;
-      box-shadow: 0 8px 18px rgba(180, 123, 34, 0.22);
+      box-shadow: 0 8px 18px rgba(109, 92, 174, 0.24);
     }
     .bg-red-500 {
       background-color: #B84561 !important;
@@ -426,7 +427,7 @@
       color: #FFFFFF !important;
     }
     .bg-gradient-to-r.from-purple-400.to-sky-400 {
-      background-image: linear-gradient(90deg, #3B6E5C 0%, #C2526B 100%) !important;
+      background-image: linear-gradient(90deg, #3B6E5C 0%, #6D5CAE 100%) !important;
       box-shadow: 0 8px 20px rgba(59, 110, 92, 0.22);
     }
 
@@ -437,70 +438,116 @@
       box-shadow: none !important;
     }
 
-    /* Preserve crisp golden key icon frame border */
+    /* Clean Iris-Lavender icon frame border */
     header img[src^="data:image/png;base64"] {
-      border-color: #E2C78E !important;
-      box-shadow: 0 4px 12px rgba(180, 123, 34, 0.18) !important;
+      border-color: #C4B7EC !important;
+      box-shadow: 0 4px 12px rgba(109, 92, 174, 0.18) !important;
     }
 
-  
     /* =====================================================================
-       v40 CRYSTAL-CLEAR HINT & GUESS TIER DISTINCTION (Butter × Sage × Rose)
-       - 90%+ Cutline: Solid Rose-Crimson Pill + Blush Card + 2px Crimson Border
-       - 80~89.9% High: Warm Honey-Gold Pill (#FEF0C7 / #92400E)
-       - <80% Normal: Calm Sage-Stone Pill (#EDF2EF / #475851)
-       - NEW Latest Row: Fresh Sage Green 2px Border + Solid Sage NEW Badge
+       v42 CRYSTAL-CLEAR PROBLEM-SOLVING TIER DISTINCTION
+       (Butter Cream × Sage Green × Rose Crimson × Iris Lavender × Denim Blue)
+       - Cutline (90%+): Blush Rose Card + 2px Crimson Border + Solid Crimson Pill
+       - High (80~89.9%): Soft Lavender Card + Iris Border & Lavender Pill
+       - Normal (<80%): Warm Ivory-Sand Card + Powder Denim Blue Pill
+       - Latest (NEW): Fresh Sage Green 2px Border + Solid Sage NEW Badge
        ===================================================================== */
-    /* 1. Cutline 90%+ Hint Row */
+    /* 1. Cutline 90%+ Hint Row & Solid Crimson Score Pill */
+    #hintLogList > div.hint-row-cut,
     #hintLogList > div.cutline-glow {
       background-color: #FCE9EE !important;
       border-width: 2px !important;
       border-color: #D64564 !important;
       box-shadow: 0 6px 18px rgba(194, 59, 88, 0.16) !important;
     }
-    /* Cutline 90%+ Score Badge -> Solid Rose-Crimson with Crisp White Text */
+    #hintLogList .hint-badge-cut,
     #hintLogList .bg-red-500\/25.font-mono {
       background-color: #C23B58 !important;
       border-color: #A82D48 !important;
       color: #FFFFFF !important;
-      box-shadow: 0 2px 6px rgba(194, 59, 88, 0.25);
+      box-shadow: 0 2px 6px rgba(194, 59, 88, 0.24) !important;
     }
 
     /* 2. Latest (NEW) Non-Cutline Row -> Fresh Sage Green Highlight */
+    #hintLogList > div.hint-row-new,
     #hintLogList > div.bg-sky-950\/25 {
       background-color: #EEF6F2 !important;
       border-width: 2px !important;
       border-color: #3B6E5C !important;
-      box-shadow: 0 6px 16px rgba(59, 110, 92, 0.12) !important;
+      box-shadow: 0 6px 16px rgba(59, 110, 92, 0.13) !important;
     }
-    /* Solid Sage NEW Badge */
+    /* Solid Sage NEW Badge (pops on both Sage and Rose Cutline rows) */
+    #hintLogList .hint-new-tag,
     #hintLogList span.bg-sky-500\/25 {
       background-color: #3B6E5C !important;
       color: #FFFFFF !important;
       padding: 1px 6px !important;
     }
 
-    /* 3. High Score (80~89.9%) Badge -> Warm Honey Gold */
+    /* 3. High Score (80~89.9%) Row & Pill -> Soft Iris Lavender (replaces Honey Gold) */
+    #hintLogList > div.hint-row-high {
+      background-color: #F4F1FC !important;
+      border-width: 1.5px !important;
+      border-color: #BFB1E8 !important;
+      box-shadow: 0 3px 10px rgba(109, 92, 174, 0.09) !important;
+    }
+    #hintLogList .hint-badge-high,
     #hintLogList .bg-amber-400\/20.font-mono {
-      background-color: #FEF0C7 !important;
-      border-color: #E5B34B !important;
-      color: #92400E !important;
+      background-color: #E7E0FA !important;
+      border-color: #B4A2E6 !important;
+      color: #533F94 !important;
     }
 
-    /* 4. Normal Score (<80%) Badge -> Calm Soft Stone-Slate (quiet, distinct from pink & gold) */
+    /* 4. Normal Score (<80%) Row & Pill -> Crisp Powder Denim Blue (replaces Charcoal/Stone) */
+    #hintLogList > div.hint-row-low {
+      background-color: #F5F0E4 !important;
+      border-color: #E2D9C7 !important;
+    }
+    #hintLogList .hint-badge-low,
     #hintLogList .bg-sky-500\/15.font-mono {
-      background-color: #ECECE7 !important;
-      border-color: #D2D2C9 !important;
-      color: #4B554F !important;
+      background-color: #EBF2FA !important;
+      border-color: #B6CDE6 !important;
+      color: #2E547A !important;
     }
 
-    /* 5. Guess Log Score Text -> Calm Olive-Slate instead of Pink */
+    /* 5. Top Telemetry Score Values (#bestSimValue & #latestScoreValue) */
+    #latestHintCard {
+      border-color: #B7CEBF !important;
+    }
+    #latestHintCard .text-sky-300 {
+      color: #2D5A4B !important;
+    }
+    .score-tier-cut {
+      color: #C23B58 !important;
+    }
+    .score-tier-high {
+      color: #5E4BA8 !important;
+    }
+    .score-tier-low {
+      color: #365E8A !important;
+    }
+
+    /* 6. Guess Log & Turn Result Similarity Tiers (4 distinct hues, zero honey/charcoal) */
+    #guessLogList .guess-tier-hit,
+    #resultGuessesList .guess-tier-hit {
+      color: #2D5A4B !important;
+    }
+    #guessLogList .guess-tier-cut,
+    #resultGuessesList .guess-tier-cut {
+      color: #C23B58 !important;
+    }
+    #guessLogList .guess-tier-high,
+    #resultGuessesList .guess-tier-high {
+      color: #5E4BA8 !important;
+    }
+    #guessLogList .guess-tier-low,
+    #resultGuessesList .guess-tier-low,
     #guessLogList .text-sky-300,
     #guessLogList .text-sky-400 {
-      color: #3B6E5C !important;
+      color: #365E8A !important;
     }
 
-    /* 6. Sort Toggle Active Pill -> Solid Sage Green so active state pops */
+    /* 7. Sort Toggle Active Pill -> Solid Sage Green */
     #btnSortLatest.bg-sky-500\/25,
     #btnSortScore.bg-sky-500\/25,
     #btnSortLatest.bg-amber-400\/20,
@@ -562,7 +609,7 @@
           <div class="flex items-center gap-1">
             <span class="text-xs font-extrabold tracking-wider text-amber-300 sm:text-sm md:text-base whitespace-nowrap">HIDDEN WORD</span>
             <span class="rounded bg-amber-400/20 px-1 py-0.5 text-[10px] font-black text-amber-300">1:1</span>
-            <span id="appVersionBadge" class="rounded bg-slate-800/90 px-1.5 py-0.5 text-[10px] font-bold text-slate-300">v40</span>
+            <span id="appVersionBadge" class="rounded bg-slate-800/90 px-1.5 py-0.5 text-[10px] font-bold text-slate-300">v42</span>
             <span class="hidden rounded bg-red-500/20 px-1.5 py-0.5 text-[10px] font-bold text-red-300 lg:inline whitespace-nowrap">88~94% CUT</span>
           </div>
           <p class="hidden text-[11px] text-slate-400 md:block">Gemini AI 연관도 · 2자리 코드 실시간 1:1 대전</p>
@@ -4102,10 +4149,10 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
       const best = [...state.hints].sort((a, b) => b.score - a.score)[0];
       $('bestSimValue').textContent = `${best.score.toFixed(1)}%`;
       $('bestSimValue').className = best.score >= curCut
-        ? 'text-3xl font-black tabular-nums text-red-400'
+        ? 'text-3xl font-black tabular-nums text-red-400 score-tier-cut'
         : best.score >= 78
-          ? 'text-3xl font-black tabular-nums text-amber-300'
-          : 'text-3xl font-black tabular-nums text-sky-300';
+          ? 'text-3xl font-black tabular-nums text-amber-300 score-tier-high'
+          : 'text-3xl font-black tabular-nums text-sky-300 score-tier-low';
       $('bestSimWord').textContent = best.word;
       $('simMeterBar').style.width = `${Math.min(100, best.score)}%`;
 
@@ -4118,10 +4165,10 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
       const latestEl = $('latestScoreValue');
       latestEl.textContent = `${latest.score.toFixed(1)}%`;
       latestEl.className = latest.score >= curCut
-        ? 'text-3xl font-black tabular-nums text-red-400 animate-pop'
+        ? 'text-3xl font-black tabular-nums text-red-400 score-tier-cut animate-pop'
         : latest.score >= 78
-          ? 'text-3xl font-black tabular-nums text-amber-300 animate-pop'
-          : 'text-3xl font-black tabular-nums text-sky-300 animate-pop';
+          ? 'text-3xl font-black tabular-nums text-amber-300 score-tier-high animate-pop'
+          : 'text-3xl font-black tabular-nums text-sky-300 score-tier-low animate-pop';
       $('latestHintWord').textContent = latest.word;
       $('latestHintReason').textContent = canSeeHintReason() ? (latest.reason || '') : '🔒 AI 해설은 정답 유출 방지를 위해 출제자에게만 표시됩니다.';
 
@@ -4146,25 +4193,27 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
       list.innerHTML = '';
       items.forEach(h => {
         const isCut = h.score >= getPhaseCutline(h.phase || state.phase);
+        const isHigh = !isCut && h.score >= 80;
         const isLatest = h.idx === latestIdx;
         const badgeCls = isCut
-          ? 'bg-red-500/25 text-red-300 border-red-400/50'
-          : h.score >= 80
-            ? 'bg-amber-400/20 text-amber-300 border-amber-400/40'
-            : 'bg-sky-500/15 text-sky-300 border-sky-400/30';
+          ? 'bg-red-500/25 text-red-300 border-red-400/50 hint-badge-cut'
+          : isHigh
+            ? 'bg-amber-400/20 text-amber-300 border-amber-400/40 hint-badge-high'
+            : 'bg-sky-500/15 text-sky-300 border-sky-400/30 hint-badge-low';
 
         const item = document.createElement('div');
         item.className = `rounded-xl border p-3 transition ${
-          isCut ? 'border-red-500/50 bg-red-950/25 cutline-glow'
-            : isLatest ? 'border-sky-400/50 bg-sky-950/25'
-              : 'border-slate-800 bg-slate-950/75'
+          isCut ? 'border-red-500/50 bg-red-950/25 cutline-glow hint-row-cut'
+            : isLatest ? 'border-sky-400/50 bg-sky-950/25 hint-row-new'
+              : isHigh ? 'border-amber-400/40 bg-amber-400/10 hint-row-high'
+                : 'border-slate-800 bg-slate-950/75 hint-row-low'
         }`;
         item.innerHTML = `
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-1.5 min-w-0">
               <span class="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] font-bold text-slate-400">#${h.idx + 1}</span>
               <span class="truncate text-sm font-extrabold text-white">${escapeHtml(h.word)}</span>
-              ${isLatest ? '<span class="rounded bg-sky-500/25 px-1 text-[9px] font-black text-sky-300">NEW</span>' : ''}
+              ${isLatest ? '<span class="rounded bg-sky-500/25 px-1 text-[9px] font-black text-sky-300 hint-new-tag">NEW</span>' : ''}
               ${h.forced ? `<span class="rounded bg-red-500/25 px-1.5 py-0.5 text-[9px] font-bold text-red-200">${h.forcedBy === 'timeout' ? '⏰ 시간초과' : '⚡ 횟수소진'}</span>` : ''}
             </div>
             <span class="shrink-0 rounded-lg border px-2 py-0.5 font-mono text-xs font-black ${badgeCls}">${h.score.toFixed(1)}%</span>
@@ -4470,7 +4519,7 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
         }`;
         const itemsHtml = (entry.scoredGuesses || []).map(sg => {
           const pct = typeof sg.score === 'number' ? `${sg.score.toFixed(1)}%` : '—';
-          const pctCls = sg.score >= 100 ? 'text-emerald-300' : sg.score >= CUTLINE ? 'text-red-300' : sg.score >= 75 ? 'text-amber-300' : 'text-sky-300';
+          const pctCls = sg.score >= 100 ? 'text-emerald-300 guess-tier-hit' : sg.score >= CUTLINE ? 'text-red-300 guess-tier-cut' : sg.score >= 75 ? 'text-amber-300 guess-tier-high' : 'text-sky-300 guess-tier-low';
           return `<span class="inline-flex items-center gap-1 rounded-md border border-slate-700/80 bg-slate-900 px-2 py-0.5 font-bold text-white">"${escapeHtml(sg.word)}" <span class="font-mono ${pctCls}">${pct}</span></span>`;
         }).join(' ');
         row.innerHTML = `
@@ -4482,7 +4531,7 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
             entry.partyRows
               ? entry.partyRows.map(pr => `<div class="flex w-full flex-wrap items-center justify-between gap-1 rounded-lg bg-slate-900/70 px-2 py-1"><span class="font-bold text-slate-300">${escapeHtml(pr.name)}</span><div class="flex flex-wrap items-center gap-1">${(pr.scoredGuesses||[]).map(sg => {
                   const pct = typeof sg.score === 'number' ? `${sg.score.toFixed(1)}%` : '—';
-                  const pctCls = sg.score >= 100 ? 'text-emerald-300' : sg.score >= CUTLINE ? 'text-red-300' : sg.score >= 75 ? 'text-amber-300' : 'text-sky-300';
+                  const pctCls = sg.score >= 100 ? 'text-emerald-300 guess-tier-hit' : sg.score >= CUTLINE ? 'text-red-300 guess-tier-cut' : sg.score >= 75 ? 'text-amber-300 guess-tier-high' : 'text-sky-300 guess-tier-low';
                   return `<span class="inline-flex items-center gap-1 rounded border border-slate-700/80 bg-slate-950 px-1.5 py-0.5 font-bold text-white">"${escapeHtml(sg.word)}" <span class="font-mono ${pctCls}">${pct}</span></span>`;
                 }).join(' ')} <span>${pr.hit ? '✅' : '❌'}</span></div></div>`).join('')
               : itemsHtml
@@ -4563,7 +4612,7 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
               ${s.usedPiece ? '<span class="ml-1 rounded bg-amber-400/20 px-1.5 py-0.5 text-[10px] text-amber-300">피스 사용</span>' : ''}
             </div>
             <div class="flex flex-wrap items-center gap-1.5 font-extrabold">
-              ${(s.scoredGuesses || []).map(sg => `"${escapeHtml(sg.word)}"${typeof sg.score === 'number' ? ` <span class="font-mono text-sky-300">(${sg.score.toFixed(1)}%)</span>` : ''}`).join(' / ')}
+              ${(s.scoredGuesses || []).map(sg => `"${escapeHtml(sg.word)}"${typeof sg.score === 'number' ? ` <span class="font-mono ${sg.score >= 100 ? 'guess-tier-hit' : sg.score >= CUTLINE ? 'guess-tier-cut' : sg.score >= 75 ? 'guess-tier-high' : 'guess-tier-low'}">(${sg.score.toFixed(1)}%)</span>` : ''}`).join(' / ')}
               <span class="ml-1">${s.hit ? '✅ 정답!' : '❌ 오답'}</span>
             </div>
           </div>
@@ -4646,7 +4695,7 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
             ${res.usedPiece ? '<span class="ml-1 rounded bg-amber-400/20 px-1.5 py-0.5 text-[10px] text-amber-300">피스 사용</span>' : ''}
           </div>
           <div class="flex flex-wrap items-center gap-1.5 font-extrabold">
-            ${scoredList.map(sg => `"${escapeHtml(sg.word)}"${typeof sg.score === 'number' ? ` <span class="font-mono text-sky-300">(${sg.score.toFixed(1)}%)</span>` : ''}`).join(' / ')}
+            ${scoredList.map(sg => `"${escapeHtml(sg.word)}"${typeof sg.score === 'number' ? ` <span class="font-mono ${sg.score >= 100 ? 'guess-tier-hit' : sg.score >= CUTLINE ? 'guess-tier-cut' : sg.score >= 75 ? 'guess-tier-high' : 'guess-tier-low'}">(${sg.score.toFixed(1)}%)</span>` : ''}`).join(' / ')}
             <span class="ml-1">${res.hit ? '✅ 정답!' : '❌ 오답'}</span>
           </div>
         </div>
