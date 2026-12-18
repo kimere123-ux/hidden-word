@@ -145,80 +145,80 @@
     }
   
     /* =====================================================================
-       v40 VANILLA CREAM × LEAF SAGE × ROSE CORAL (Fresh Florist Tone)
-       Bright Vanilla Cream #FAF7F2 + Pure White Cards #FFFFFF
-       Leaf Sage #3E8E7E / Rose Pink #D45D79 / Apricot Coral #F2845C
+       v39 BUTTER CREAM × SAGE GREEN × ROSE PINK (Golden Key Preserved)
+       Soft Butter Cream #F7F2E7 + Warm Ivory Cards #FFFEFB
+       Sage Green #3B6E5C / Dusty Rose #C2526B / Honey Gold #9A6B1E
        ===================================================================== */
     :root {
-      --bg-base: #FAF7F2;
-      --bg-card: #FFFFFF;
-      --gold: #3E8E7E;
-      --crimson: #D44D68;
-      --cyan: #D45D79;
+      --bg-base: #F7F2E7;
+      --bg-card: #FFFEFB;
+      --gold: #9A6B1E;
+      --crimson: #B84561;
+      --cyan: #3B6E5C;
     }
 
     body {
-      background-color: #FAF7F2 !important;
-      color: #24302C !important;
+      background-color: #F7F2E7 !important;
+      color: #2B2A26 !important;
       background-image:
-        radial-gradient(circle at 10% 6%, rgba(62, 142, 126, 0.14), transparent 38%),
-        radial-gradient(circle at 90% 10%, rgba(212, 93, 121, 0.13), transparent 36%),
-        radial-gradient(circle at 52% 94%, rgba(242, 132, 92, 0.14), transparent 42%) !important;
+        radial-gradient(circle at 10% 6%, rgba(232, 207, 152, 0.24), transparent 38%),
+        radial-gradient(circle at 90% 10%, rgba(169, 198, 185, 0.28), transparent 36%),
+        radial-gradient(circle at 52% 94%, rgba(232, 181, 193, 0.24), transparent 42%) !important;
     }
 
-    /* Crisp Pure White Cards on Bright Vanilla Cream */
+    /* Sculptural Warm-Ivory Cards */
     .glass-card {
-      background: #FFFFFF !important;
-      border: 1px solid #EAE4DB !important;
-      box-shadow: 0 12px 30px rgba(62, 84, 78, 0.055), 0 1px 3px rgba(36, 48, 44, 0.035) !important;
+      background: #FFFEFB !important;
+      border: 1px solid #E5DCCB !important;
+      box-shadow: 0 12px 30px rgba(74, 62, 42, 0.06), 0 1px 3px rgba(43, 42, 38, 0.04) !important;
     }
 
     .gold-border {
-      border: 1.5px solid #A8D5CB !important;
-      box-shadow: 0 14px 32px rgba(62, 142, 126, 0.10), 0 2px 6px rgba(36, 48, 44, 0.035) !important;
+      border: 1.5px solid #B7CEBF !important;
+      box-shadow: 0 14px 32px rgba(59, 110, 92, 0.09), 0 2px 6px rgba(43, 42, 38, 0.04) !important;
     }
 
     .cutline-glow {
-      box-shadow: 0 0 14px rgba(212, 77, 104, 0.28) !important;
+      box-shadow: 0 0 14px rgba(184, 69, 97, 0.28) !important;
     }
 
     .latest-glow {
-      box-shadow: 0 10px 24px rgba(62, 142, 126, 0.15) !important;
+      box-shadow: 0 10px 24px rgba(59, 110, 92, 0.14) !important;
     }
 
     .meter-track {
-      background: linear-gradient(90deg, #EFEAE2 0%, #EFEAE2 89%, rgba(242, 132, 92, 0.26) 89%, rgba(212, 93, 121, 0.44) 100%) !important;
+      background: linear-gradient(90deg, #EBE4D6 0%, #EBE4D6 89%, rgba(194, 82, 107, 0.24) 89%, rgba(194, 82, 107, 0.42) 100%) !important;
     }
 
-    ::-webkit-scrollbar-track { background: #F2EDE5 !important; }
-    ::-webkit-scrollbar-thumb { background: #C8C1B6 !important; }
+    ::-webkit-scrollbar-track { background: #EFE9DC !important; }
+    ::-webkit-scrollbar-thumb { background: #C8BDA9 !important; }
 
-    /* Mode Selector Cards: Pure White + Leaf Sage / Apricot Coral / Rose Pink */
+    /* Mode Selector Cards: Butter-Ivory + Sage / Honey / Rose Active States */
     .mode-card {
-      background: #FFFFFF !important;
-      border-color: #E7E0D6 !important;
-      box-shadow: 0 4px 12px rgba(62, 84, 78, 0.045) !important;
+      background: #FFFEFB !important;
+      border-color: #E2D9C7 !important;
+      box-shadow: 0 4px 12px rgba(74, 62, 42, 0.045) !important;
     }
     .mode-card:hover {
-      background: #FDFCFA !important;
-      border-color: #9DD0C5 !important;
+      background: #FFFBF2 !important;
+      border-color: #A9C6B9 !important;
       transform: translateY(-2px);
-      box-shadow: 0 10px 22px rgba(62, 142, 126, 0.09) !important;
+      box-shadow: 0 10px 22px rgba(74, 62, 42, 0.08) !important;
     }
     .mode-card.border-2 {
-      background: linear-gradient(145deg, #FFFFFF 0%, #EDF8F5 100%) !important;
-      border-color: #3E8E7E !important;
-      box-shadow: 0 12px 26px rgba(62, 142, 126, 0.15) !important;
+      background: linear-gradient(145deg, #FFFEFB 0%, #EDF4F0 100%) !important;
+      border-color: #3B6E5C !important;
+      box-shadow: 0 12px 26px rgba(59, 110, 92, 0.15) !important;
     }
     #cardModeParty.mode-card.border-2 {
-      background: linear-gradient(145deg, #FFFFFF 0%, #FFF3EE 100%) !important;
-      border-color: #F2845C !important;
-      box-shadow: 0 12px 26px rgba(242, 132, 92, 0.16) !important;
+      background: linear-gradient(145deg, #FFFEFB 0%, #FCF4E2 100%) !important;
+      border-color: #B47B22 !important;
+      box-shadow: 0 12px 26px rgba(180, 123, 34, 0.14) !important;
     }
     #cardModeLocal.mode-card.border-2 {
-      background: linear-gradient(145deg, #FFFFFF 0%, #FFF1F5 100%) !important;
-      border-color: #D45D79 !important;
-      box-shadow: 0 12px 26px rgba(212, 93, 121, 0.15) !important;
+      background: linear-gradient(145deg, #FFFEFB 0%, #FDF1F3 100%) !important;
+      border-color: #C2526B !important;
+      box-shadow: 0 12px 26px rgba(194, 82, 107, 0.14) !important;
     }
 
     /* Frosted Header, Timer Bar & Sticky Score Dashboard */
@@ -226,17 +226,17 @@
     #timerBox,
     #timerBox > div,
     #scoreDashboardSticky {
-      background-color: rgba(255, 255, 255, 0.94) !important;
-      border-color: #EAE4DB !important;
+      background-color: rgba(255, 254, 251, 0.92) !important;
+      border-color: #E5DCCB !important;
     }
     header {
       backdrop-filter: blur(12px) !important;
     }
     #timerBox {
-      box-shadow: 0 6px 20px rgba(62, 84, 78, 0.07) !important;
+      box-shadow: 0 6px 20px rgba(74, 62, 42, 0.08) !important;
     }
 
-    /* Dark Surface Remapping -> Airy Vanilla & Pure White */
+    /* Dark Surface Remapping -> Butter Cream & Warm Ivory */
     .bg-slate-900,
     .bg-slate-900\/95,
     .bg-slate-900\/90,
@@ -244,7 +244,7 @@
     .bg-slate-900\/70,
     .bg-slate-900\/60,
     .bg-slate-900\/50 {
-      background-color: #FFFFFF !important;
+      background-color: #FFFEFB !important;
     }
 
     .bg-slate-950,
@@ -255,7 +255,7 @@
     .bg-slate-950\/70,
     .bg-slate-950\/60,
     .bg-slate-950\/50 {
-      background-color: #F6F2EB !important;
+      background-color: #F3EDE0 !important;
     }
 
     .bg-slate-800,
@@ -264,153 +264,153 @@
     .bg-slate-800\/70,
     .bg-slate-800\/60,
     .bg-slate-700 {
-      background-color: #EFEAE1 !important;
+      background-color: #EAE2D3 !important;
     }
 
     .hover\:bg-slate-800:hover,
     .hover\:bg-slate-700:hover {
-      background-color: #E6DFD4 !important;
+      background-color: #E0D6C4 !important;
     }
 
     /* Inputs & Form Controls */
     input, textarea, select {
       background-color: #FFFFFF !important;
-      color: #24302C !important;
-      border-color: #DDD5C9 !important;
+      color: #2B2A26 !important;
+      border-color: #D6CBB7 !important;
     }
     input::placeholder, textarea::placeholder {
-      color: #9CA39F !important;
+      color: #9A9081 !important;
     }
     input:focus, textarea:focus, select:focus {
-      border-color: #3E8E7E !important;
-      box-shadow: 0 0 0 3px rgba(62, 142, 126, 0.16) !important;
+      border-color: #3B6E5C !important;
+      box-shadow: 0 0 0 3px rgba(59, 110, 92, 0.14) !important;
       outline: none !important;
     }
 
     /* Modal Backdrop */
     .bg-black\/75, .bg-black\/80, .bg-slate-950\/85 {
-      background-color: rgba(36, 48, 44, 0.34) !important;
+      background-color: rgba(43, 42, 38, 0.40) !important;
       backdrop-filter: blur(8px) !important;
     }
 
     /* Borders */
     .border-slate-800, .border-slate-800\/90, .border-slate-800\/80,
     .border-slate-700, .border-slate-700\/90, .border-slate-700\/80 {
-      border-color: #EAE3D9 !important;
+      border-color: #E4DAC8 !important;
     }
     .border-slate-600, .border-slate-500 {
-      border-color: #D8CFC2 !important;
+      border-color: #D2C6B0 !important;
     }
 
-    /* Base Typography -> Fresh Deep Pine-Charcoal Ink */
+    /* Base Typography -> Warm Espresso-Charcoal Ink */
     .text-white, .text-slate-100, .text-slate-200 {
-      color: #24302C !important;
+      color: #2B2A26 !important;
     }
     .text-slate-300 {
-      color: #46544F !important;
+      color: #4F4A41 !important;
     }
     .text-slate-400, .text-slate-500 {
-      color: #65736E !important;
+      color: #6B6458 !important;
     }
 
-    /* Primary Accent: Bright Clear Leaf Sage (#3E8E7E) + Pastel Sage Tint */
+    /* Primary Accent: Calm Trendy Sage Green */
     .text-amber-100, .text-amber-200, .text-amber-200\/80, .text-amber-300, .text-amber-400 {
-      color: #2B7264 !important;
+      color: #2D5A4B !important;
     }
     .bg-amber-400\/5, .bg-amber-400\/10, .bg-amber-400\/12, .bg-amber-400\/15,
     .bg-amber-500\/10, .bg-amber-500\/15 {
-      background-color: #EDF8F5 !important;
+      background-color: #EFF5F2 !important;
     }
     .bg-amber-400\/20, .bg-amber-400\/25, .bg-amber-400\/30, .bg-amber-500\/20, .bg-amber-950\/95 {
-      background-color: #D8F0EA !important;
+      background-color: #DFECE5 !important;
     }
     .hover\:bg-amber-400\/30:hover {
-      background-color: #C2E6DD !important;
+      background-color: #CDE0D7 !important;
     }
     .border-amber-300, .border-amber-400, .border-amber-400\/80, .border-amber-400\/65,
     .border-amber-400\/60, .border-amber-400\/50, .border-amber-400\/40,
     .border-amber-400\/35, .border-amber-400\/30 {
-      border-color: #93CFC2 !important;
+      border-color: #A2C0B3 !important;
     }
 
-    /* Secondary Accent: Fresh Rose Pink (#D45D79) */
+    /* Secondary Accent: Dusty Rose-Berry */
     .text-sky-100, .text-sky-200, .text-sky-300, .text-sky-400 {
-      color: #B5425E !important;
+      color: #9F3853 !important;
     }
     .bg-sky-500\/5, .bg-sky-500\/10, .bg-sky-500\/15, .bg-sky-400\/10,
     .bg-sky-400\/15, .bg-sky-950\/25 {
-      background-color: #FFF2F5 !important;
+      background-color: #FDF2F4 !important;
     }
     .bg-sky-500\/20, .bg-sky-500\/25, .bg-sky-400\/20 {
-      background-color: #FFE0E8 !important;
+      background-color: #F9E0E6 !important;
     }
     .border-sky-300, .border-sky-400, .border-sky-400\/50, .border-sky-400\/45,
     .border-sky-400\/40, .border-sky-400\/35, .border-sky-400\/30 {
-      border-color: #F2AAB9 !important;
+      border-color: #E7B2C0 !important;
     }
 
-    /* Party / Success Accent: Sunny Apricot Coral (#F2845C) */
+    /* Success / Party Accent: Warm Honey-Gold (harmonizes with the Golden Key icon!) */
     .text-emerald-100, .text-emerald-200, .text-emerald-300, .text-emerald-400, .text-emerald-400\/80 {
-      color: #C4522C !important;
+      color: #8A5E14 !important;
     }
     .bg-emerald-950\/30, .bg-emerald-950\/20, .bg-emerald-500\/10, .bg-emerald-500\/15,
     .bg-emerald-400\/5, .bg-emerald-400\/15 {
-      background-color: #FFF4EE !important;
+      background-color: #FCF5E6 !important;
     }
     .bg-emerald-500\/20, .bg-emerald-500\/25, .bg-emerald-400\/20, .bg-emerald-400\/30 {
-      background-color: #FFE4D6 !important;
+      background-color: #F5E6C4 !important;
     }
     .border-emerald-300, .border-emerald-400, .border-emerald-400\/80, .border-emerald-400\/60,
     .border-emerald-400\/50, .border-emerald-400\/40, .border-emerald-400\/35,
     .border-emerald-400\/30, .border-emerald-500\/25 {
-      border-color: #F6B296 !important;
+      border-color: #E2C78E !important;
     }
 
-    /* Alert / Cutline Accent: Vivid Rose Coral */
+    /* Alert / Cutline Accent: Vivid Rose-Crimson */
     .text-red-200, .text-red-300, .text-red-400 {
-      color: #BE3856 !important;
+      color: #A62642 !important;
     }
     .bg-red-500\/10, .bg-red-500\/15, .bg-red-500\/20, .bg-red-500\/25,
     .bg-red-950\/30, .bg-red-950\/25, .bg-red-300 {
-      background-color: #FFF1F4 !important;
+      background-color: #FDF0F2 !important;
     }
     .bg-red-950\/95 {
-      background-color: #FFE0E7 !important;
+      background-color: #F8DCE1 !important;
     }
     .border-red-400, .border-red-400\/60, .border-red-400\/50, .border-red-400\/40,
     .border-red-500\/50, .border-red-500\/40 {
-      border-color: #F29FB1 !important;
+      border-color: #E5A0AE !important;
     }
 
-    /* Local Mode Accent: Blossom Rose Pink */
+    /* Local Mode Accent: Soft Rose Pink */
     .text-purple-200, .text-purple-300, .text-purple-400 {
-      color: #B5425E !important;
+      color: #B03F5B !important;
     }
     .bg-purple-400\/15, .bg-purple-500\/15, .bg-purple-500\/20 {
-      background-color: #FFF1F5 !important;
+      background-color: #FDF1F4 !important;
     }
     .border-purple-400, .border-purple-400\/60, .border-purple-400\/50, .border-purple-400\/40 {
-      border-color: #F2AAB9 !important;
+      border-color: #E8B5C2 !important;
     }
 
-    /* Solid Vibrant CTA Buttons (Zero Charcoal, Zero Muddy Gold — Pure Florist Brightness!) */
+    /* Solid Vibrant CTA Buttons (Crisp WHITE text, WCAG AA+) */
     .bg-amber-400 {
-      background-color: #3E8E7E !important;
+      background-color: #3B6E5C !important;
       color: #FFFFFF !important;
-      box-shadow: 0 8px 18px rgba(62, 142, 126, 0.26);
+      box-shadow: 0 8px 18px rgba(59, 110, 92, 0.24);
     }
     .bg-sky-400 {
-      background-color: #D45D79 !important;
+      background-color: #2C332E !important;
       color: #FFFFFF !important;
-      box-shadow: 0 8px 18px rgba(212, 93, 121, 0.25);
+      box-shadow: 0 8px 16px rgba(44, 51, 46, 0.20);
     }
     .bg-emerald-400 {
-      background-color: #DA633B !important;
+      background-color: #B47B22 !important;
       color: #FFFFFF !important;
-      box-shadow: 0 8px 18px rgba(242, 132, 92, 0.28);
+      box-shadow: 0 8px 18px rgba(180, 123, 34, 0.22);
     }
     .bg-red-500 {
-      background-color: #D44D68 !important;
+      background-color: #B84561 !important;
       color: #FFFFFF !important;
     }
     .bg-amber-400.text-slate-950,
@@ -426,8 +426,8 @@
       color: #FFFFFF !important;
     }
     .bg-gradient-to-r.from-purple-400.to-sky-400 {
-      background-image: linear-gradient(90deg, #3E8E7E 0%, #D45D79 100%) !important;
-      box-shadow: 0 8px 20px rgba(62, 142, 126, 0.24);
+      background-image: linear-gradient(90deg, #3B6E5C 0%, #C2526B 100%) !important;
+      box-shadow: 0 8px 20px rgba(59, 110, 92, 0.22);
     }
 
     /* Keep tiny status dots clean */
@@ -437,10 +437,76 @@
       box-shadow: none !important;
     }
 
-    /* Golden Key Icon Frame: Soft Rose-Cream Border */
+    /* Preserve crisp golden key icon frame border */
     header img[src^="data:image/png;base64"] {
-      border-color: #E7D6CB !important;
-      box-shadow: 0 4px 12px rgba(212, 93, 121, 0.14) !important;
+      border-color: #E2C78E !important;
+      box-shadow: 0 4px 12px rgba(180, 123, 34, 0.18) !important;
+    }
+
+  
+    /* =====================================================================
+       v40 CRYSTAL-CLEAR HINT & GUESS TIER DISTINCTION (Butter × Sage × Rose)
+       - 90%+ Cutline: Solid Rose-Crimson Pill + Blush Card + 2px Crimson Border
+       - 80~89.9% High: Warm Honey-Gold Pill (#FEF0C7 / #92400E)
+       - <80% Normal: Calm Sage-Stone Pill (#EDF2EF / #475851)
+       - NEW Latest Row: Fresh Sage Green 2px Border + Solid Sage NEW Badge
+       ===================================================================== */
+    /* 1. Cutline 90%+ Hint Row */
+    #hintLogList > div.cutline-glow {
+      background-color: #FCE9EE !important;
+      border-width: 2px !important;
+      border-color: #D64564 !important;
+      box-shadow: 0 6px 18px rgba(194, 59, 88, 0.16) !important;
+    }
+    /* Cutline 90%+ Score Badge -> Solid Rose-Crimson with Crisp White Text */
+    #hintLogList .bg-red-500\/25.font-mono {
+      background-color: #C23B58 !important;
+      border-color: #A82D48 !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 2px 6px rgba(194, 59, 88, 0.25);
+    }
+
+    /* 2. Latest (NEW) Non-Cutline Row -> Fresh Sage Green Highlight */
+    #hintLogList > div.bg-sky-950\/25 {
+      background-color: #EEF6F2 !important;
+      border-width: 2px !important;
+      border-color: #3B6E5C !important;
+      box-shadow: 0 6px 16px rgba(59, 110, 92, 0.12) !important;
+    }
+    /* Solid Sage NEW Badge */
+    #hintLogList span.bg-sky-500\/25 {
+      background-color: #3B6E5C !important;
+      color: #FFFFFF !important;
+      padding: 1px 6px !important;
+    }
+
+    /* 3. High Score (80~89.9%) Badge -> Warm Honey Gold */
+    #hintLogList .bg-amber-400\/20.font-mono {
+      background-color: #FEF0C7 !important;
+      border-color: #E5B34B !important;
+      color: #92400E !important;
+    }
+
+    /* 4. Normal Score (<80%) Badge -> Calm Soft Stone-Slate (quiet, distinct from pink & gold) */
+    #hintLogList .bg-sky-500\/15.font-mono {
+      background-color: #ECECE7 !important;
+      border-color: #D2D2C9 !important;
+      color: #4B554F !important;
+    }
+
+    /* 5. Guess Log Score Text -> Calm Olive-Slate instead of Pink */
+    #guessLogList .text-sky-300,
+    #guessLogList .text-sky-400 {
+      color: #3B6E5C !important;
+    }
+
+    /* 6. Sort Toggle Active Pill -> Solid Sage Green so active state pops */
+    #btnSortLatest.bg-sky-500\/25,
+    #btnSortScore.bg-sky-500\/25,
+    #btnSortLatest.bg-amber-400\/20,
+    #btnSortScore.bg-amber-400\/20 {
+      background-color: #3B6E5C !important;
+      color: #FFFFFF !important;
     }
 
   </style>
