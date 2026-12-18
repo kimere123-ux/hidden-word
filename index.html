@@ -145,37 +145,47 @@
     }
   
     /* =====================================================================
-       v36 CLEAR DAYLIGHT STUDIO THEME (탁기 0% · 맑고 산뜻한 클리어 톤)
-       Crisp Snow-Sky #F7F9FC + Pure White Cards
-       Clear Royal Blue #2563EB / Fresh Cyan #0891B2 / Clear Emerald #059669 / Sunny Coral #EA580C
+       v36 PANTONE CLOUD DANCER (#F0EEE9) × AQUA SPLASH (#87CED2) × iOS LIQUID GLASS
+       Translucent Water-Droplet Glass Capsules + Specular Rim + Zero Heavy Dark
        ===================================================================== */
     :root {
-      --bg-base: #F7F9FC;
-      --bg-card: #FFFFFF;
-      --gold: #2563EB;
+      --bg-base: #F0EEE9;
+      --bg-card: rgba(255, 255, 255, 0.72);
+      --aqua-splash: #87CED2;
+      --gold: #0E7490;
       --crimson: #E11D48;
-      --cyan: #0891B2;
+      --cyan: #0284C7;
     }
 
     body {
-      background-color: #F7F9FC !important;
-      color: #1E293B !important;
+      background-color: #F0EEE9 !important;
+      color: #16333D !important;
       background-image:
-        radial-gradient(circle at 12% 6%, rgba(59, 130, 246, 0.11), transparent 38%),
-        radial-gradient(circle at 88% 10%, rgba(6, 182, 212, 0.10), transparent 36%),
-        radial-gradient(circle at 52% 96%, rgba(249, 115, 22, 0.08), transparent 40%) !important;
+        radial-gradient(circle at 12% 8%, rgba(135, 206, 210, 0.44), transparent 40%),
+        radial-gradient(circle at 88% 12%, rgba(186, 230, 253, 0.48), transparent 38%),
+        radial-gradient(circle at 78% 72%, rgba(254, 215, 170, 0.34), transparent 40%),
+        radial-gradient(circle at 18% 88%, rgba(135, 206, 210, 0.36), transparent 42%) !important;
+      background-attachment: fixed !important;
     }
 
-    /* Clean Pure White Cards */
+    /* Signature iOS Liquid Glass Card (Refractive blur + specular top droplet rim) */
     .glass-card {
-      background: #FFFFFF !important;
-      border: 1px solid #E5ECF6 !important;
-      box-shadow: 0 8px 24px rgba(30, 64, 175, 0.05), 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.80) 0%, rgba(255, 255, 255, 0.56) 100%) !important;
+      backdrop-filter: blur(22px) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.86) !important;
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
+        inset 0 -1px 2px rgba(135, 206, 210, 0.24),
+        0 14px 34px rgba(14, 116, 144, 0.10),
+        0 2px 6px rgba(22, 51, 61, 0.04) !important;
     }
 
     .gold-border {
-      border: 1.5px solid #93C5FD !important;
-      box-shadow: 0 10px 28px rgba(37, 99, 235, 0.09) !important;
+      border: 1.5px solid rgba(135, 206, 210, 0.85) !important;
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
+        0 16px 38px rgba(14, 116, 144, 0.14) !important;
     }
 
     .cutline-glow {
@@ -183,56 +193,76 @@
     }
 
     .latest-glow {
-      box-shadow: 0 8px 22px rgba(8, 145, 178, 0.14) !important;
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.9),
+        0 10px 26px rgba(14, 116, 144, 0.16) !important;
     }
 
     .meter-track {
-      background: linear-gradient(90deg, #E8EEF5 0%, #E8EEF5 89%, rgba(225, 29, 72, 0.20) 89%, rgba(225, 29, 72, 0.38) 100%) !important;
+      background: linear-gradient(90deg, rgba(226, 238, 240, 0.85) 0%, rgba(226, 238, 240, 0.85) 89%, rgba(225, 29, 72, 0.20) 89%, rgba(225, 29, 72, 0.36) 100%) !important;
+      box-shadow: inset 0 1px 2px rgba(22, 51, 61, 0.08);
     }
 
-    ::-webkit-scrollbar-track { background: #F1F5F9 !important; }
-    ::-webkit-scrollbar-thumb { background: #CBD5E1 !important; }
+    ::-webkit-scrollbar-track { background: #E9ECEA !important; }
+    ::-webkit-scrollbar-thumb { background: #9FD4D7 !important; }
 
-    /* Mode Selector Cards: Crisp White + Clear Vibrant Active Accents */
+    /* Mode Selector Cards: Floating Liquid Glass Droplets */
     .mode-card {
-      background: #FFFFFF !important;
-      border-color: #E2E8F0 !important;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04) !important;
+      background: linear-gradient(150deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.56) 100%) !important;
+      backdrop-filter: blur(18px) saturate(170%) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(170%) !important;
+      border-color: rgba(255, 255, 255, 0.88) !important;
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+        0 8px 20px rgba(14, 116, 144, 0.08) !important;
     }
     .mode-card:hover {
-      background: #FAFCFF !important;
-      border-color: #93C5FD !important;
+      background: linear-gradient(150deg, rgba(255, 255, 255, 0.92) 0%, rgba(235, 249, 250, 0.72) 100%) !important;
+      border-color: #87CED2 !important;
       transform: translateY(-2px);
-      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.08) !important;
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 1),
+        0 14px 28px rgba(14, 116, 144, 0.14) !important;
     }
     .mode-card.border-2 {
-      background: linear-gradient(145deg, #FFFFFF 0%, #EFF6FF 100%) !important;
-      border-color: #3B82F6 !important;
-      box-shadow: 0 10px 24px rgba(59, 130, 246, 0.15) !important;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(221, 245, 247, 0.82) 100%) !important;
+      border-color: #0E7490 !important;
+      box-shadow:
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 1),
+        0 14px 28px rgba(14, 116, 144, 0.18) !important;
     }
     #cardModeParty.mode-card.border-2 {
-      background: linear-gradient(145deg, #FFFFFF 0%, #ECFDF5 100%) !important;
-      border-color: #10B981 !important;
-      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.15) !important;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(209, 250, 229, 0.72) 100%) !important;
+      border-color: #059669 !important;
+      box-shadow:
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 1),
+        0 14px 28px rgba(5, 150, 105, 0.16) !important;
     }
     #cardModeLocal.mode-card.border-2 {
-      background: linear-gradient(145deg, #FFFFFF 0%, #FFF7ED 100%) !important;
-      border-color: #F97316 !important;
-      box-shadow: 0 10px 24px rgba(249, 115, 22, 0.15) !important;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 237, 230, 0.78) 100%) !important;
+      border-color: #D95B43 !important;
+      box-shadow:
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 1),
+        0 14px 28px rgba(217, 91, 67, 0.15) !important;
     }
 
-    /* Clean Frosted Header, Timer Bar & Sticky Dashboard */
+    /* Liquid Glass Header, Timer Bar & Sticky Score Dashboard */
     header,
     #timerBox,
     #timerBox > div,
     #scoreDashboardSticky {
-      background-color: rgba(255, 255, 255, 0.94) !important;
-      border-color: #E5ECF6 !important;
+      background-color: rgba(255, 255, 255, 0.72) !important;
+      backdrop-filter: blur(22px) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+      border-color: rgba(255, 255, 255, 0.85) !important;
     }
-    header { backdrop-filter: blur(12px) !important; }
-    #timerBox { box-shadow: 0 4px 16px rgba(30, 64, 175, 0.07) !important; }
+    header, #timerBox {
+      box-shadow:
+        inset 0 -1px 0 rgba(135, 206, 210, 0.35),
+        0 6px 22px rgba(14, 116, 144, 0.08) !important;
+    }
 
-    /* Dark Surface Remapping -> Clean Snow & Airy Ice (Zero dingy gray!) */
+    /* Dark Surface Remapping -> Frosted Sea-Glass & Cloud Dancer Linen */
     .bg-slate-900,
     .bg-slate-900\/95,
     .bg-slate-900\/90,
@@ -240,7 +270,9 @@
     .bg-slate-900\/70,
     .bg-slate-900\/60,
     .bg-slate-900\/50 {
-      background-color: #FFFFFF !important;
+      background-color: rgba(255, 255, 255, 0.78) !important;
+      backdrop-filter: blur(14px) !important;
+      -webkit-backdrop-filter: blur(14px) !important;
     }
 
     .bg-slate-950,
@@ -251,7 +283,7 @@
     .bg-slate-950\/70,
     .bg-slate-950\/60,
     .bg-slate-950\/50 {
-      background-color: #F8FAFC !important;
+      background-color: rgba(240, 238, 233, 0.72) !important;
     }
 
     .bg-slate-800,
@@ -260,101 +292,103 @@
     .bg-slate-800\/70,
     .bg-slate-800\/60,
     .bg-slate-700 {
-      background-color: #F1F5F9 !important;
+      background-color: rgba(230, 241, 242, 0.76) !important;
     }
 
     .hover\:bg-slate-800:hover,
     .hover\:bg-slate-700:hover {
-      background-color: #E2E8F0 !important;
+      background-color: rgba(212, 234, 236, 0.90) !important;
     }
 
-    /* Inputs & Form Controls */
+    /* Liquid Glass Inputs */
     input, textarea, select {
-      background-color: #FFFFFF !important;
-      color: #1E293B !important;
-      border-color: #D5DFEC !important;
+      background-color: rgba(255, 255, 255, 0.88) !important;
+      color: #16333D !important;
+      border-color: rgba(135, 206, 210, 0.65) !important;
+      box-shadow: inset 0 1px 2px rgba(22, 51, 61, 0.05) !important;
     }
     input::placeholder, textarea::placeholder {
-      color: #94A3B8 !important;
+      color: #7D969F !important;
     }
     input:focus, textarea:focus, select:focus {
-      border-color: #3B82F6 !important;
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.16) !important;
+      border-color: #0E7490 !important;
+      box-shadow: 0 0 0 3px rgba(135, 206, 210, 0.45) !important;
       outline: none !important;
     }
 
-    /* Modal Backdrop */
+    /* Soft Frosted Modal Backdrop (No heavy black!) */
     .bg-black\/75, .bg-black\/80, .bg-slate-950\/85 {
-      background-color: rgba(30, 41, 59, 0.34) !important;
-      backdrop-filter: blur(6px) !important;
+      background-color: rgba(22, 51, 61, 0.24) !important;
+      backdrop-filter: blur(10px) !important;
+      -webkit-backdrop-filter: blur(10px) !important;
     }
 
-    /* Borders */
+    /* Delicate Sea-Glass Borders */
     .border-slate-800, .border-slate-800\/90, .border-slate-800\/80,
     .border-slate-700, .border-slate-700\/90, .border-slate-700\/80 {
-      border-color: #E2E8F0 !important;
+      border-color: rgba(186, 216, 220, 0.65) !important;
     }
     .border-slate-600, .border-slate-500 {
-      border-color: #CBD5E1 !important;
+      border-color: rgba(135, 206, 210, 0.80) !important;
     }
 
-    /* Typography -> Clean Deep Slate (Crisp, never heavy) */
+    /* Base Typography -> Deep Ocean Slate (Zero harsh black) */
     .text-white, .text-slate-100, .text-slate-200 {
-      color: #1E293B !important;
+      color: #16333D !important;
     }
     .text-slate-300 {
-      color: #334155 !important;
+      color: #35545F !important;
     }
     .text-slate-400, .text-slate-500 {
-      color: #64748B !important;
+      color: #53717C !important;
     }
 
-    /* Primary Accent: Clear Royal Blue */
+    /* Primary Accent: Pantone Aqua Splash (#87CED2) + Deep Lagoon Text */
     .text-amber-100, .text-amber-200, .text-amber-200\/80, .text-amber-300, .text-amber-400 {
-      color: #1D4ED8 !important;
+      color: #0E667A !important;
     }
     .bg-amber-400\/5, .bg-amber-400\/10, .bg-amber-400\/12, .bg-amber-400\/15,
     .bg-amber-500\/10, .bg-amber-500\/15 {
-      background-color: #EFF6FF !important;
+      background-color: rgba(135, 206, 210, 0.20) !important;
     }
     .bg-amber-400\/20, .bg-amber-400\/25, .bg-amber-400\/30, .bg-amber-500\/20, .bg-amber-950\/95 {
-      background-color: #DBEAFE !important;
+      background-color: rgba(135, 206, 210, 0.34) !important;
     }
     .hover\:bg-amber-400\/30:hover {
-      background-color: #BFDBFE !important;
+      background-color: rgba(135, 206, 210, 0.48) !important;
     }
     .border-amber-300, .border-amber-400, .border-amber-400\/80, .border-amber-400\/65,
     .border-amber-400\/60, .border-amber-400\/50, .border-amber-400\/40,
     .border-amber-400\/35, .border-amber-400\/30 {
-      border-color: #93C5FD !important;
+      border-color: #87CED2 !important;
     }
 
-    /* Secondary Accent: Fresh Clear Cyan-Teal (No gloomy black!) */
+    /* Secondary Accent: Clear Ocean Sky */
     .text-sky-100, .text-sky-200, .text-sky-300, .text-sky-400 {
-      color: #0E7490 !important;
+      color: #0369A1 !important;
     }
     .bg-sky-500\/5, .bg-sky-500\/10, .bg-sky-500\/15, .bg-sky-400\/10,
     .bg-sky-400\/15, .bg-sky-950\/25 {
-      background-color: #ECFEFF !important;
+      background-color: rgba(186, 230, 253, 0.34) !important;
     }
     .bg-sky-500\/20, .bg-sky-500\/25, .bg-sky-400\/20 {
-      background-color: #CFFAFE !important;
+      background-color: rgba(186, 230, 253, 0.52) !important;
     }
     .border-sky-300, .border-sky-400, .border-sky-400\/50, .border-sky-400\/45,
     .border-sky-400\/40, .border-sky-400\/35, .border-sky-400\/30 {
-      border-color: #67E8F9 !important;
+      border-color: #7DD3FC !important;
     }
 
-    /* Success / Party Accent: Bright Clear Emerald */
+    /* Success / Party Accent: Fresh Seafoam Mint */
     .text-emerald-100, .text-emerald-200, .text-emerald-300, .text-emerald-400, .text-emerald-400\/80 {
       color: #047857 !important;
     }
     .bg-emerald-950\/30, .bg-emerald-950\/20, .bg-emerald-500\/10, .bg-emerald-500\/15,
     .bg-emerald-400\/5, .bg-emerald-400\/15 {
-      background-color: #ECFDF5 !important;
+      background-color: rgba(209, 250, 229, 0.55) !important;
     }
     .bg-emerald-500\/20, .bg-emerald-500\/25, .bg-emerald-400\/20, .bg-emerald-400\/30 {
-      background-color: #D1FAE5 !important;
+      background-color: rgba(167, 243, 208, 0.55) !important;
     }
     .border-emerald-300, .border-emerald-400, .border-emerald-400\/80, .border-emerald-400\/60,
     .border-emerald-400\/50, .border-emerald-400\/40, .border-emerald-400\/35,
@@ -362,55 +396,63 @@
       border-color: #6EE7B7 !important;
     }
 
-    /* Alert / Cutline Accent: Clear Rose-Red */
+    /* Alert / Cutline Accent: Soft Coral-Crimson */
     .text-red-200, .text-red-300, .text-red-400 {
       color: #BE123C !important;
     }
     .bg-red-500\/10, .bg-red-500\/15, .bg-red-500\/20, .bg-red-500\/25,
     .bg-red-950\/30, .bg-red-950\/25, .bg-red-300 {
-      background-color: #FFF1F2 !important;
+      background-color: rgba(255, 228, 230, 0.65) !important;
     }
     .bg-red-950\/95 {
-      background-color: #FFE4E6 !important;
+      background-color: rgba(254, 205, 211, 0.85) !important;
     }
     .border-red-400, .border-red-400\/60, .border-red-400\/50, .border-red-400\/40,
     .border-red-500\/50, .border-red-500\/40 {
       border-color: #FDA4AF !important;
     }
 
-    /* Local Mode Accent: Sunny Coral-Orange (lively warmth!) */
+    /* Warm Complement: Sunlit Peach-Coral (Pantone's signature Aqua Splash pairing!) */
     .text-purple-200, .text-purple-300, .text-purple-400 {
-      color: #C2410C !important;
+      color: #C2412D !important;
     }
     .bg-purple-400\/15, .bg-purple-500\/15, .bg-purple-500\/20 {
-      background-color: #FFF7ED !important;
+      background-color: rgba(255, 237, 226, 0.72) !important;
     }
     .border-purple-400, .border-purple-400\/60, .border-purple-400\/50, .border-purple-400\/40 {
-      border-color: #FDBA74 !important;
+      border-color: #FDBA9A !important;
     }
 
-    /* Solid Clear Vibrant CTA Buttons (Crisp WHITE text, WCAG AA+) */
+    /* Glossy Liquid-Glass Capsule CTA Buttons (Specular top highlight, ZERO dark black!) */
     .bg-amber-400 {
-      background-color: #2563EB !important;
-      background-image: linear-gradient(135deg, #2563EB 0%, #3B82F6 100%) !important;
+      background-color: #0E7490 !important;
+      background-image: linear-gradient(180deg, #1698B3 0%, #0E7490 100%) !important;
       color: #FFFFFF !important;
-      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.24);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.42),
+        0 8px 20px rgba(14, 116, 144, 0.26) !important;
     }
     .bg-sky-400 {
-      background-color: #0891B2 !important;
-      background-image: linear-gradient(135deg, #0891B2 0%, #0284C7 100%) !important;
+      background-color: #0284C7 !important;
+      background-image: linear-gradient(180deg, #22A2E3 0%, #0284C7 100%) !important;
       color: #FFFFFF !important;
-      box-shadow: 0 6px 16px rgba(8, 145, 178, 0.22);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.42),
+        0 8px 18px rgba(2, 132, 199, 0.24) !important;
     }
     .bg-emerald-400 {
       background-color: #059669 !important;
-      background-image: linear-gradient(135deg, #059669 0%, #10B981 100%) !important;
+      background-image: linear-gradient(180deg, #12B886 0%, #059669 100%) !important;
       color: #FFFFFF !important;
-      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.22);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.42),
+        0 8px 18px rgba(5, 150, 105, 0.24) !important;
     }
     .bg-red-500 {
       background-color: #E11D48 !important;
+      background-image: linear-gradient(180deg, #F43F5E 0%, #E11D48 100%) !important;
       color: #FFFFFF !important;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.38) !important;
     }
     .bg-amber-400.text-slate-950,
     .bg-sky-400.text-slate-950,
@@ -425,24 +467,28 @@
       color: #FFFFFF !important;
     }
     .bg-gradient-to-r.from-purple-400.to-sky-400 {
-      background-image: linear-gradient(90deg, #2563EB 0%, #06B6D4 100%) !important;
-      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.22);
+      background-image: linear-gradient(100deg, #0E8A9E 0%, #0284C7 55%, #38BDF8 100%) !important;
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.45),
+        0 8px 22px rgba(2, 132, 199, 0.26) !important;
     }
 
     /* Keep tiny status dots clean */
     .h-2.w-2.rounded-full.bg-sky-400,
     .h-2.w-2.rounded-full.bg-emerald-400,
     .h-2.w-2.rounded-full.bg-amber-400 {
-      background-image: none !important;
       box-shadow: none !important;
+      background-image: none !important;
     }
 
-    /* Top Brand Icon Badge: Fresh Clear Blue-to-Cyan */
+    /* Top Brand Icon Badge: Droplet Sea-Glass Aqua */
     .from-amber-500\/25.to-red-600\/20 {
-      background-image: linear-gradient(135deg, #2563EB 0%, #06B6D4 100%) !important;
-      border-color: #3B82F6 !important;
+      background-image: linear-gradient(145deg, #A5DFE2 0%, #0E8A9E 100%) !important;
+      border-color: rgba(255, 255, 255, 0.90) !important;
       color: #FFFFFF !important;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.24);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.65),
+        0 4px 14px rgba(14, 138, 158, 0.28) !important;
     }
     .from-amber-500\/25.to-red-600\/20 * {
       color: #FFFFFF !important;
