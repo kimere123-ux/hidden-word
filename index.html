@@ -184,6 +184,172 @@
     #resultRevealBox.reveal-hit #resultRevealCaption {
       color: #065F46;
     }
+    #resultRevealBox.reveal-setter-caught {
+      background: linear-gradient(135deg, #FFF7ED 0%, #FFF1F3 100%);
+      border-color: #FB923C;
+      box-shadow: 0 14px 30px rgba(249, 115, 22, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    #resultRevealBox.reveal-setter-caught #resultRevealLabel {
+      background-color: #EA580C;
+      color: #FFFFFF;
+    }
+    #resultRevealBox.reveal-setter-caught #resultRevealWord {
+      color: #C2410C;
+    }
+    #resultRevealBox.reveal-setter-caught #resultRevealCaption {
+      color: #9A3412;
+    }
+    #resultRevealBox.reveal-missed-other-hit {
+      background: linear-gradient(135deg, #FFF5F6 0%, #FFE4E6 100%);
+      border-color: #FDA4AF;
+      box-shadow: 0 12px 26px rgba(244, 63, 94, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    #resultRevealBox.reveal-missed-other-hit #resultRevealLabel {
+      background-color: #F43F5E;
+      color: #FFFFFF;
+    }
+    #resultRevealBox.reveal-missed-other-hit #resultRevealWord {
+      color: #BE123C;
+    }
+    #resultRevealBox.reveal-missed-other-hit #resultRevealCaption {
+      color: #881337;
+    }
+
+    /* =====================================================================
+       CLEAN ISOLATED DARK MODE (Strictly scoped to html.dark — 0% Light leak)
+       Midnight Obsidian × Peach Coral × Apple Mint
+       ===================================================================== */
+    html.dark {
+      color-scheme: dark;
+      --bg-base: #0F111A;
+      --bg-card: #171A26;
+      --bg-subtle: #1E2233;
+      --border-soft: #2A3045;
+      --ink-primary: #F4F1F8;
+      --ink-secondary: #B8AEC4;
+      --ink-muted: #847B94;
+    }
+    html.dark body {
+      background-color: #0F111A;
+      color: #F4F1F8;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(244, 63, 94, 0.13), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.12), transparent 36%),
+        radial-gradient(circle at 50% 96%, rgba(251, 146, 60, 0.08), transparent 40%);
+    }
+    html.dark header {
+      background-color: rgba(18, 21, 31, 0.96) !important;
+      border-color: #272D42 !important;
+    }
+    html.dark #timerBox {
+      background-color: rgba(15, 17, 26, 0.96);
+      border-color: #272D42 !important;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+    html.dark .glass-card {
+      background: #171A26 !important;
+      border-color: #2A3045 !important;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+    html.dark .accent-frame {
+      border-color: rgba(251, 113, 133, 0.42) !important;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+    }
+    html.dark .mode-card {
+      background: #171A26;
+      border-color: #2A3045;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+    html.dark .mode-card:hover {
+      background: #1E2233;
+      border-color: rgba(251, 113, 133, 0.55);
+    }
+    html.dark .mode-card.is-active-online {
+      background: linear-gradient(145deg, #211926 0%, #2B1A26 100%);
+      border-color: #FB7185;
+      box-shadow: 0 12px 28px rgba(244, 63, 94, 0.22);
+    }
+    html.dark .mode-card.is-active-party {
+      background: linear-gradient(145deg, #152225 0%, #162B28 100%);
+      border-color: #34D399;
+      box-shadow: 0 12px 28px rgba(16, 185, 129, 0.20);
+    }
+    html.dark .mode-card.is-active-local {
+      background: linear-gradient(145deg, #241D1D 0%, #2E211A 100%);
+      border-color: #FB923C;
+      box-shadow: 0 12px 28px rgba(249, 115, 22, 0.20);
+    }
+    html.dark input, html.dark textarea, html.dark select {
+      background-color: #111420 !important;
+      color: #F4F1F8 !important;
+      border-color: #313850 !important;
+    }
+    html.dark input::placeholder, html.dark textarea::placeholder {
+      color: #746C84;
+    }
+    html.dark input.input-dup-error {
+      border-color: #F87171 !important;
+      background-color: rgba(127, 29, 29, 0.35) !important;
+      box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.25) !important;
+    }
+    html.dark .bg-white,
+    html.dark .bg-white\/95 { background-color: #171A26 !important; }
+    html.dark .bg-\[\#FFF5F6\],
+    html.dark .bg-\[\#FFF6F7\],
+    html.dark .bg-\[\#FFF8F9\],
+    html.dark .bg-\[\#F3FBF8\] { background-color: #1D2130 !important; }
+    html.dark .bg-rose-50, html.dark .bg-rose-50\/50, html.dark .bg-rose-50\/55, html.dark .bg-rose-50\/60, html.dark .bg-rose-50\/70, html.dark .bg-rose-50\/75 { background-color: rgba(244, 63, 94, 0.12) !important; }
+    html.dark .bg-rose-100, html.dark .bg-rose-200\/70, html.dark .bg-rose-200\/80 { background-color: rgba(244, 63, 94, 0.20) !important; }
+    html.dark .bg-emerald-50, html.dark .bg-emerald-50\/50, html.dark .bg-emerald-50\/55, html.dark .bg-emerald-50\/70, html.dark .bg-emerald-50\/75 { background-color: rgba(16, 185, 129, 0.12) !important; }
+    html.dark .bg-emerald-100 { background-color: rgba(16, 185, 129, 0.22) !important; }
+    html.dark .bg-orange-50, html.dark .bg-orange-50\/40, html.dark .bg-orange-50\/55, html.dark .bg-orange-50\/60 { background-color: rgba(249, 115, 22, 0.13) !important; }
+    html.dark .bg-orange-100 { background-color: rgba(249, 115, 22, 0.22) !important; }
+    html.dark .bg-red-50, html.dark .bg-red-50\/75 { background-color: rgba(239, 68, 68, 0.15) !important; }
+    html.dark .bg-red-100 { background-color: rgba(239, 68, 68, 0.24) !important; }
+    html.dark .border-rose-100, html.dark .border-emerald-100, html.dark .border-orange-100 { border-color: #2A3045 !important; }
+    html.dark .border-rose-200 { border-color: rgba(251, 113, 133, 0.28) !important; }
+    html.dark .border-rose-300 { border-color: rgba(251, 113, 133, 0.45) !important; }
+    html.dark .border-emerald-200 { border-color: rgba(52, 211, 153, 0.28) !important; }
+    html.dark .border-emerald-300 { border-color: rgba(52, 211, 153, 0.45) !important; }
+    html.dark .border-orange-200 { border-color: rgba(251, 146, 60, 0.28) !important; }
+    html.dark .border-orange-300 { border-color: rgba(251, 146, 60, 0.45) !important; }
+    html.dark .border-red-200, html.dark .border-red-300 { border-color: rgba(248, 113, 113, 0.45) !important; }
+    html.dark .text-\[\#2E2226\] { color: #F4F1F8 !important; }
+    html.dark .text-\[\#6B5860\] { color: #B8AEC4 !important; }
+    html.dark .text-\[\#9B8890\] { color: #847B94 !important; }
+    html.dark .text-rose-600, html.dark .text-rose-700, html.dark .text-rose-800 { color: #FDA4AF !important; }
+    html.dark .text-emerald-600, html.dark .text-emerald-700, html.dark .text-emerald-800, html.dark .text-emerald-900 { color: #6EE7B7 !important; }
+    html.dark .text-orange-600, html.dark .text-orange-700, html.dark .text-orange-800 { color: #FDBA74 !important; }
+    html.dark .text-red-600, html.dark .text-red-700, html.dark .text-red-800 { color: #FCA5A5 !important; }
+    html.dark #resultRevealBox.reveal-hit {
+      background: linear-gradient(135deg, rgba(6, 78, 59, 0.65) 0%, rgba(16, 185, 129, 0.22) 100%);
+      border-color: #34D399;
+      box-shadow: 0 14px 32px rgba(16, 185, 129, 0.22);
+    }
+    html.dark #resultRevealBox.reveal-hit #resultRevealWord { color: #6EE7B7; }
+    html.dark #resultRevealBox.reveal-hit #resultRevealCaption { color: #A7F3D0; }
+    html.dark #resultRevealBox.reveal-defense5 {
+      background: linear-gradient(135deg, rgba(136, 19, 55, 0.62) 0%, rgba(244, 63, 94, 0.22) 100%);
+      border-color: #FB7185;
+      box-shadow: 0 14px 32px rgba(244, 63, 94, 0.24);
+    }
+    html.dark #resultRevealBox.reveal-defense5 #resultRevealWord { color: #FDA4AF; }
+    html.dark #resultRevealBox.reveal-defense5 #resultRevealCaption { color: #FECDD3; }
+    html.dark #resultRevealBox.reveal-setter-caught {
+      background: linear-gradient(135deg, rgba(124, 45, 18, 0.60) 0%, rgba(249, 115, 22, 0.20) 100%);
+      border-color: #FB923C;
+      box-shadow: 0 14px 32px rgba(249, 115, 22, 0.22);
+    }
+    html.dark #resultRevealBox.reveal-setter-caught #resultRevealWord { color: #FDBA74; }
+    html.dark #resultRevealBox.reveal-setter-caught #resultRevealCaption { color: #FED7AA; }
+    html.dark #resultRevealBox.reveal-missed-other-hit {
+      background: linear-gradient(135deg, rgba(136, 19, 55, 0.45) 0%, rgba(30, 34, 51, 0.90) 100%);
+      border-color: rgba(251, 113, 133, 0.65);
+    }
+    html.dark #resultRevealBox.reveal-missed-other-hit #resultRevealWord { color: #FDA4AF; }
+    html.dark #resultRevealBox.reveal-missed-other-hit #resultRevealCaption { color: #E2D9EC; }
+    html.dark ::-webkit-scrollbar-track { background: #141724; }
+    html.dark ::-webkit-scrollbar-thumb { background: #333B56; }
 
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #FFF5F6; }
@@ -295,7 +461,7 @@
           <div class="flex items-center gap-1">
             <span class="text-xs font-extrabold tracking-wider text-rose-600 sm:text-sm md:text-base whitespace-nowrap">HIDDEN WORD</span>
             <span class="rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-black text-emerald-700">1:1</span>
-            <span id="appVersionBadge" class="rounded bg-rose-50 border border-rose-200 px-1.5 py-0.5 text-[10px] font-bold text-rose-600">v47</span>
+            <span id="appVersionBadge" class="rounded bg-rose-50 border border-rose-200 px-1.5 py-0.5 text-[10px] font-bold text-rose-600">v48</span>
             <span class="hidden rounded bg-orange-100 px-1.5 py-0.5 text-[10px] font-bold text-orange-600 lg:inline whitespace-nowrap">88~94% CUT</span>
           </div>
           <p class="hidden text-[11px] text-[#6B5860] md:block">Gemini AI 연관도 · 2자리 코드 실시간 1:1 대전</p>
@@ -312,6 +478,10 @@
         <button id="btnRules" type="button" class="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-rose-100 bg-rose-50/70 px-2 py-1 text-[11px] font-semibold text-[#6B5860] transition hover:border-rose-300 hover:bg-rose-100 hover:text-rose-700 sm:px-2.5 sm:py-1.5 sm:text-xs" title="게임 규칙">
           <i data-lucide="book-open" class="h-3.5 w-3.5 shrink-0"></i>
           <span class="hidden sm:inline">규칙</span>
+        </button>
+
+        <button id="btnThemeToggle" type="button" class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-rose-100 bg-rose-50/70 text-[#6B5860] transition hover:border-rose-300 hover:bg-rose-100 hover:text-rose-700 sm:h-8 sm:w-8" title="라이트/다크 모드 전환" aria-label="라이트/다크 모드 전환">
+          <svg class="h-3.5 w-3.5 sm:h-4 sm:w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
 
         <button id="btnMute" type="button" class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-rose-100 bg-rose-50/70 text-[#6B5860] transition hover:border-rose-300 hover:bg-rose-100 hover:text-rose-700 sm:h-8 sm:w-8" title="효과음 켜기/끄기">
@@ -487,7 +657,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-rose-100 pb-3">
               <div>
                 <h2 class="text-base font-black text-[#2E2226]">3~6인 단체전 (2자리 코드)</h2>
-                <p class="text-xs text-[#6B5860]">최소 3명~최대 6명 동시 참가 · 1명 출제, 나머지 전원 동시 추리 (적중 5·4·2·1·1점)</p>
+                <p class="text-xs text-[#6B5860]">최소 3명~최대 6명 동시 참가 · 1명 출제, 나머지 전원 동시 추리 (적중 7·5·3·2·1점)</p>
               </div>
               <span id="partyStatusPill" class="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700">대기 중</span>
             </div>
@@ -495,6 +665,10 @@
             <div>
               <label for="inputPartyNick" class="mb-1 block text-xs font-semibold text-[#6B5860]">내 닉네임</label>
               <input id="inputPartyNick" type="text" value="플레이어" maxlength="10" class="w-full rounded-xl border border-emerald-200 bg-white px-3.5 py-2.5 text-base font-semibold text-[#2E2226] outline-none focus:border-emerald-500" />
+              <div id="partyNickDupNotice" class="hidden mt-2 items-center gap-1.5 rounded-xl border border-red-300 bg-red-50 px-3 py-2 text-xs font-bold text-red-700">
+                <span class="shrink-0">🚫</span>
+                <span id="partyNickDupNoticeText"></span>
+              </div>
             </div>
 
             <div class="grid gap-3.5 sm:grid-cols-2">
@@ -607,8 +781,9 @@
             <div>
               <label for="selectRounds" class="mb-1 block text-[11px] font-semibold text-[#6B5860]">라운드 수</label>
               <select id="selectRounds" class="w-full rounded-lg border border-rose-200 bg-white px-2.5 py-2 text-xs text-[#2E2226] outline-none focus:border-rose-400">
-                <option value="2" selected>2라운드 (동일 배점 · 2회씩 교대)</option>
-                <option value="1">1라운드 (단판)</option>
+                <option value="1">1라운드 (단판 · 1회씩 출제)</option>
+                <option value="2" selected>2라운드 (표준 · 2회씩 출제)</option>
+                <option value="3">3라운드 (장기전 · 3회씩 출제)</option>
               </select>
             </div>
             <div>
@@ -660,12 +835,11 @@
           <div class="glass-card rounded-2xl p-5 space-y-2.5">
             <h3 class="flex items-center gap-2 text-sm font-bold text-[#2E2226]">
               <i data-lucide="flame" class="h-4 w-4 text-rose-500"></i>
-              심리전 핵심 룰
+              <span id="lobbyQuickRulesTitle">심리전 핵심 룰 (1:1 대전)</span>
             </h3>
-            <ul class="space-y-2 text-[11px] leading-relaxed text-[#6B5860]">
+            <ul id="lobbyQuickRulesList" class="space-y-2 text-[11px] leading-relaxed text-[#6B5860]">
               <li>• <strong class="text-[#2E2226]">차수별 컷(최대 5차):</strong> <strong class="text-red-600">88 / 88 / 92 / 93 / 94%</strong> 돌파 시 즉시 추리 단계로 전환됩니다.</li>
               <li>• <strong class="text-[#2E2226]">1:1 배점:</strong> 적중 <strong class="text-emerald-600">7·5·3·2·1점</strong> / 방어 <strong class="text-rose-600">1·1·2·2·4점</strong></li>
-              <li>• <strong class="text-[#2E2226]">3~6인 단체전:</strong> 1명 출제·나머지 동시 추리 · 적중 <strong class="text-emerald-600">5·4·2·1·1점</strong> / 전원 오답 시 출제자 방어 <strong class="text-rose-600">1·1·2·2·4점</strong></li>
               <li>• <strong class="text-[#2E2226]">피스(Piece):</strong> 추리 시 피스 1개로 정답 <strong class="text-orange-600">2개</strong> 동시 제출 가능.</li>
               <li>• <strong class="text-[#2E2226]">중복 금지:</strong> 상대방이 이미 제시한 힌트·추리 단어는 자동으로 중복 차단됩니다.</li>
             </ul>
@@ -917,7 +1091,7 @@
                 <p id="resultSubtext" class="mt-1 text-sm text-[#6B5860]"></p>
               </div>
               <div class="shrink-0 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-2 text-center">
-                <div class="text-[10px] font-bold text-rose-600">획득 점수</div>
+                <div id="resultPointsLabel" class="text-[10px] font-bold text-rose-600">획득 점수</div>
                 <div id="resultPointsValue" class="text-lg font-black text-rose-700">+1점</div>
               </div>
             </div>
@@ -1103,6 +1277,13 @@
               <option value="gemini-3.8-flash">gemini-3.8-flash (최신 Flash)</option>
             </select>
           </div>
+          <label class="flex items-start gap-2.5 rounded-lg border border-emerald-200 bg-emerald-50/55 px-3 py-2 text-[11px] cursor-pointer">
+            <input id="chkAiReason" type="checkbox" checked class="mt-0.5 h-4 w-4 accent-emerald-500 rounded" />
+            <span class="leading-relaxed text-[#6B5860]">
+              <strong class="text-[#2E2226]">출제자 힌트 AI 한 줄 해설 표시</strong> (추천)<br/>
+              Decision 2로 0.2초 채점 후, 출제자 화면에만 <strong class="text-emerald-700">Gemma 3 (무료 대용량) → 2.5 Lite → 3.5 Lite</strong> 순으로 초경량 비동기 해설을 덧붙입니다. (채점 지연 0ms · 3.5 횟수 절약)
+            </span>
+          </label>
           <p class="text-[11px] leading-relaxed text-[#6B5860]">
             키는 내 기기 브라우저에만 저장됩니다. 1:1 친구 대전에서 내가 <strong class="text-[#2E2226]">방 만들기(호스트)</strong>를 하면, 내 폰의 Gemini API가 양쪽 모두의 유사도를 계산해서 결과만 친구 폰에 전송합니다.
           </p>
@@ -1124,17 +1305,10 @@
   <div id="modalRules" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#2E2226]/30 p-4">
     <div class="glass-card w-full max-w-lg rounded-2xl p-5 sm:p-6 space-y-4 animate-slide-up">
       <div class="flex items-center justify-between border-b border-rose-100 pb-3">
-        <h3 class="text-base font-extrabold text-rose-600">히든 워드 공식 룰 (1:1 · 3~6인 단체전)</h3>
+        <h3 id="rulesModalTitle" class="text-base font-extrabold text-rose-600">히든 워드 공식 룰</h3>
         <button id="btnCloseRules" type="button" class="text-[#9B8890] hover:text-[#2E2226]"><i data-lucide="x" class="h-5 w-5"></i></button>
       </div>
-      <div class="max-h-[65vh] space-y-3 overflow-y-auto pr-1 text-xs leading-relaxed text-[#6B5860]">
-        <p><strong class="text-[#2E2226]">1. 진행 방식:</strong> <strong class="text-rose-600">1:1</strong>은 두 사람이 번갈아 출제·추리하며, <strong class="text-emerald-600">3~6인 단체전</strong>은 1명이 출제하고 나머지 전원이 동시에 추리합니다. 라운드마다 모든 참가자가 1회씩 출제하며 <strong class="text-rose-600">모든 라운드 동일 배점</strong>입니다.</p>
-        <p><strong class="text-[#2E2226]">2. 단어 배정:</strong> 1:1은 방장 전용 1~10번 봉투(각 5단어)를 쓰고, <strong class="text-emerald-600">3~6인 단체전</strong>은 선택한 단어 풀(1~8) 100단어 중에서 전원에게 5단어가 랜덤 배정됩니다.</p>
-        <p><strong class="text-[#2E2226]">3. 힌트 제시 & 차수별 컷(최대 5차):</strong> 힌트를 낼 때마다 <strong class="text-emerald-600">방금 낸 힌트 점수</strong>와 <strong class="text-rose-600">최고 유사도</strong>가 공개됩니다. <strong class="text-red-600">1·2차 88% / 3차 92% / 4차 93% / 5차 94%</strong>를 넘기면 즉시 추리 단계로 넘어가며, 각 차수 5회 안에 못 넘기거나 시간 초과 시 AI 강제 힌트(컷라인 직후 최저 수준, 98~99% 스포일러 회피)가 공개됩니다.</p>
-        <p><strong class="text-[#2E2226]">4. 정답 적중 & 피스(Piece):</strong> 1:1 적중 시 <strong class="text-emerald-600">7·5·3·2·1점</strong>, <strong class="text-emerald-600">3~6인 단체전 적중 시 5·4·2·1·1점</strong>(복수 정답자 전원 획득)을 얻고 다음 출제자로 넘어갑니다. 피스 1개를 쓰면 정답을 <strong class="text-orange-600">2개</strong> 적을 수 있습니다. (시간 종료 시 +5초 유예 후 자동 제출)</p>
-        <p><strong class="text-[#2E2226]">5. 방어 연쇄 득점:</strong> 추리자 전원이 못 맞히면 출제자가 방어 점수(<strong class="text-rose-600">1차 +1 → 2차 +1 → 3차 +2 → 4차 +2 → 5차 +4점</strong>)를 얻고 최대 5차까지 이어집니다.</p>
-        <p><strong class="text-[#2E2226]">6. 중복 단어 방지 & 채점 기준:</strong> 상대방이 이미 제시한 힌트(제시어)나 추리한 단어는 양쪽 모두에서 <strong class="text-red-600">중복 차단</strong>됩니다. <strong class="text-emerald-600">동음이의어·다의어</strong>는 가장 강하게 연결되는 의미를 기준으로 채점하며, <strong class="text-rose-600">완전 동의어는 99%+</strong>, <strong class="text-orange-600">어근 직결 파생어(화장품↔화장 등)는 98.5%대</strong>로 판정됩니다.</p>
-      </div>
+      <div id="rulesModalBody" class="max-h-[65vh] space-y-3 overflow-y-auto pr-1 text-xs leading-relaxed text-[#6B5860]"></div>
       <button id="btnCloseRulesBottom" type="button" class="w-full rounded-xl bg-rose-100 py-2.5 text-xs font-bold text-rose-700 hover:bg-rose-200">닫기</button>
     </div>
   </div>
@@ -1474,7 +1648,8 @@
         provider: DEFAULT_GEMINI_API_KEY ? 'gemini' : 'builtin',
         apiKey: DEFAULT_GEMINI_API_KEY || '',
         model: DEFAULT_GEMINI_MODEL,
-        endpointMode: 'auto' // 'auto' | 'studio' | 'vertex'
+        endpointMode: 'auto', // 'auto' | 'studio' | 'vertex'
+        enableAiReason: true
       };
 
       function load() {
@@ -1493,6 +1668,7 @@
 
       let decisionFailedForKey = '';
       const thinkingUnsupportedModels = new Set();
+      const disabledReasonModels = new Set();
 
       function save(newCfg) {
         const prevKey = config.apiKey;
@@ -1503,6 +1679,7 @@
         config = next;
         if (config.apiKey !== prevKey) {
           decisionFailedForKey = '';
+          disabledReasonModels.clear();
           config.endpointMode = 'auto';
         }
         try {
@@ -1728,13 +1905,58 @@
 
       async function fetchLiteReason(hiddenWord, hintWord, score) {
         if (!isGeminiActive()) return '';
-        try {
-          const prompt = `히든 워드 "${hiddenWord}"와 힌트 "${hintWord}" 연관도 ${Number(score).toFixed(1)}%. 이유를 한국어 한 문장(30자 이내)으로. JSON만: {"reason":"설명"}`;
-          const out = await callGeminiJson(prompt, { forceModel: 'gemini-3.5-flash-lite', fastFail: true, maxOutputTokens: 90, thinkingLevel: 'minimal' });
-          return out && out.reason ? String(out.reason).trim() : '';
-        } catch (e) {
-          return '';
+        const key = config.apiKey.trim();
+        const plainPrompt = `한국어 단어 연상 게임 '히든 워드' 해설입니다.
+히든 워드 "${hiddenWord}"와 힌트 "${hintWord}"의 연관도가 ${Number(score).toFixed(1)}%로 나왔습니다.
+두 단어의 관계와 이 점수가 나온 이유를 자연스럽고 구체적인 한국어 한 문장(42자 이내)으로만 답하세요. 동음이의어·다의어는 가장 강하게 연결되는 의미 기준으로 설명하고, 따옴표·JSON·접두어 없이 문장만 출력하세요.`;
+
+        // Priority: Free high-quota Gemma 3 (up to ~14,400 RPD on AI Studio) -> ultra-cheap 2.5-flash-lite -> 3.5-flash-lite
+        const reasonModels = [
+          { model: 'gemma-3-27b-it', studioOnly: true, isGemma: true },
+          { model: 'gemma-3-12b-it', studioOnly: true, isGemma: true },
+          { model: 'gemini-2.5-flash-lite', studioOnly: false, isGemma: false },
+          { model: 'gemini-3.5-flash-lite', studioOnly: false, isGemma: false }
+        ];
+
+        for (const item of reasonModels) {
+          if (disabledReasonModels.has(item.model)) continue;
+          if (item.studioOnly && key.startsWith('AQ.')) continue;
+
+          const studioUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(item.model)}:generateContent?key=${encodeURIComponent(key)}`;
+          const vertexUrl = `https://aiplatform.googleapis.com/v1/publishers/google/models/${encodeURIComponent(item.model)}:generateContent?key=${encodeURIComponent(key)}`;
+          const url = item.studioOnly
+            ? studioUrl
+            : (config.endpointMode === 'vertex' || (config.endpointMode === 'auto' && key.startsWith('AQ.')))
+              ? vertexUrl
+              : studioUrl;
+
+          const genCfg = { temperature: 0.35, maxOutputTokens: 96 };
+          if (!item.isGemma && item.model === 'gemini-3.5-flash-lite' && !thinkingUnsupportedModels.has(item.model)) {
+            genCfg.thinkingConfig = { thinkingLevel: 'minimal' };
+          }
+          const bodyObj = {
+            contents: [{ role: 'user', parts: [{ text: plainPrompt }] }],
+            generationConfig: genCfg
+          };
+
+          try {
+            const res = await postGeminiEndpoint(url, bodyObj, 4500);
+            if (res.ok) {
+              const data = await res.json();
+              const parts = data?.candidates?.[0]?.content?.parts || [];
+              const textPart = parts.find(p => !p.thought && typeof p.text === 'string' && p.text.trim()) || parts[parts.length - 1];
+              let txt = (textPart && textPart.text) ? String(textPart.text) : '';
+              txt = txt.replace(/```[a-z]*|```/gi, '').replace(/^[\s"'「『]+|[\s"'」』]+$/g, '').replace(/\s+/g, ' ').trim();
+              if (txt.startsWith('{')) {
+                try { const j = JSON.parse(txt); if (j && j.reason) txt = String(j.reason).trim(); } catch (pe) {}
+              }
+              if (txt) return txt.slice(0, 72);
+            } else if (res.status === 400 || res.status === 401 || res.status === 403 || res.status === 404) {
+              disabledReasonModels.add(item.model);
+            }
+          } catch (e) {}
         }
+        return '';
       }
 
       async function callDecision1Similarity(hiddenWord, hintWord) {
@@ -1823,9 +2045,9 @@
         if (isGeminiActive()) {
           if (isDecisionAvailable()) {
             try {
-              // 1st priority ALWAYS: Gemini Decision 2 (150~250ms, $0.10/1M input, $0 output, 0 calls to 3.5!)
+              // 1st priority ALWAYS: Gemini Decision 2 (150~250ms, $0.10/1M input, $0 output)
               const d1 = await callDecision1Similarity(h, q);
-              const result = { score: d1.score, reason: d1.reason };
+              const result = { score: d1.score, reason: d1.reason, needsLiteReason: true };
               scoreCache.set(cacheKey, result);
               return result;
             } catch (d1Err) {}
@@ -2091,6 +2313,7 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
         save,
         isGeminiActive,
         isDecisionAvailable,
+        isAiReasonEnabled: () => config.enableAiReason !== false,
         scoreSimilarity,
         fetchLiteReason,
         getForcedTopHint,
@@ -2811,6 +3034,7 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
       remainingSec: 0,
       envelopeRerollsLeft: 3,
       guessLog: [],
+      turnDefenseEarned: 0,
       privacyNextFn: null,
       lastResult: null,
       // 3~6P Party Mode State
@@ -2910,6 +3134,81 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
       }
     }
 
+    const THEME_STORE_KEY = 'hw_theme_v1';
+    const SVG_MOON = '<svg class="h-3.5 w-3.5 sm:h-4 sm:w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+    const SVG_SUN = '<svg class="h-3.5 w-3.5 sm:h-4 sm:w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
+
+    function applyTheme(theme) {
+      const isDark = theme === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', isDark ? '#0F111A' : '#FFFDFC');
+      const btn = $('btnThemeToggle');
+      if (btn) {
+        btn.innerHTML = isDark ? SVG_SUN : SVG_MOON;
+        btn.title = isDark ? '라이트 모드로 전환' : '다크 모드로 전환';
+      }
+      try { localStorage.setItem(THEME_STORE_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
+      if (state.view === 'game' && state.stage === 'arena' && typeof renderArenaMetrics === 'function') {
+        renderArenaMetrics();
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.contains('dark');
+      applyTheme(isDark ? 'light' : 'dark');
+    }
+
+    function renderLobbyQuickRules(mode = state.mode) {
+      const titleEl = $('lobbyQuickRulesTitle');
+      const listEl = $('lobbyQuickRulesList');
+      if (!titleEl || !listEl) return;
+      if (mode === 'party') {
+        titleEl.textContent = '심리전 핵심 룰 (3~6인 단체전)';
+        listEl.innerHTML = `
+          <li>• <strong class="text-[#2E2226]">진행 방식:</strong> 1명이 출제하고 나머지 전원이 동시에 추리합니다. (최대 5차)</li>
+          <li>• <strong class="text-[#2E2226]">차수별 컷:</strong> <strong class="text-red-600">88 / 88 / 92 / 93 / 94%</strong> 돌파 시 즉시 추리 단계로 전환됩니다.</li>
+          <li>• <strong class="text-[#2E2226]">단체전 배점:</strong> 적중 <strong class="text-emerald-600">7·5·3·2·1점</strong> (복수 정답자 전원) / 전원 오답 방어 <strong class="text-rose-600">1·2·4·5·7점</strong></li>
+          <li>• <strong class="text-[#2E2226]">피스(Piece):</strong> 추리 시 피스 1개로 정답 <strong class="text-orange-600">2개</strong> 동시 제출 가능.</li>
+          <li>• <strong class="text-[#2E2226]">중복 금지:</strong> 상대가 제시한 힌트·이전 추리 단어는 자동 차단됩니다.</li>
+        `;
+      } else {
+        titleEl.textContent = '심리전 핵심 룰 (1:1 대전)';
+        listEl.innerHTML = `
+          <li>• <strong class="text-[#2E2226]">진행 방식:</strong> 두 사람이 번갈아 히든 워드를 출제·추리합니다. (최대 5차)</li>
+          <li>• <strong class="text-[#2E2226]">차수별 컷:</strong> <strong class="text-red-600">88 / 88 / 92 / 93 / 94%</strong> 돌파 시 즉시 추리 단계로 전환됩니다.</li>
+          <li>• <strong class="text-[#2E2226]">1:1 배점:</strong> 적중 <strong class="text-emerald-600">7·5·3·2·1점</strong> / 방어 <strong class="text-rose-600">1·1·2·2·4점</strong></li>
+          <li>• <strong class="text-[#2E2226]">피스(Piece):</strong> 추리 시 피스 1개로 정답 <strong class="text-orange-600">2개</strong> 동시 제출 가능.</li>
+          <li>• <strong class="text-[#2E2226]">중복 금지:</strong> 상대가 제시한 힌트·이전 추리 단어는 자동 차단됩니다.</li>
+        `;
+      }
+    }
+
+    function renderRulesModal() {
+      const titleEl = $('rulesModalTitle');
+      const bodyEl = $('rulesModalBody');
+      if (!titleEl || !bodyEl) return;
+      if (isPartyMode()) {
+        titleEl.textContent = '히든 워드 공식 룰 (3~6인 단체전)';
+        bodyEl.innerHTML = `
+          <p><strong class="text-[#2E2226]">1. 진행 방식:</strong> 1명이 히든 워드를 출제하고 나머지 참가자 전원이 동시에 추리합니다. 라운드마다 모든 참가자가 1회씩 출제하며 <strong class="text-rose-600">모든 라운드 동일 배점</strong>입니다.</p>
+          <p><strong class="text-[#2E2226]">2. 힌트 제시 & 차수별 컷(최대 5차):</strong> 힌트를 낼 때마다 <strong class="text-emerald-600">방금 낸 힌트 점수</strong>와 <strong class="text-rose-600">최고 유사도</strong>가 공개됩니다. <strong class="text-red-600">1·2차 88% / 3차 92% / 4차 93% / 5차 94%</strong>를 넘기면 즉시 추리 단계로 넘어가며, 각 차수 5회 안에 못 넘기거나 시간 초과 시 AI 강제 힌트가 공개됩니다.</p>
+          <p><strong class="text-[#2E2226]">3. 정답 적중 & 피스(Piece):</strong> 적중 시 <strong class="text-emerald-600">1차 7점 · 2차 5점 · 3차 3점 · 4차 2점 · 5차 1점</strong>(복수 정답자 전원 획득)을 얻고 다음 출제자로 넘어갑니다. 피스 1개를 쓰면 정답을 <strong class="text-orange-600">2개</strong> 적을 수 있습니다. (시간 종료 시 +5초 유예 후 자동 제출)</p>
+          <p><strong class="text-[#2E2226]">4. 방어 연쇄 득점:</strong> 추리자 전원이 못 맞히면 출제자가 방어 점수(<strong class="text-rose-600">1차 +1 → 2차 +2 → 3차 +4 → 4차 +5 → 5차 +7점</strong>)를 얻고 최대 5차까지 이어집니다.</p>
+          <p><strong class="text-[#2E2226]">5. 중복 단어 방지 & 채점 기준:</strong> 상대방이 이미 제시한 힌트(제시어)나 추리된 단어는 양쪽 모두에서 <strong class="text-red-600">중복 차단</strong>됩니다. <strong class="text-emerald-600">동음이의어·다의어</strong>는 가장 강하게 연결되는 의미로 채점하며, <strong class="text-rose-600">완전 동의어는 99%+</strong>, <strong class="text-orange-600">어근 직결 파생어(화장품↔화장 등)는 98.5%대</strong>로 판정됩니다.</p>
+        `;
+      } else {
+        titleEl.textContent = '히든 워드 공식 룰 (1:1 대전)';
+        bodyEl.innerHTML = `
+          <p><strong class="text-[#2E2226]">1. 진행 방식:</strong> 두 사람이 번갈아 히든 워드를 출제하고 추리합니다. 라운드마다 각자 1회씩 출제하며 <strong class="text-rose-600">모든 라운드 동일 배점</strong>입니다.</p>
+          <p><strong class="text-[#2E2226]">2. 힌트 제시 & 차수별 컷(최대 5차):</strong> 힌트를 낼 때마다 <strong class="text-emerald-600">방금 낸 힌트 점수</strong>와 <strong class="text-rose-600">최고 유사도</strong>가 공개됩니다. <strong class="text-red-600">1·2차 88% / 3차 92% / 4차 93% / 5차 94%</strong>를 넘기면 즉시 추리 단계로 넘어가며, 각 차수 5회 안에 못 넘기거나 시간 초과 시 AI 강제 힌트가 공개됩니다.</p>
+          <p><strong class="text-[#2E2226]">3. 정답 적중 & 피스(Piece):</strong> 적중 시 <strong class="text-emerald-600">1차 7점 · 2차 5점 · 3차 3점 · 4차 2점 · 5차 1점</strong>을 얻고 공수 교대합니다. 피스 1개를 쓰면 정답을 <strong class="text-orange-600">2개</strong> 적을 수 있습니다. (시간 종료 시 +5초 유예 후 자동 제출)</p>
+          <p><strong class="text-[#2E2226]">4. 방어 연쇄 득점:</strong> 추리자가 못 맞히면 출제자가 방어 점수(<strong class="text-rose-600">1차 +1 → 2차 +1 → 3차 +2 → 4차 +2 → 5차 +4점</strong>)를 얻고 최대 5차까지 이어집니다.</p>
+          <p><strong class="text-[#2E2226]">5. 중복 단어 방지 & 채점 기준:</strong> 상대방이 이미 제시한 힌트(제시어)나 추리한 단어는 양쪽 모두에서 <strong class="text-red-600">중복 차단</strong>됩니다. <strong class="text-emerald-600">동음이의어·다의어</strong>는 가장 강하게 연결되는 의미로 채점하며, <strong class="text-rose-600">완전 동의어는 99%+</strong>, <strong class="text-orange-600">어근 직결 파생어(화장품↔화장 등)는 98.5%대</strong>로 판정됩니다.</p>
+        `;
+      }
+    }
+
     function setLobbyMode(mode) {
       if (mode === 'ai') mode = 'party';
       state.mode = mode;
@@ -2933,6 +3232,8 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
       if ($('selectRounds')) {
         $('selectRounds').value = mode === 'party' ? '1' : '2';
       }
+      renderLobbyQuickRules(mode);
+      renderRulesModal();
     }
 
     // =========================================================================
@@ -3557,10 +3858,12 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
     }
 
     function renderScoreboard() {
-      $('badgeRound').textContent = state.round === 2 ? 'ROUND 2' : 'ROUND 1';
-      $('badgeRound').className = state.round === 2
-        ? 'rounded-lg bg-red-100 px-2.5 py-1 text-xs font-extrabold text-red-700 border border-red-200'
-        : 'rounded-lg bg-rose-100 px-2.5 py-1 text-xs font-extrabold text-rose-700';
+      $('badgeRound').textContent = `ROUND ${state.round}`;
+      $('badgeRound').className = state.round >= 3
+        ? 'rounded-lg bg-orange-100 px-2.5 py-1 text-xs font-extrabold text-orange-700 border border-orange-300'
+        : state.round === 2
+          ? 'rounded-lg bg-red-100 px-2.5 py-1 text-xs font-extrabold text-red-700 border border-red-200'
+          : 'rounded-lg bg-rose-100 px-2.5 py-1 text-xs font-extrabold text-rose-700';
       $('badgePhase').textContent = `${state.phase}차 심리전`;
 
       if (isRemoteMode()) {
@@ -3781,6 +4084,7 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
       state.hiddenWord = '';
       state.hints = [];
       state.guessLog = [];
+      state.turnDefenseEarned = 0;
       state.envelopeRerollsLeft = 3;
       state.secretVisible = false;
       state.arenaSub = 'hints';
@@ -3897,7 +4201,8 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
       const curCut = getPhaseCutline(state.phase);
       if ($('simCutLabel')) $('simCutLabel').textContent = `${curCut}% CUT`;
       if ($('simCutLine')) $('simCutLine').style.left = `${curCut}%`;
-      if ($('simMeterTrack')) $('simMeterTrack').style.background = `linear-gradient(90deg, #ECFDF5 0%, #ECFDF5 ${curCut}%, rgba(239, 68, 68, 0.18) ${curCut}%, rgba(239, 68, 68, 0.34) 100%)`;
+      const trackBase = document.documentElement.classList.contains('dark') ? '#22283A' : '#ECFDF5';
+      if ($('simMeterTrack')) $('simMeterTrack').style.background = `linear-gradient(90deg, ${trackBase} 0%, ${trackBase} ${curCut}%, rgba(239, 68, 68, 0.22) ${curCut}%, rgba(239, 68, 68, 0.38) 100%)`;
       if ($('hintInputCutLabel')) $('hintInputCutLabel').textContent = `힌트 단어 제시 (${curCut}% 돌파 시 추리 단계로)`;
       if ($('remoteSetterCutText')) $('remoteSetterCutText').textContent = `· ${curCut}% 돌파 시 추리 시작`;
       if (state.arenaSub === 'hints' && isRemoteMode() && !isMySetterTurn()) setTimerStatusBadge(`상대 힌트 작성 중 · ${curCut}% CUT`);
@@ -4235,6 +4540,7 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
           context: res.context,
           relation: res.relation,
           reason: res.reason,
+          needsLiteReason: Boolean(res.needsLiteReason),
           phase: state.phase,
           forced: false
         };
@@ -4280,7 +4586,20 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
       $('inputHintWord').value = '';
       setInlineDupNotice('hintDupNotice', 'hintDupNoticeText', [$('inputHintWord')], '');
 
-      // Pure Decision 2 mode: instant local band description (zero extra 3.5-flash-lite calls!)
+      // Non-blocking lightweight 3.5-flash-lite 1-line explanation for Setter ONLY (0ms delay on Decision 2 scoring!)
+      if (broadcast && !hintObj.forced && hintObj.needsLiteReason && canSeeHintReason() && AiEngine.isAiReasonEnabled()) {
+        const targetWord = hintObj.word;
+        const targetHidden = state.hiddenWord;
+        AiEngine.fetchLiteReason(targetHidden, targetWord, hintObj.score).then(realReason => {
+          if (realReason) {
+            hintObj.reason = realReason;
+            if (state.view === 'game' && state.hiddenWord === targetHidden) {
+              renderArenaMetrics();
+              renderHintLog();
+            }
+          }
+        });
+      }
 
       if (brokeCut) {
         stopTimer();
@@ -4531,26 +4850,35 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
     }
 
     
-    function renderResultRevealSpotlight(kind, word) {
+    function renderResultRevealSpotlight(kind, word, customLabel = '', customCaption = '') {
       const box = $('resultRevealBox');
       if (!box) return;
+      const allKindCls = ['reveal-defense5', 'reveal-hit', 'reveal-setter-caught', 'reveal-missed-other-hit'];
       if (!kind || kind === 'hidden' || !word) {
         box.classList.add('hidden');
-        box.classList.remove('reveal-defense5', 'reveal-hit');
+        box.classList.remove(...allKindCls);
         return;
       }
-      box.classList.remove('hidden', 'reveal-defense5', 'reveal-hit', 'animate-pop');
+      box.classList.remove('hidden', 'animate-pop', ...allKindCls);
       void box.offsetWidth;
       box.classList.add('animate-pop');
       $('resultRevealWord').textContent = word;
       if (kind === 'defense5') {
         box.classList.add('reveal-defense5');
-        $('resultRevealLabel').textContent = '🔑 5차시 종료 · 정답 공개';
-        $('resultRevealCaption').textContent = '5차시까지 맞히지 못한 히든 워드였습니다!';
+        $('resultRevealLabel').textContent = customLabel || '🔑 5차시 종료 · 정답 공개';
+        $('resultRevealCaption').textContent = customCaption || '5차시까지 맞히지 못한 히든 워드였습니다!';
+      } else if (kind === 'setterCaught') {
+        box.classList.add('reveal-setter-caught');
+        $('resultRevealLabel').textContent = customLabel || '🔓 내 출제 단어 · 간파됨';
+        $('resultRevealCaption').textContent = customCaption || '추리자가 히든 워드를 맞혔습니다!';
+      } else if (kind === 'missedOtherHit') {
+        box.classList.add('reveal-missed-other-hit');
+        $('resultRevealLabel').textContent = customLabel || '💡 정답 공개 · 다른 플레이어 적중';
+        $('resultRevealCaption').textContent = customCaption || '아쉽게 놓친 히든 워드였습니다!';
       } else {
         box.classList.add('reveal-hit');
-        $('resultRevealLabel').textContent = '🎯 정답 적중 · HIDDEN WORD';
-        $('resultRevealCaption').textContent = '히든 워드를 정확히 맞혔습니다!';
+        $('resultRevealLabel').textContent = customLabel || '🎯 정답 적중 · HIDDEN WORD';
+        $('resultRevealCaption').textContent = customCaption || '히든 워드를 정확히 맞혔습니다!';
       }
     }
 
@@ -4588,8 +4916,8 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
       if (res.isParty || isPartyMode()) {
         const subs = Array.isArray(res.submissions) ? res.submissions : [];
         const winners = Array.isArray(res.winners) ? res.winners : [];
-        const partyHitTable = { 1: 5, 2: 4, 3: 2, 4: 1, 5: 1 };
-        const defenseScoreTable = { 1: 1, 2: 1, 3: 2, 4: 2, 5: 4 };
+        const partyHitTable = { 1: 7, 2: 5, 3: 3, 4: 2, 5: 1 };
+        const defenseScoreTable = { 1: 1, 2: 2, 3: 4, 4: 5, 5: 7 };
 
         subs.forEach(s => {
           const p = state.players[s.playerIndex];
@@ -4607,7 +4935,7 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
             s.hit ? 'border-emerald-300 bg-emerald-50 text-emerald-900' : 'border-rose-100 bg-[#FFF8F9] text-[#2E2226]'
           }">
             <div>
-              <span class="font-bold">${escapeHtml(s.name)}</span>
+              <span class="font-bold">${escapeHtml(s.name)}${s.playerIndex === state.myIndex ? ' (나)' : ''}</span>
               ${s.usedPiece ? '<span class="ml-1 rounded bg-orange-100 px-1.5 py-0.5 text-[10px] font-bold text-orange-700">피스 사용</span>' : ''}
             </div>
             <div class="flex flex-wrap items-center gap-1.5 font-extrabold">
@@ -4616,6 +4944,9 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
             </div>
           </div>
         `).join('');
+
+        const iAmSetter = isMySetterTurn();
+        const iAmWinner = winners.includes(state.myIndex);
 
         if (winners.length > 0) {
           const hitPts = partyHitTable[resolvedPhase] || 1;
@@ -4626,32 +4957,120 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
               winnerNames.push(state.players[idx].name);
             }
           });
-          Sound.win();
-          fireHitConfetti();
-          $('resultTag').textContent = `${resolvedPhase}차 정답 적중!`;
-          $('resultTag').className = 'rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-700';
-          $('resultHeadline').textContent = `${winnerNames.join(', ')} 정답 적중!`;
-          $('resultSubtext').innerHTML = `히든 워드는 <strong class="text-emerald-700">"${escapeHtml(revealedWordFinal)}"</strong>였습니다. (단체전 적중 5·4·2·1·1점)`;
-          renderResultRevealSpotlight('hit', revealedWordFinal);
-          $('resultPointsValue').textContent = `각 +${hitPts}점`;
+          const winnerListStr = winnerNames.join(', ');
+          const defTotal = state.turnDefenseEarned || 0;
+
+          if (iAmSetter) {
+            Sound.click();
+            $('resultTag').textContent = `${resolvedPhase}차에서 방어 종료`;
+            $('resultTag').className = 'rounded-full bg-orange-100 px-2.5 py-0.5 text-xs font-bold text-orange-700';
+            $('resultHeadline').textContent = `${winnerListStr}님이 정답을 맞혔습니다!`;
+            $('resultSubtext').innerHTML = resolvedPhase === 1
+              ? `1차 만에 히든 워드가 간파되었습니다. (이번 턴 방어 점수 0점)`
+              : `<strong class="text-rose-600">${resolvedPhase - 1}차까지 방어 성공</strong>으로 이번 턴 총 <strong class="text-rose-600">+${defTotal}점</strong>을 획득했습니다!`;
+            if ($('resultPointsLabel')) $('resultPointsLabel').textContent = '이번 턴 방어';
+            $('resultPointsValue').textContent = defTotal > 0 ? `+${defTotal}점` : '0점';
+            renderResultRevealSpotlight(
+              'setterCaught',
+              revealedWordFinal,
+              `🔓 내 출제 단어 · ${resolvedPhase}차에서 간파됨`,
+              resolvedPhase > 1
+                ? `${winnerListStr}님 적중! (${resolvedPhase - 1}차까지 방어 누적 +${defTotal}점 획득)`
+                : `${winnerListStr}님이 1차에 바로 정답을 맞혔습니다.`
+            );
+          } else if (iAmWinner) {
+            Sound.win();
+            fireHitConfetti();
+            const others = winnerNames.filter((_, i) => winners[i] !== state.myIndex);
+            $('resultTag').textContent = `🎉 ${resolvedPhase}차 정답 적중!`;
+            $('resultTag').className = 'rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-700';
+            $('resultHeadline').textContent = others.length > 0
+              ? `정답입니다! (${others.join(', ')}님과 함께 적중)`
+              : `정답입니다! ${resolvedPhase}차 만에 적중!`;
+            $('resultSubtext').innerHTML = `축하합니다! 히든 워드 <strong class="text-emerald-700">"${escapeHtml(revealedWordFinal)}"</strong>를 정확히 맞혀 <strong class="text-emerald-700">+${hitPts}점</strong>을 획득했습니다.`;
+            if ($('resultPointsLabel')) $('resultPointsLabel').textContent = '내 획득 점수';
+            $('resultPointsValue').textContent = `+${hitPts}점`;
+            renderResultRevealSpotlight(
+              'hit',
+              revealedWordFinal,
+              `🎯 정답 적중 · HIDDEN WORD`,
+              `${resolvedPhase}차 정답 적중으로 +${hitPts}점을 획득했습니다!`
+            );
+          } else {
+            Sound.warn();
+            $('resultTag').textContent = `😢 ${resolvedPhase}차 오답 · 턴 종료`;
+            $('resultTag').className = 'rounded-full bg-rose-100 px-2.5 py-0.5 text-xs font-bold text-rose-700';
+            $('resultHeadline').textContent = `아쉽습니다! ${winnerListStr}님이 정답을 맞혔습니다.`;
+            $('resultSubtext').innerHTML = `다른 플레이어 <strong class="text-emerald-700">${escapeHtml(winnerListStr)}</strong>님이 ${resolvedPhase}차에 정답을 맞혀 각 +${hitPts}점을 가져갔습니다.`;
+            if ($('resultPointsLabel')) $('resultPointsLabel').textContent = '내 획득 점수';
+            $('resultPointsValue').textContent = '0점';
+            renderResultRevealSpotlight(
+              'missedOtherHit',
+              revealedWordFinal,
+              `💡 정답 공개 · ${winnerListStr}님 적중`,
+              `아쉽게 놓친 히든 워드였습니다! 다음 출제자 턴에서 다시 도전하세요.`
+            );
+          }
           $('btnNextStep').textContent = '다음 출제자로 넘어가기';
           $('btnNextStep').dataset.action = 'nextSetter';
         } else {
           const defPts = defenseScoreTable[resolvedPhase] || 1;
           setter.score += defPts;
-          Sound.win();
-          $('resultTag').textContent = `${resolvedPhase}차 전원 방어 성공!`;
-          $('resultTag').className = 'rounded-full bg-rose-100 px-2.5 py-0.5 text-xs font-bold text-rose-700';
-          $('resultHeadline').textContent = `${setter.name} 철벽 방어!`;
-          $('resultPointsValue').textContent = `+${defPts}점`;
+          state.turnDefenseEarned = (state.turnDefenseEarned || 0) + defPts;
+          const defTotal = state.turnDefenseEarned;
+
           if (resolvedPhase < MAX_PHASE && !res.revealedWord) {
             const nextDef = defenseScoreTable[resolvedPhase + 1] || 1;
-            $('resultSubtext').textContent = `추리자 전원 오답! 히든 워드는 유지되며 ${resolvedPhase + 1}차 심리전으로 이어집니다. (${resolvedPhase + 1}차 방어 시 +${nextDef}점)`;
+            if (iAmSetter) {
+              Sound.win();
+              $('resultTag').textContent = `🛡️ ${resolvedPhase}차 전원 방어 성공!`;
+              $('resultTag').className = 'rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-700';
+              $('resultHeadline').textContent = `철벽 방어 성공! (+${defPts}점)`;
+              $('resultSubtext').textContent = `추리자 전원 오답! 이번 턴 방어 누적 +${defTotal}점 · ${resolvedPhase + 1}차 방어 시 +${nextDef}점 추가됩니다.`;
+              if ($('resultPointsLabel')) $('resultPointsLabel').textContent = '이번 턴 누적';
+              $('resultPointsValue').textContent = `+${defTotal}점`;
+            } else {
+              Sound.click();
+              $('resultTag').textContent = `${resolvedPhase}차 전원 오답`;
+              $('resultTag').className = 'rounded-full bg-rose-100 px-2.5 py-0.5 text-xs font-bold text-rose-700';
+              $('resultHeadline').textContent = `아쉽습니다! ${setter.name}님 방어 성공`;
+              $('resultSubtext').textContent = `아직 아무도 맞히지 못했습니다. 히든 워드는 유지되며 ${resolvedPhase + 1}차 힌트로 이어집니다!`;
+              if ($('resultPointsLabel')) $('resultPointsLabel').textContent = '출제자 방어';
+              $('resultPointsValue').textContent = `+${defPts}점`;
+            }
             $('btnNextStep').textContent = `${resolvedPhase + 1}차 힌트 계속 진행`;
             $('btnNextStep').dataset.action = 'nextPhase';
           } else {
-            $('resultSubtext').innerHTML = `5차까지 전원 완벽 방어! 히든 워드는 <strong class="text-rose-600">"${escapeHtml(revealedWordFinal)}"</strong>였습니다.`;
-            renderResultRevealSpotlight('defense5', revealedWordFinal);
+            if (iAmSetter) {
+              Sound.win();
+              fireHitConfetti();
+              $('resultTag').textContent = `👑 5차 최종 완벽 방어!`;
+              $('resultTag').className = 'rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-700';
+              $('resultHeadline').textContent = `완벽 방어 성공! 이번 턴 총 +${defTotal}점!`;
+              $('resultSubtext').innerHTML = `5차까지 추리자 전원을 완벽하게 막아냈습니다! (5차 +${defPts}점 · 이번 턴 누적 <strong class="text-emerald-700">+${defTotal}점</strong>)`;
+              if ($('resultPointsLabel')) $('resultPointsLabel').textContent = '이번 턴 총합';
+              $('resultPointsValue').textContent = `+${defTotal}점`;
+              renderResultRevealSpotlight(
+                'hit',
+                revealedWordFinal,
+                `👑 5차 완벽 방어 · 내 히든 워드`,
+                `끝까지 막아내 이번 턴 방어 점수 총 +${defTotal}점을 획득했습니다!`
+              );
+            } else {
+              Sound.warn();
+              $('resultTag').textContent = `🔑 5차시 종료 · 전원 오답`;
+              $('resultTag').className = 'rounded-full bg-rose-100 px-2.5 py-0.5 text-xs font-bold text-rose-700';
+              $('resultHeadline').textContent = `아쉽습니다! 끝내 맞히지 못했습니다.`;
+              $('resultSubtext').innerHTML = `<strong class="text-rose-600">${escapeHtml(setter.name)}</strong>님이 5차까지 완벽 방어에 성공했습니다! (이번 턴 방어 총 +${defTotal}점)`;
+              if ($('resultPointsLabel')) $('resultPointsLabel').textContent = '출제자 방어';
+              $('resultPointsValue').textContent = `+${defPts}점`;
+              renderResultRevealSpotlight(
+                'defense5',
+                revealedWordFinal,
+                `🔑 5차시 종료 · 정답 공개`,
+                `5차시까지 아무도 맞히지 못한 히든 워드였습니다!`
+              );
+            }
             $('btnNextStep').textContent = '다음 출제자로 넘어가기';
             $('btnNextStep').dataset.action = 'nextSetter';
           }
@@ -4675,6 +5094,7 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
         return;
       }
 
+      if ($('resultPointsLabel')) $('resultPointsLabel').textContent = '획득 점수';
       const guesser = getGuesser();
 
       if (res.usedPiece && guesser.pieces > 0) guesser.pieces--;
@@ -4778,7 +5198,7 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
         if (state.round < state.maxRounds) {
           state.round++;
           state.setterIndex = 0;
-          showToast('ROUND 2 시작! 공수 교대해 이어갑니다.', 'info');
+          showToast(`ROUND ${state.round} 시작! 다음 라운드를 이어갑니다.`, 'info');
           beginSetterTurn();
         } else {
           showFinalResult();
@@ -4838,6 +5258,7 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
         players: state.players.map(p => ({ score: p.score, pieces: p.pieces })),
         allHints: state.hints.map(h => ({ word: h.word, score: h.score, semantic: h.semantic, context: h.context, relation: h.relation, reason: '', phase: h.phase, forced: Boolean(h.forced), forcedBy: h.forcedBy || '' })),
         guessLog: state.guessLog,
+        turnDefenseEarned: state.turnDefenseEarned || 0,
         lastResult: state.arenaSub === 'result' ? state.lastResult : null
       }, 3);
     }
@@ -4856,6 +5277,17 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
         }
         const nick = (msg.name || '참가자').trim().slice(0, 10);
         const existing = state.partyRoster.find(p => p.peerId === msg.peerId);
+        const nickTaken = state.partyRoster.some(p => p.peerId !== msg.peerId && normalizeCompareKey(p.name) === normalizeCompareKey(nick));
+        if (nickTaken) {
+          P2P.send({
+            type: 'party_join_rejected',
+            targetId: msg.peerId,
+            code: 'dup_nick',
+            takenNick: nick,
+            reason: `이미 '${nick}' 닉네임을 사용 중인 참가자가 있습니다! 다른 닉네임을 정해 다시 입장해 주세요.`
+          });
+          return;
+        }
         if (!existing) {
           if (state.partyRoster.length >= 6) {
             P2P.send({ type: 'party_join_rejected', targetId: msg.peerId, reason: '정원(6명)이 가득 찼습니다.' });
@@ -4873,8 +5305,17 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
 
       if (msg.type === 'party_join_rejected' && P2P.getRole() === 'guest') {
         if (msg.targetId && msg.targetId !== P2P.getClientId()) return;
-        showToast(msg.reason || '입장할 수 없는 방입니다.', 'error');
+        Sound.warn();
+        const reason = msg.reason || '입장할 수 없는 방입니다.';
+        showToast(reason, 'error');
         P2P.cleanup();
+        if (msg.code === 'dup_nick') {
+          setInlineDupNotice('partyNickDupNotice', 'partyNickDupNoticeText', [$('inputPartyNick')], reason, true);
+          if ($('inputPartyNick')) {
+            $('inputPartyNick').focus();
+            $('inputPartyNick').select();
+          }
+        }
         return;
       }
 
@@ -5106,6 +5547,7 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
         if (typeof msg.round === 'number') state.round = msg.round;
         if (typeof msg.phase === 'number') state.phase = msg.phase;
         if (typeof msg.setterIndex === 'number') state.setterIndex = msg.setterIndex;
+        if (typeof msg.turnDefenseEarned === 'number') state.turnDefenseEarned = msg.turnDefenseEarned;
         if (turnChanged) {
           state.hints = Array.isArray(msg.allHints) ? msg.allHints : [];
           state.guessLog = Array.isArray(msg.guessLog) ? msg.guessLog : [];
@@ -5196,6 +5638,7 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
       $('inputApiKey').value = isDefaultKey ? '' : (cfg.apiKey || '');
       $('inputApiKey').placeholder = isDefaultKey ? '🔒 기본 내장 AI 키 적용 중 (다른 키 사용 시에만 입력)' : 'Gemini API 키 입력';
       $('inputModelName').value = cfg.model || DEFAULT_GEMINI_MODEL;
+      if ($('chkAiReason')) $('chkAiReason').checked = cfg.enableAiReason !== false;
       syncProviderButtons();
       $('modalAiConfig').classList.remove('hidden');
       $('modalAiConfig').classList.add('flex');
@@ -5236,6 +5679,13 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
         $('labSem').textContent = res.score >= 88 ? '통과 ✓' : `${(88 - res.score).toFixed(1)}% 부족`;
         $('labCtx').textContent = res.score >= 92 ? '통과 ✓' : `${(92 - res.score).toFixed(1)}% 부족`;
         $('labRel').textContent = res.score >= 94 ? '통과 ✓' : `${(94 - res.score).toFixed(1)}% 부족`;
+        if (res.needsLiteReason && AiEngine.isAiReasonEnabled()) {
+          AiEngine.fetchLiteReason(a, b, res.score).then(realReason => {
+            if (realReason && $('labPairText') && $('labPairText').textContent === `${a} ↔ ${b}`) {
+              $('labReason').textContent = realReason;
+            }
+          });
+        }
       } finally {
         $('btnLabRun').disabled = false;
         $('btnLabRun').textContent = '측정';
@@ -5274,6 +5724,16 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
 
     window.addEventListener('DOMContentLoaded', () => {
       if (window.lucide) lucide.createIcons();
+      try {
+        const savedTheme = localStorage.getItem(THEME_STORE_KEY) || 'light';
+        applyTheme(savedTheme);
+      } catch (e) { applyTheme('light'); }
+      if ($('btnThemeToggle')) {
+        $('btnThemeToggle').addEventListener('click', () => {
+          Sound.click();
+          toggleTheme();
+        });
+      }
       updateAiStatusUI();
       renderEnvelopePicker(true);
       if ($('selectWordPool')) {
@@ -5427,8 +5887,16 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
       // 3~6P Party Room Controls
       if ($('inputPartyHostCode')) $('inputPartyHostCode').value = randomTwoDigit();
       if ($('inputOnlineNick') && $('inputPartyNick')) {
-        $('inputOnlineNick').addEventListener('input', () => { $('inputPartyNick').value = $('inputOnlineNick').value; saveNicks(); });
-        $('inputPartyNick').addEventListener('input', () => { $('inputOnlineNick').value = $('inputPartyNick').value; saveNicks(); });
+        $('inputOnlineNick').addEventListener('input', () => {
+          $('inputPartyNick').value = $('inputOnlineNick').value;
+          setInlineDupNotice('partyNickDupNotice', 'partyNickDupNoticeText', [$('inputPartyNick')], '');
+          saveNicks();
+        });
+        $('inputPartyNick').addEventListener('input', () => {
+          $('inputOnlineNick').value = $('inputPartyNick').value;
+          setInlineDupNotice('partyNickDupNotice', 'partyNickDupNoticeText', [$('inputPartyNick')], '');
+          saveNicks();
+        });
       }
       $('btnPartyRandomCode').addEventListener('click', () => {
         Sound.click();
@@ -5456,6 +5924,7 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
       const triggerPartyJoin = () => {
         const code = $('inputPartyJoinCode').value.replace(/\D/g, '').slice(0, 2);
         if (code.length !== 2) { showToast('단체 방 2자리 코드를 입력해주세요.', 'warn'); return; }
+        setInlineDupNotice('partyNickDupNotice', 'partyNickDupNoticeText', [$('inputPartyNick')], '');
         const nick = ($('inputPartyNick').value || $('inputOnlineNick').value || '참가자').trim();
         Sound.click();
         state.mode = 'party';
@@ -5575,7 +6044,11 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
           : '<svg class="h-3.5 w-3.5 sm:h-4 sm:w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
       });
 
-      $('btnRules').addEventListener('click', () => { $('modalRules').classList.remove('hidden'); $('modalRules').classList.add('flex'); });
+      $('btnRules').addEventListener('click', () => {
+        renderRulesModal();
+        $('modalRules').classList.remove('hidden');
+        $('modalRules').classList.add('flex');
+      });
       const closeRules = () => { $('modalRules').classList.add('hidden'); $('modalRules').classList.remove('flex'); };
       $('btnCloseRules').addEventListener('click', closeRules);
       $('btnCloseRulesBottom').addEventListener('click', closeRules);
@@ -5605,7 +6078,8 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
         AiEngine.save({
           provider: modalSelectedProvider,
           apiKey: enteredKey || (modalSelectedProvider === 'gemini' ? DEFAULT_GEMINI_API_KEY : ''),
-          model: $('inputModelName').value
+          model: $('inputModelName').value,
+          enableAiReason: $('chkAiReason') ? $('chkAiReason').checked : true
         });
         updateAiStatusUI();
         closeAiModal();
