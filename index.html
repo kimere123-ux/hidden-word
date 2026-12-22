@@ -461,7 +461,7 @@
           <div class="flex items-center gap-1">
             <span class="text-xs font-extrabold tracking-wider text-rose-600 sm:text-sm md:text-base whitespace-nowrap">HIDDEN WORD</span>
             <span class="rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-black text-emerald-700">1:1</span>
-            <span id="appVersionBadge" class="rounded bg-rose-50 border border-rose-200 px-1.5 py-0.5 text-[10px] font-bold text-rose-600">v50</span>
+            <span id="appVersionBadge" class="rounded bg-rose-50 border border-rose-200 px-1.5 py-0.5 text-[10px] font-bold text-rose-600">v51</span>
             <span class="hidden rounded bg-orange-100 px-1.5 py-0.5 text-[10px] font-bold text-orange-600 lg:inline whitespace-nowrap">88~94% CUT</span>
           </div>
           <p class="hidden text-[11px] text-[#6B5860] md:block">Gemini AI 연관도 · 2자리 코드 실시간 1:1 대전</p>
@@ -589,10 +589,10 @@
             </div>
 
             <div>
-              <label for="inputOnlineNick" class="mb-1 block text-xs font-semibold text-[#6B5860]">내 닉네임 <span class="font-normal text-[#9B8890]">(접속 시 새·반려동물 자동 배정)</span></label>
+              <label for="inputOnlineNick" class="mb-1 block text-xs font-semibold text-[#6B5860]">내 닉네임</label>
               <div class="flex items-center gap-2">
-                <input id="inputOnlineNick" type="text" value="" maxlength="10" placeholder="예: 키위새" class="flex-1 rounded-xl border border-rose-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-[#2E2226] outline-none focus:border-rose-400" />
-                <button id="btnRandomOnlineNick" type="button" class="flex h-10 shrink-0 items-center gap-1 rounded-xl border border-rose-200 bg-rose-50 px-3 text-xs font-bold text-rose-600 transition hover:border-rose-400 hover:bg-rose-100" title="다른 새/반려동물 이름으로 바꾸기">
+                <input id="inputOnlineNick" type="text" value="" maxlength="10" autocomplete="off" placeholder="닉네임 입력" class="min-w-0 flex-1 rounded-xl border border-rose-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-[#2E2226] outline-none focus:border-rose-400" />
+                <button id="btnRandomOnlineNick" type="button" class="flex h-10 shrink-0 items-center gap-1 rounded-xl border border-rose-200 bg-rose-50 px-3 text-xs font-bold text-rose-600 transition hover:border-rose-400 hover:bg-rose-100" title="랜덤 닉네임">
                   🎲 <span>랜덤</span>
                 </button>
               </div>
@@ -668,10 +668,10 @@
             </div>
 
             <div>
-              <label for="inputPartyNick" class="mb-1 block text-xs font-semibold text-[#6B5860]">내 닉네임 <span class="font-normal text-[#9B8890]">(접속 시 새·반려동물 자동 배정 · 방 내 중복 자동 회피)</span></label>
+              <label for="inputPartyNick" class="mb-1 block text-xs font-semibold text-[#6B5860]">내 닉네임</label>
               <div class="flex items-center gap-2">
-                <input id="inputPartyNick" type="text" value="" maxlength="10" placeholder="예: 동박새" class="flex-1 rounded-xl border border-emerald-200 bg-white px-3.5 py-2.5 text-base font-semibold text-[#2E2226] outline-none focus:border-emerald-500" />
-                <button id="btnRandomPartyNick" type="button" class="flex h-11 shrink-0 items-center gap-1 rounded-xl border border-emerald-200 bg-emerald-50 px-3 text-xs font-bold text-emerald-700 transition hover:border-emerald-400 hover:bg-emerald-100" title="다른 새/반려동물 이름으로 바꾸기">
+                <input id="inputPartyNick" type="text" value="" maxlength="10" autocomplete="off" placeholder="닉네임 입력" class="min-w-0 flex-1 rounded-xl border border-emerald-200 bg-white px-3.5 py-2.5 text-base font-semibold text-[#2E2226] outline-none focus:border-emerald-500" />
+                <button id="btnRandomPartyNick" type="button" class="flex h-11 shrink-0 items-center gap-1 rounded-xl border border-emerald-200 bg-emerald-50 px-3 text-xs font-bold text-emerald-700 transition hover:border-emerald-400 hover:bg-emerald-100" title="랜덤 닉네임">
                   🎲 <span>랜덤</span>
                 </button>
               </div>
@@ -5637,12 +5637,7 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
             renamedFrom = nickTaken ? rawNick : '';
           }
           state.partyRoster.push({ peerId: msg.peerId, name: finalNick, isHost: false, renamedFrom });
-          showToast(
-            renamedFrom
-              ? `${finalNick}님이 단체 방에 입장했습니다! ('${renamedFrom}' 중복 → 자동 배정 · ${state.partyRoster.length}/6명)`
-              : `${finalNick}님이 단체 방에 입장했습니다! (${state.partyRoster.length}/6명)`,
-            'info'
-          );
+          showToast(`${finalNick}님이 단체 방에 입장했습니다! (${state.partyRoster.length}/6명)`, 'info');
         }
         renderPartyRosterUI();
         P2P.sendReliable({ type: 'party_roster_update', roster: state.partyRoster }, 3);
@@ -5671,10 +5666,6 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
                 if ($('inputPartyNick')) $('inputPartyNick').value = me.name;
                 if ($('inputOnlineNick')) $('inputOnlineNick').value = me.name;
                 try { sessionStorage.setItem('hw_tab_nick_v1', me.name); } catch (e) {}
-                if (me.renamedFrom && lastAutoRenameNotified !== `${me.renamedFrom}->${me.name}`) {
-                  lastAutoRenameNotified = `${me.renamedFrom}->${me.name}`;
-                  showToast(`🐦 '${me.renamedFrom}' 닉네임이 겹쳐 '${me.name}'(으)로 자동 배정되었습니다!`, 'info');
-                }
               }
             }
             if ($('partyStatusPill')) $('partyStatusPill').textContent = `단체방 #${P2P.getRoomCode()} 입장 완료`;
@@ -6233,8 +6224,21 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
         initialOnlineNick = pickUniqueAnimalNick([], true);
         try { sessionStorage.setItem(TAB_NICK_KEY, initialOnlineNick); } catch (e) {}
       }
-      if ($('inputOnlineNick')) $('inputOnlineNick').value = initialOnlineNick;
-      if ($('inputPartyNick')) $('inputPartyNick').value = initialOnlineNick;
+      const ensureAnimalNickInputs = () => {
+        const curOnline = ($('inputOnlineNick') && $('inputOnlineNick').value.trim()) || '';
+        const curParty = ($('inputPartyNick') && $('inputPartyNick').value.trim()) || '';
+        if (isGenericDefaultNick(curOnline) && isGenericDefaultNick(curParty)) {
+          if ($('inputOnlineNick')) $('inputOnlineNick').value = initialOnlineNick;
+          if ($('inputPartyNick')) $('inputPartyNick').value = initialOnlineNick;
+        } else if (isGenericDefaultNick(curOnline) && curParty) {
+          if ($('inputOnlineNick')) $('inputOnlineNick').value = curParty;
+        } else if (isGenericDefaultNick(curParty) && curOnline) {
+          if ($('inputPartyNick')) $('inputPartyNick').value = curOnline;
+        }
+      };
+      ensureAnimalNickInputs();
+      setTimeout(ensureAnimalNickInputs, 80);
+      window.addEventListener('pageshow', ensureAnimalNickInputs);
       try {
         const savedNicks = JSON.parse(localStorage.getItem(NICK_STORE_KEY) || '{}');
         if (savedNicks.p1 && $('inputLocalP1')) $('inputLocalP1').value = savedNicks.p1;
@@ -6258,7 +6262,6 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
         if ($('inputPartyNick')) $('inputPartyNick').value = nextNick;
         setInlineDupNotice('partyNickDupNotice', 'partyNickDupNoticeText', [$('inputPartyNick')], '');
         saveNicks();
-        showToast(`🐦 랜덤 닉네임 '${nextNick}' 배정!`, 'info');
       };
       if ($('btnRandomOnlineNick')) $('btnRandomOnlineNick').addEventListener('click', rollRandomNickForInputs);
       if ($('btnRandomPartyNick')) $('btnRandomPartyNick').addEventListener('click', rollRandomNickForInputs);
