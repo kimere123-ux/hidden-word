@@ -761,7 +761,7 @@
             <span class="xmas-brand-text text-xs font-extrabold tracking-wider text-rose-600 sm:text-sm md:text-base whitespace-nowrap">HIDDEN WORD</span>
             <span class="hidden sm:inline rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-black text-emerald-700">1:1</span>
             <span id="xmasEditionBadge" class="items-center gap-0.5 rounded bg-emerald-100 border border-emerald-200 px-1.5 py-0.5 text-[10px] font-black text-emerald-700 whitespace-nowrap">🎄 XMAS</span>
-            <span id="appVersionBadge" class="rounded bg-rose-50 border border-rose-200 px-1.5 py-0.5 text-[10px] font-bold text-rose-600">v53</span>
+            <span id="appVersionBadge" class="rounded bg-rose-50 border border-rose-200 px-1.5 py-0.5 text-[10px] font-bold text-rose-600">v54</span>
             <span class="hidden rounded bg-orange-100 px-1.5 py-0.5 text-[10px] font-bold text-orange-600 lg:inline whitespace-nowrap">88~94% CUT</span>
           </div>
           <p class="hidden text-[11px] text-[#6B5860] md:block">Gemini AI 연관도 · 2자리 코드 실시간 1:1 대전</p>
@@ -3683,87 +3683,91 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
         if (sprites && spriteThemeKey === key) return;
         spriteThemeKey = key;
 
-        // 1) Soft Powder Bokeh Orb (ice-blue rim in Light mode so snow sparkles visibly on white!)
+        // 1) Dainty 6-Ray Mini Snow Star (replaces round bubble orb — zero water-droplet look!)
         const soft = document.createElement('canvas');
-        soft.width = soft.height = 28;
+        soft.width = soft.height = 24;
         const sc = soft.getContext('2d');
-        const g1 = sc.createRadialGradient(14, 14, 1, 14, 14, 13);
-        if (isDark) {
-          g1.addColorStop(0, 'rgba(255, 255, 255, 1)');
-          g1.addColorStop(0.45, 'rgba(226, 242, 255, 0.82)');
-          g1.addColorStop(1, 'rgba(186, 230, 253, 0)');
-        } else {
-          g1.addColorStop(0, 'rgba(255, 255, 255, 1)');
-          g1.addColorStop(0.5, 'rgba(224, 242, 254, 0.92)');
-          g1.addColorStop(0.78, 'rgba(125, 211, 252, 0.58)');
-          g1.addColorStop(1, 'rgba(125, 211, 252, 0)');
+        sc.translate(12, 12);
+        sc.lineCap = 'round';
+        sc.strokeStyle = isDark ? 'rgba(248, 250, 252, 0.95)' : 'rgba(148, 193, 232, 0.92)';
+        sc.lineWidth = isDark ? 1.7 : 1.8;
+        for (let i = 0; i < 6; i++) {
+          sc.save();
+          sc.rotate((Math.PI / 3) * i);
+          sc.beginPath();
+          sc.moveTo(0, 0);
+          sc.lineTo(0, -8.5);
+          sc.moveTo(0, -4.8);
+          sc.lineTo(-2.2, -6.8);
+          sc.moveTo(0, -4.8);
+          sc.lineTo(2.2, -6.8);
+          sc.stroke();
+          sc.restore();
         }
-        sc.fillStyle = g1;
+        sc.fillStyle = '#FFFFFF';
         sc.beginPath();
-        sc.arc(14, 14, 13, 0, Math.PI * 2);
+        sc.arc(0, 0, 2.0, 0, Math.PI * 2);
         sc.fill();
 
-        // 2) Crisp 6-Point Geometric Crystal Snowflake
+        // 2) Crisp 6-Point Geometric Crystal Snowflake (feathery branches, zero bubble halo)
         const cry = document.createElement('canvas');
         cry.width = cry.height = 36;
         const cc = cry.getContext('2d');
         cc.translate(18, 18);
         cc.lineCap = 'round';
-        cc.shadowBlur = isDark ? 6 : 4;
-        cc.shadowColor = isDark ? 'rgba(224, 242, 254, 0.85)' : 'rgba(56, 189, 248, 0.65)';
-        cc.strokeStyle = isDark ? '#F8FAFC' : '#FFFFFF';
-        cc.lineWidth = 1.8;
+        cc.strokeStyle = isDark ? '#F8FAFC' : '#93C0E6';
+        cc.lineWidth = isDark ? 1.6 : 1.75;
         for (let i = 0; i < 6; i++) {
           cc.save();
           cc.rotate((Math.PI / 3) * i);
           cc.beginPath();
           cc.moveTo(0, 0);
-          cc.lineTo(0, -13);
-          cc.moveTo(0, -7.5);
-          cc.lineTo(-3.4, -10.4);
-          cc.moveTo(0, -7.5);
-          cc.lineTo(3.4, -10.4);
-          cc.moveTo(0, -4);
-          cc.lineTo(-2.2, -6);
-          cc.moveTo(0, -4);
-          cc.lineTo(2.2, -6);
+          cc.lineTo(0, -13.5);
+          cc.moveTo(0, -8.2);
+          cc.lineTo(-3.6, -11.2);
+          cc.moveTo(0, -8.2);
+          cc.lineTo(3.6, -11.2);
+          cc.moveTo(0, -4.4);
+          cc.lineTo(-2.3, -6.6);
+          cc.moveTo(0, -4.4);
+          cc.lineTo(2.3, -6.6);
           cc.stroke();
           cc.restore();
         }
         if (!isDark) {
-          // Delicate ice-blue outline pass for bright snow-white background contrast
-          cc.shadowBlur = 0;
-          cc.strokeStyle = 'rgba(56, 189, 248, 0.52)';
-          cc.lineWidth = 0.8;
+          cc.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+          cc.lineWidth = 0.75;
           for (let i = 0; i < 6; i++) {
             cc.save();
             cc.rotate((Math.PI / 3) * i);
             cc.beginPath();
-            cc.moveTo(0, -2);
-            cc.lineTo(0, -13);
+            cc.moveTo(0, 0);
+            cc.lineTo(0, -12.5);
             cc.stroke();
             cc.restore();
           }
         }
 
-        // 3) Crisp Micro Powder Flake (stays sharp and sparkling even at 2~5px!)
+        // 3) Crisp Micro Frost Speck (soft diamond-cross powder, NO circular ring!)
         const dot = document.createElement('canvas');
-        dot.width = dot.height = 16;
+        dot.width = dot.height = 14;
         const dc = dot.getContext('2d');
-        const g3 = dc.createRadialGradient(8, 8, 1, 8, 8, 7.2);
-        if (isDark) {
-          g3.addColorStop(0, 'rgba(255, 255, 255, 1)');
-          g3.addColorStop(0.55, 'rgba(241, 245, 249, 0.92)');
-          g3.addColorStop(1, 'rgba(186, 230, 253, 0)');
-        } else {
-          g3.addColorStop(0, 'rgba(255, 255, 255, 1)');
-          g3.addColorStop(0.48, 'rgba(224, 242, 254, 0.96)');
-          g3.addColorStop(0.76, 'rgba(96, 165, 250, 0.62)');
-          g3.addColorStop(1, 'rgba(125, 211, 252, 0)');
+        dc.translate(7, 7);
+        dc.lineCap = 'round';
+        dc.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.96)' : 'rgba(155, 198, 236, 0.90)';
+        dc.lineWidth = 1.6;
+        for (let i = 0; i < 3; i++) {
+          dc.save();
+          dc.rotate((Math.PI / 3) * i);
+          dc.beginPath();
+          dc.moveTo(0, -4.2);
+          dc.lineTo(0, 4.2);
+          dc.stroke();
+          dc.restore();
         }
-        dc.fillStyle = g3;
+        dc.fillStyle = isDark ? '#FFFFFF' : '#F4F9FF';
         dc.beginPath();
-        dc.arc(8, 8, 7.2, 0, Math.PI * 2);
+        dc.arc(0, 0, 1.5, 0, Math.PI * 2);
         dc.fill();
 
         sprites = { soft, crystal: cry, dot };
@@ -3771,22 +3775,22 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
 
       function makeFlake(randomY = false) {
         const r = Math.random();
-        // 4 delicate varied size tiers: 38% micro dust, 34% small powder, 20% dainty bokeh, 8% petite crystal
-        const layer = r < 0.38 ? 0 : (r < 0.72 ? 1 : (r < 0.92 ? 2 : 3));
+        // 4 delicate varied size tiers: 36% tiny snow dust, 32% small snow specks, 22% dainty 6-ray snow stars, 10% petite crystals
+        const layer = r < 0.36 ? 0 : (r < 0.68 ? 1 : (r < 0.90 ? 2 : 3));
         const size = layer === 0
-          ? (1.9 + Math.random() * 1.4)
+          ? (2.2 + Math.random() * 1.4)
           : layer === 1
-            ? (3.2 + Math.random() * 2.0)
+            ? (3.6 + Math.random() * 1.8)
             : layer === 2
-              ? (5.2 + Math.random() * 2.6)
-              : (7.5 + Math.random() * 4.0);
+              ? (5.4 + Math.random() * 2.4)
+              : (8.0 + Math.random() * 3.8);
         const speedY = layer === 0
           ? (14 + Math.random() * 13)
           : layer === 1
-            ? (24 + Math.random() * 18)
+            ? (23 + Math.random() * 17)
             : layer === 2
-              ? (34 + Math.random() * 22)
-              : (40 + Math.random() * 24);
+              ? (32 + Math.random() * 20)
+              : (38 + Math.random() * 22);
         return {
           layer,
           x: Math.random() * (width + 40) - 20,
@@ -3797,12 +3801,12 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
           swayFreq: 0.45 + Math.random() * 0.95,
           phase: Math.random() * Math.PI * 2,
           rot: Math.random() * Math.PI * 2,
-          rotSpeed: (Math.random() - 0.5) * (layer === 3 ? 0.95 : 0.25),
+          rotSpeed: (Math.random() - 0.5) * (layer >= 2 ? 0.95 : 0.4),
           alpha: layer === 0
-            ? (0.42 + Math.random() * 0.32)
+            ? (0.45 + Math.random() * 0.30)
             : layer === 1
-              ? (0.58 + Math.random() * 0.30)
-              : (0.70 + Math.random() * 0.28)
+              ? (0.60 + Math.random() * 0.28)
+              : (0.72 + Math.random() * 0.26)
         };
       }
 
@@ -3853,9 +3857,9 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
           else if (f.x > width + 24) f.x = -20;
 
           if (f.y > height - 16) {
-            // Delicate shimmer landing puff on bottom snowbank
-            if (f.layer >= 1 && puffs.length < 24 && Math.random() < 0.35) {
-              puffs.push({ x: f.x, y: height - 12 - Math.random() * 12, r: 1.2 + Math.random() * 1.6, life: 1 });
+            // Delicate 4-point frost glint on bottom snowbank
+            if (f.layer >= 2 && puffs.length < 18 && Math.random() < 0.32) {
+              puffs.push({ x: f.x, y: height - 12 - Math.random() * 12, r: 2.2 + Math.random() * 1.6, life: 1 });
             }
             flakes[i] = makeFlake(false);
             continue;
@@ -3866,7 +3870,7 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
           // Gentle fade as flake nears bottom snowbank
           const bottomFade = f.y > height - 52 ? Math.max(0.15, (height - 14 - f.y) / 38) : 1;
           ctx.globalAlpha = f.alpha * bottomFade;
-          if (f.layer === 3) {
+          if (f.layer >= 2) {
             ctx.save();
             ctx.translate(f.x, f.y);
             ctx.rotate(f.rot);
@@ -3877,21 +3881,26 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
           }
         }
 
-        // Draw landing snow shimmer puffs
+        // Draw delicate 4-point frost glints along the bottom snowbank
         const isDark = document.documentElement.classList.contains('dark');
+        ctx.lineCap = 'round';
+        ctx.lineWidth = 1.1;
+        ctx.strokeStyle = isDark ? '#F8FAFC' : '#93C5FD';
         for (let i = puffs.length - 1; i >= 0; i--) {
           const p = puffs[i];
-          p.life -= dt * 1.9;
-          p.r += dt * 4.5;
+          p.life -= dt * 2.1;
           if (p.life <= 0) {
             puffs.splice(i, 1);
             continue;
           }
-          ctx.globalAlpha = p.life * 0.6;
-          ctx.fillStyle = isDark ? '#E2E8F0' : '#BAE6FD';
+          const arm = p.r * (0.6 + (1 - p.life) * 0.5);
+          ctx.globalAlpha = p.life * 0.65;
           ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.moveTo(p.x - arm, p.y);
+          ctx.lineTo(p.x + arm, p.y);
+          ctx.moveTo(p.x, p.y - arm);
+          ctx.lineTo(p.x, p.y + arm);
+          ctx.stroke();
         }
         ctx.globalAlpha = 1;
         rafId = requestAnimationFrame(frame);
