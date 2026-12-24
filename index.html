@@ -11,7 +11,7 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=47" />
   <link rel="icon" type="image/png" href="./apple-touch-icon.png?v=47" />
-  <title>HIDDEN WORD 1:1 — 데블스 플랜 AI 연관도 심리전</title>
+  <title>HIDDEN WORD — 데블스 플랜 AI 연관도 심리전</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
@@ -428,7 +428,9 @@
     }
     html.xmas #xmasTopRibbon { display: block; }
     #xmasEditionBadge { display: none; }
-    html.xmas #xmasEditionBadge { display: inline-flex; }
+    @media (min-width: 640px) {
+      html.xmas #xmasEditionBadge { display: inline-flex; }
+    }
     #btnSnowToggle { display: none; }
     html.xmas #btnSnowToggle { display: flex; }
 
@@ -759,23 +761,22 @@
         <div class="min-w-0">
           <div class="flex items-center gap-1">
             <span class="xmas-brand-text text-xs font-extrabold tracking-wider text-rose-600 sm:text-sm md:text-base whitespace-nowrap">HIDDEN WORD</span>
-            <span class="hidden sm:inline rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-black text-emerald-700">1:1</span>
             <span id="xmasEditionBadge" class="items-center gap-0.5 rounded bg-emerald-100 border border-emerald-200 px-1.5 py-0.5 text-[10px] font-black text-emerald-700 whitespace-nowrap">🎄 XMAS</span>
-            <span id="appVersionBadge" class="rounded bg-rose-50 border border-rose-200 px-1.5 py-0.5 text-[10px] font-bold text-rose-600">v54</span>
+            <span id="appVersionBadge" class="rounded bg-rose-50 border border-rose-200 px-1.5 py-0.5 text-[10px] font-bold text-rose-600">v55</span>
             <span class="hidden rounded bg-orange-100 px-1.5 py-0.5 text-[10px] font-bold text-orange-600 lg:inline whitespace-nowrap">88~94% CUT</span>
           </div>
-          <p class="hidden text-[11px] text-[#6B5860] md:block">Gemini AI 연관도 · 2자리 코드 실시간 1:1 대전</p>
+          <p class="hidden text-[11px] text-[#6B5860] md:block">Gemini AI 연관도 · 2자리 코드 실시간 심리전</p>
         </div>
       </button>
 
-      <!-- Right Controls: strictly 1 single line (flex-nowrap) even in narrow Split View, shifted left of iPhone Duo overlay -->
+      <!-- Right Controls: strictly 1 single line (flex-nowrap) even in narrow phones, shifted left of iPhone Duo overlay -->
       <div class="flex flex-nowrap shrink-0 items-center justify-end gap-1 sm:gap-1.5 mr-0 md:mr-16">
-        <button id="btnAiConfig" type="button" class="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-emerald-200 bg-white px-2 py-1 text-[11px] font-semibold text-[#2E2226] shadow-sm transition hover:border-emerald-400 hover:bg-emerald-50 sm:px-2.5 sm:py-1.5 sm:text-xs">
-          <span id="aiStatusDot" class="h-2 w-2 shrink-0 rounded-full bg-emerald-500"></span>
-          <span id="aiStatusLabel" class="max-w-[74px] truncate sm:max-w-none">Gemini 키</span>
+        <button id="btnAiConfig" type="button" class="flex h-7 w-7 shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-emerald-200 bg-white text-xs font-semibold text-[#2E2226] shadow-sm transition hover:border-emerald-400 hover:bg-emerald-50 sm:h-8 sm:w-8 md:w-auto md:px-2.5" title="AI 서버 정상 · 눌러서 설정" aria-label="AI 서버 상태 및 설정">
+          <span id="aiStatusDot" class="text-[11px] leading-none">🟢</span>
+          <span id="aiStatusLabel" class="hidden md:inline">AI 정상</span>
         </button>
 
-        <button id="btnRules" type="button" class="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-rose-100 bg-rose-50/70 px-1.5 py-1 text-[11px] font-semibold text-[#6B5860] transition hover:border-rose-300 hover:bg-rose-100 hover:text-rose-700 sm:px-2.5 sm:py-1.5 sm:text-xs" title="게임 규칙">
+        <button id="btnRules" type="button" class="flex h-7 w-7 shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-rose-100 bg-rose-50/70 text-[11px] font-semibold text-[#6B5860] transition hover:border-rose-300 hover:bg-rose-100 hover:text-rose-700 sm:h-8 sm:w-auto sm:px-2.5 sm:text-xs" title="게임 규칙">
           <i data-lucide="book-open" class="h-3.5 w-3.5 shrink-0"></i>
           <span class="hidden sm:inline">규칙</span>
         </button>
@@ -2257,8 +2258,8 @@
         const hNorm = normalizeWord(hiddenWord);
         const qNorm = normalizeWord(hintWord);
         const plainPrompt = `한국어 단어 연상 게임에서 히든 워드 "${hiddenWord}"와 힌트 "${hintWord}"의 연관도가 ${Number(score).toFixed(1)}%입니다.
-두 단어 사이에 어떤 구체적인 연관성(의미·상황·용도·특징·문화적 연상 등)이 있는지, 또는 왜 거리가 먼지 한국어 한 문장(45자 이내)으로 핵심만 쉽게 설명하세요.
-규칙: 'Decision', '판정', '컷라인', '매우 밀접한 연관어입니다' 같은 형식적인 말 금지. 동음이의어는 가장 잘 이어지는 뜻 기준으로 설명. 따옴표·기호·접두어 없이 문장만 출력.`;
+두 단어 사이에 어떤 구체적인 연관성(의미·상황·용도·특징·문화적 연상 등)이 있는지, 또는 왜 거리가 먼지 마침표로 끝나는 완전한 한국어 한 문장(50자 이내)으로 핵심만 쉽게 설명하세요.
+규칙: 'Decision', '판정', '컷라인', '매우 밀접한 연관어입니다' 같은 형식적인 말 금지. 동음이의어는 가장 잘 이어지는 뜻 기준으로 설명. 따옴표·기호·접두어 없이 완성된 한 문장만 출력.`;
 
         const preferVertex = config.endpointMode === 'vertex' || (config.endpointMode === 'auto' && key.startsWith('AQ.'));
         const dualModes = preferVertex ? ['vertex', 'studio'] : ['studio', 'vertex'];
@@ -2284,7 +2285,8 @@
           candidates.push(c);
         }
 
-        const isThinkingCapable = (m) => (m === 'gemini-3.5-flash-lite' || m === 'gemini-3.8-flash' || m === 'gemini-3.6-flash');
+        const isGemini3Thinking = (m) => (m === 'gemini-3.5-flash-lite' || m === 'gemini-3.8-flash' || m === 'gemini-3.6-flash');
+        const isGemini25Thinking = (m) => (m === 'gemini-2.5-flash-lite' || m === 'gemini-2.5-flash');
 
         for (const item of candidates) {
           const targetKey = `${item.mode}:${item.model}`;
@@ -2296,14 +2298,18 @@
               : `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(item.model)}:generateContent?key=${encodeURIComponent(key)}`);
           const extraHeaders = useHeaderAuth ? { 'x-goog-api-key': key } : null;
 
-          const tryThinking = (!item.isGemma && isThinkingCapable(item.model) && !thinkingUnsupportedModels.has(targetKey))
-            ? [true, false]
-            : [false];
+          const hasThinkingCfg = !item.isGemma && (isGemini3Thinking(item.model) || isGemini25Thinking(item.model)) && !thinkingUnsupportedModels.has(targetKey);
+          const tryThinking = hasThinkingCfg ? [true, false] : [false];
 
           for (const useThinking of tryThinking) {
-            const genCfg = { temperature: 0.35, maxOutputTokens: 160 };
+            // Generous maxOutputTokens (512) prevents thinking tokens from ever truncating Korean sentences mid-word!
+            const genCfg = { temperature: 0.35, maxOutputTokens: 512 };
             if (useThinking) {
-              genCfg.thinkingConfig = { thinkingLevel: item.model === 'gemini-3.5-flash-lite' ? 'MINIMAL' : 'LOW' };
+              if (isGemini25Thinking(item.model)) {
+                genCfg.thinkingConfig = { thinkingBudget: 0 };
+              } else {
+                genCfg.thinkingConfig = { thinkingLevel: item.model === 'gemini-3.5-flash-lite' ? 'MINIMAL' : 'LOW' };
+              }
             }
             const bodyObj = {
               contents: [{ role: 'user', parts: [{ text: plainPrompt }] }],
@@ -2315,14 +2321,20 @@
               if (res.ok) {
                 const data = await res.json();
                 const parts = data?.candidates?.[0]?.content?.parts || [];
-                const textPart = parts.find(p => !p.thought && typeof p.text === 'string' && p.text.trim()) || parts[parts.length - 1];
-                let txt = (textPart && textPart.text) ? String(textPart.text) : '';
+                const visibleTexts = parts.filter(p => !p.thought && typeof p.text === 'string' && p.text.trim()).map(p => p.text);
+                let txt = visibleTexts.length > 0
+                  ? visibleTexts.join(' ')
+                  : ((parts[parts.length - 1] && parts[parts.length - 1].text) ? String(parts[parts.length - 1].text) : '');
                 txt = txt.replace(/```[a-z]*|```/gi, '').replace(/^[\s"'「『\-•·⚡]+|[\s"'」』]+$/g, '').replace(/\s+/g, ' ').trim();
                 if (txt.startsWith('{')) {
                   try { const j = JSON.parse(txt); if (j && j.reason) txt = String(j.reason).trim(); } catch (pe) {}
                 }
                 if (txt) {
-                  const finalTxt = txt.slice(0, 85);
+                  let finalTxt = txt;
+                  if (finalTxt.length > 120) {
+                    const cutIdx = finalTxt.lastIndexOf('.', 120);
+                    finalTxt = cutIdx >= 25 ? finalTxt.slice(0, cutIdx + 1) : finalTxt.slice(0, 120);
+                  }
                   workingReasonTarget = item;
                   const ck = `${hNorm}::${qNorm}`;
                   const cached = scoreCache.get(ck);
@@ -2460,7 +2472,7 @@
 의미·문맥·일상연상·동음이의어(가장 강한 뜻 기준)를 종합해 0.0~99.5(소수1자리) 평가.
 기준: 완전동의어 99+, 어근직결파생어 98.5대, 핵심연관/대표짝꿍 89~97, 보통연관 55~88, 간접연상 25~54, 무관 3~24.
 JSON만 반환: {"score":0.0,"reason":"두 단어의 구체적인 연관성 한 문장(40자 이내, 판정·컷라인 문구 금지)"}`;
-            const out = await callGeminiJson(prompt, { maxOutputTokens: 150, thinkingLevel: 'MINIMAL' });
+            const out = await callGeminiJson(prompt, { maxOutputTokens: 350, thinkingLevel: 'MINIMAL' });
             const score = Math.min(99.5, Math.max(1.0, Number(Number(out.score).toFixed(1))));
             if (!Number.isNaN(score)) {
               const result = { score, reason: String(out.reason || '').trim(), reasonLoading: false, needsLiteReason: false };
@@ -3621,14 +3633,20 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
           : 'model-opt-btn rounded-md px-2 py-1 font-semibold text-[#6B5860] transition hover:bg-rose-100 hover:text-rose-700';
       });
 
+      const aiBtn = $('btnAiConfig');
       if (AiEngine.isGeminiActive()) {
-        dot.className = 'h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.55)]';
-        label.textContent = AiEngine.isDecisionAvailable() ? 'Decision 2 활성' : `${shortModelLabel(activeModel)} 고속`;
+        const isDec = AiEngine.isDecisionAvailable();
+        dot.className = 'text-[11px] leading-none';
+        dot.textContent = '🟢';
+        label.textContent = isDec ? 'AI 정상' : shortModelLabel(activeModel);
+        if (aiBtn) aiBtn.title = isDec ? 'AI 서버 정상 (Decision 2) · 눌러서 설정' : `AI 서버 정상 (${shortModelLabel(activeModel)}) · 눌러서 설정`;
         badge.className = 'rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-700';
         badge.textContent = `Gemini (${activeModel})`;
       } else {
-        dot.className = 'h-2 w-2 rounded-full bg-rose-400';
-        label.textContent = 'Gemini 키 설정';
+        dot.className = 'text-[11px] leading-none';
+        dot.textContent = '🔴';
+        label.textContent = '키 설정';
+        if (aiBtn) aiBtn.title = 'AI 키 미연결 (내장 모드) · 눌러서 설정';
         badge.className = 'rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-bold text-rose-700';
         badge.textContent = '내장 AI 대기중';
       }
