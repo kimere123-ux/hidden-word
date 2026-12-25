@@ -1,0 +1,21 @@
+services:
+  hidden-word:
+    image: node:22-alpine
+    container_name: hidden-word
+    restart: unless-stopped
+    working_dir: /app
+    command: ["node", "server.js"]
+    ports:
+      - "8787:8787"
+    volumes:
+      # 읽기 전용 마운트: 방 데이터는 RAM에서만 처리하므로 시놀로지 HDD 쓰기 0!
+      # index.html만 덮어쓰거나 git pull 해도 컨테이너 재시작 없이 즉시 반영됩니다.
+      - ./:/app:ro
+    environment:
+      - PORT=8787
+      - TZ=Asia/Seoul
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8787/api/ping || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

@@ -323,6 +323,20 @@
     html.dark .bg-orange-100 { background-color: rgba(249, 115, 22, 0.22) !important; }
     html.dark .bg-red-50, html.dark .bg-red-50\/75 { background-color: rgba(239, 68, 68, 0.15) !important; }
     html.dark .bg-red-100 { background-color: rgba(239, 68, 68, 0.24) !important; }
+    html.dark #toastContainer > div {
+      background-color: #1E2334 !important;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55) !important;
+    }
+    html.dark #toastContainer > div.bg-red-50 {
+      background-color: #34161D !important;
+      border-color: #F87171 !important;
+      color: #FEE2E2 !important;
+    }
+    html.dark #toastContainer > div.bg-orange-50 {
+      background-color: #332112 !important;
+      border-color: #FB923C !important;
+      color: #FFEDD5 !important;
+    }
     html.dark .border-rose-100, html.dark .border-emerald-100, html.dark .border-orange-100 { border-color: #2A3045 !important; }
     html.dark .border-rose-200 { border-color: rgba(251, 113, 133, 0.28) !important; }
     html.dark .border-rose-300 { border-color: rgba(251, 113, 133, 0.45) !important; }
@@ -865,7 +879,7 @@
           <div class="flex items-center gap-1">
             <span class="xmas-brand-text text-xs font-extrabold tracking-wider text-rose-600 sm:text-sm md:text-base whitespace-nowrap">HIDDEN WORD</span>
             <span id="xmasEditionBadge" class="items-center gap-0.5 rounded bg-emerald-100 border border-emerald-200 px-1.5 py-0.5 text-[10px] font-black text-emerald-700 whitespace-nowrap">🎄 XMAS</span>
-            <span id="appVersionBadge" class="rounded bg-rose-50 border border-rose-200 px-1.5 py-0.5 text-[10px] font-bold text-rose-600">v57</span>
+            <span id="appVersionBadge" class="rounded bg-rose-50 border border-rose-200 px-1.5 py-0.5 text-[10px] font-bold text-rose-600">v58</span>
             <span class="hidden rounded bg-orange-100 px-1.5 py-0.5 text-[10px] font-bold text-orange-600 lg:inline whitespace-nowrap">88~94% CUT</span>
           </div>
           <p class="hidden text-[11px] text-[#6B5860] md:block">Gemini AI 연관도 · 2자리 코드 실시간 심리전</p>
@@ -2293,7 +2307,7 @@
                   const isTimeout = e && e.name === 'AbortError';
                   if (!isTimeout && !fastFail && typeof P2P !== 'undefined' && P2P.isLocalServer && P2P.isLocalServer()) {
                     try {
-                      const pRes = await postGeminiEndpoint('./api/gemini', { url: t.url, payload: bodyObj }, timeoutMs);
+                      const pRes = await postGeminiEndpoint('./api/gemini', { url: t.url, headers: t.headers || undefined, payload: bodyObj }, timeoutMs);
                       if (pRes.ok) {
                         config.endpointMode = t.mode;
                         const data = await pRes.json();
@@ -2894,12 +2908,15 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
       let pollTimer = null;
       let retryTimer = null;
       let streamAbort = null;
+      let localEs = null;
       let streamActive = false;
       let streamReconnectTimer = null;
       let bc = null;
       let connected = false;
       let useLocalServer = false;
+      let useLocalSse = false;
       let detectDone = false;
+      let detectPromise = null;
       const RELAY_HTTP_URLS = ['https://ntfy.envs.net', 'https://ntfy.sh'];
       let relayHttpIdx = 0;
       const MQTT_PRIMARY_BROKER = 'wss://broker.hivemq.com:8884/mqtt';
@@ -3087,8 +3104,12 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
         if (!banner || !txt || !sub) return;
         if (mode === 'local') {
           banner.className = 'flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-[11px] text-emerald-800';
-          txt.textContent = '🟢 로컬 Wi-Fi 서버 연결됨 (초고속 · 링크 고정)';
-          sub.textContent = '외부 서버 없이 같은 Wi-Fi 폰 2대 즉시 연결';
+          txt.textContent = useLocalSse
+            ? '🟢 전용 서버 직결됨 (초저지연 SSE · 무제한)'
+            : '🟢 로컬 서버 연결됨 (초고속 · 링크 고정)';
+          sub.textContent = useLocalSse
+            ? '외부 중계·429 한도 없이 전용 서버로 실시간 즉시 동기화'
+            : '외부 서버 없이 같은 네트워크 기기 즉시 연결';
         } else if (mode === 'mqtt') {
           banner.className = 'flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-[11px] text-emerald-800';
           txt.textContent = '🟢 실시간 웹소켓 연결됨 (무제한 · 429 없음)';
@@ -3114,29 +3135,83 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
 
       async function detectLocalServer() {
         if (detectDone) return useLocalServer;
-        detectDone = true;
-        if (/^https?:\/\//.test(window.location.href || '')) {
-          try {
-            const res = await fetchWithTimeout('./api/ping', {}, 1200);
-            if (res.ok) {
-              const j = await res.json();
-              if (j && j.ok) {
-                useLocalServer = true;
-                updateTransportUI('local');
-                return true;
+        if (detectPromise) return detectPromise;
+        detectPromise = (async () => {
+          if (/^https?:\/\//.test(window.location.href || '')) {
+            try {
+              const res = await fetchWithTimeout('./api/ping', {}, 1800);
+              if (res.ok) {
+                const j = await res.json();
+                if (j && j.ok) {
+                  useLocalServer = true;
+                  useLocalSse = Boolean(j.sse);
+                  updateTransportUI('local');
+                  detectDone = true;
+                  return true;
+                }
               }
-            }
-          } catch (e) {}
-        }
-        useLocalServer = false;
-        updateTransportUI('relay');
-        return false;
+            } catch (e) {}
+          }
+          useLocalServer = false;
+          useLocalSse = false;
+          updateTransportUI('relay');
+          detectDone = true;
+          return false;
+        })();
+        return detectPromise;
       }
 
       function stopStream() {
         streamActive = false;
         if (streamReconnectTimer) { clearTimeout(streamReconnectTimer); streamReconnectTimer = null; }
         if (streamAbort) { try { streamAbort.abort(); } catch (e) {} streamAbort = null; }
+        if (localEs) {
+          try { localEs.onopen = localEs.onmessage = localEs.onerror = null; localEs.close(); } catch (e) {}
+          localEs = null;
+        }
+      }
+
+      function startLocalSse() {
+        if (!useLocalServer || !useLocalSse || !topic || typeof EventSource === 'undefined') return;
+        stopStream();
+        const myTopic = topic;
+        let es;
+        try {
+          es = new EventSource(`./api/stream/${encodeURIComponent(myTopic)}?sinceSec=180`);
+        } catch (e) {
+          return;
+        }
+        localEs = es;
+        es.onopen = () => {
+          if (localEs !== es) return;
+          streamActive = true;
+          updateTransportUI('local');
+        };
+        es.addEventListener('ready', () => {
+          if (localEs !== es) return;
+          streamActive = true;
+          updateTransportUI('local');
+        });
+        es.onmessage = async (ev) => {
+          if (localEs !== es || !ev || !ev.data) return;
+          streamActive = true;
+          try {
+            const data = JSON.parse(ev.data);
+            await receivePacket(data, data && data.msgId ? data.msgId : '', true);
+          } catch (e) {}
+        };
+        es.onerror = () => {
+          if (localEs !== es) return;
+          streamActive = false;
+          if (es.readyState === 2 && topic === myTopic && useLocalServer && useLocalSse) {
+            try { es.close(); } catch (e) {}
+            localEs = null;
+            if (streamReconnectTimer) clearTimeout(streamReconnectTimer);
+            streamReconnectTimer = setTimeout(() => {
+              if (topic === myTopic && useLocalServer && useLocalSse) startLocalSse();
+            }, 2000);
+          }
+        };
       }
 
       function cleanup() {
@@ -3163,7 +3238,7 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
       async function sendPacketRaw(packet) {
         if (useLocalServer) {
           try {
-            const res = await fetchWithTimeout(`./api/room/${encodeURIComponent(roomCode)}`, {
+            const res = await fetchWithTimeout(`./api/room/${encodeURIComponent(topic)}`, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify(packet)
@@ -3223,7 +3298,8 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
           if (!topic || !roomCode) return { ok: false, status: 'CANCELLED' };
           lastRes = await sendPacketRaw(packet);
           if (lastRes.ok) {
-            if (!useLocalServer && streamActive) updateTransportUI('stream');
+            if (useLocalServer) updateTransportUI('local');
+            else if (streamActive) updateTransportUI('stream');
             return lastRes;
           }
           if (attempt === 0) {
@@ -3319,13 +3395,14 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
         if (!topic || !roomCode) return;
 
         if (useLocalServer) {
+          if (useLocalSse && streamActive && !forceNtfy) return;
           try {
-            const res = await fetchWithTimeout(`./api/room/${encodeURIComponent(roomCode)}`, {}, 2500);
+            const res = await fetchWithTimeout(`./api/room/${encodeURIComponent(topic)}?sinceSec=180`, {}, 2500);
             if (!res.ok) return;
             const list = await res.json();
             if (!Array.isArray(list)) return;
             for (const pkt of list) {
-              await receivePacket(pkt, pkt && pkt.msgId ? pkt.msgId : '');
+              await receivePacket(pkt, pkt && pkt.msgId ? pkt.msgId : '', false);
             }
           } catch (e) {}
           return;
@@ -3361,8 +3438,14 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
           } catch (e) {}
         }
         if (useLocalServer) {
-          pollTimer = setInterval(() => pollOnce(false), 600);
-          pollOnce(false);
+          if (useLocalSse && typeof EventSource !== 'undefined') {
+            startLocalSse();
+            pollTimer = setInterval(() => pollOnce(false), 8000);
+            pollOnce(true);
+          } else {
+            pollTimer = setInterval(() => pollOnce(false), 600);
+            pollOnce(true);
+          }
         } else {
           // Proven HTTPS port-443 persistent stream (works 100% inside Canvas & mobile Wi-Fi)
           startNtfyStream();
@@ -3399,7 +3482,9 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
         startPolling();
         const r = await sendReliable({ type: 'host_ready', hostName: nick }, 3);
         if (r.ok) {
-          $('p2pStatusPill').textContent = useLocalServer ? `방 #${code} 대기중 (로컬)` : `방 #${code} 대기중 (실시간)`;
+          $('p2pStatusPill').textContent = useLocalServer
+            ? (useLocalSse ? `방 #${code} 대기중 (전용서버)` : `방 #${code} 대기중 (로컬)`)
+            : `방 #${code} 대기중 (실시간)`;
           showToast(`방 코드 [${code}] 오픈 완료! 친구가 코드를 입력하면 시작됩니다.`, 'info');
         } else {
           $('p2pStatusPill').textContent = `방 #${code} 중계오류(${r.status})`;
@@ -3464,9 +3549,25 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
       setTimeout(() => { detectLocalServer(); }, 50);
 
       function reviveStream() {
-        if (!useLocalServer && topic && !streamActive) {
+        if (!topic) return;
+        if (useLocalServer) {
+          if (useLocalSse && (!localEs || localEs.readyState === 2 || !streamActive)) {
+            startLocalSse();
+          }
+          return;
+        }
+        if (!streamActive) {
           startNtfyStream();
         }
+      }
+
+      if (typeof document !== 'undefined') {
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden && topic) {
+            reviveStream();
+            pollOnce(true);
+          }
+        });
       }
 
       async function createPartyRoom(code, nick) {
@@ -3488,7 +3589,9 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
         startPolling();
         const r = await sendReliable({ type: 'party_host_ready', hostName: nick, hostId: clientId }, 3);
         if (r.ok) {
-          $('partyStatusPill').textContent = `단체방 #${code} 모집 중`;
+          $('partyStatusPill').textContent = useLocalServer
+            ? `단체방 #${code} 모집 중 (전용서버)`
+            : `단체방 #${code} 모집 중`;
           showToast(`단체 방 [#${code}] 오픈! 3~6명 모이면 시작 버튼을 누르세요.`, 'info');
         } else {
           $('partyStatusPill').textContent = `단체방 #${code} 오류(${r.status})`;
@@ -3556,6 +3659,7 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
         setConnected: (v) => { connected = Boolean(v); },
         getClientId: () => clientId,
         isLocalServer: () => useLocalServer,
+        isLocalSse: () => useLocalSse,
         isStreamActive: () => streamActive,
         getRole: () => role,
         getRoomCode: () => roomCode,
@@ -7098,6 +7202,7 @@ JSON만 반환: { "word": "힌트단어", "taunt": "짧은 심리전 대사(25�
       $('btnLabBack').addEventListener('click', () => switchView('lobby'));
       $('btnSyncNow').addEventListener('click', async () => {
         Sound.click();
+        P2P.reviveStream();
         await P2P.pollOnce(true);
         if (isRemoteMode() && state.view === 'game') {
           if (isMySetterTurn() || state.arenaSub === 'result') {
